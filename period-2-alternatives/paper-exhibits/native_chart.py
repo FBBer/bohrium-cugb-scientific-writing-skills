@@ -14,7 +14,7 @@ def insert(slide,prs,spec,root,box):
     for name in series:
         vals=[None if r[name].strip()=='' else float(r[name]) for r in rows]
         if any(x is not None and not math.isfinite(x) for x in vals):raise ValueError('Nonfinite chart value')
-        data.add_series(name,vals);links.extend({'file':spec['file'],'record':n,'field':name,'category':r[cat],'raw':r[name],'value':v} for n,(r,v) in enumerate(zip(rows,vals),1))
+        data.add_series(spec.get("series_labels",{}).get(name,name),vals);links.extend({'file':spec['file'],'record':n,'field':name,'category':r[cat],'raw':r[name],'value':v} for n,(r,v) in enumerate(zip(rows,vals),1))
     types={'bar':XL_CHART_TYPE.COLUMN_CLUSTERED,'line':XL_CHART_TYPE.LINE_MARKERS}
     obj=slide.shapes.add_chart(types[spec.get('kind','bar')],*coords(prs,box),data)
     obj.name=spec.get('name','Data chart');ch=obj.chart
@@ -22,5 +22,9 @@ def insert(slide,prs,spec,root,box):
     if ch.has_legend:ch.legend.position=XL_LEGEND_POSITION.BOTTOM;ch.legend.include_in_layout=False
     ch.value_axis.has_title=bool(spec.get('unit'))
     if spec.get('unit'):ch.value_axis.axis_title.text_frame.text=spec['unit']
+    if spec.get('chart_title'):
+        ch.has_title=True;ch.chart_title.text_frame.text=spec['chart_title']
+    if spec.get('category_axis_title'):
+        ch.category_axis.has_title=True;ch.category_axis.axis_title.text_frame.text=spec['category_axis_title']
     ch.font.size=Pt(13)
     return links

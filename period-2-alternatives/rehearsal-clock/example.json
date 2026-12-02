@@ -22,12 +22,12 @@
     "title": "毛纳罗亚四个月的同月比较",
     "canvas": "wide",
     "title_align": "left",
-    "audience": "跨学科研究生",
+    "audience": "首次接触月均数据的学生",
     "duration_seconds": 75,
     "slide_count": 3,
     "slides": [
       {
-        "title": "同一个月份怎样比较？",
+        "title": "为什么同月成对？",
         "sources": [
           {
             "file": "source.md",
@@ -37,9 +37,9 @@
         ],
         "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
         "exhibit": {
-          "heading": "研究问题",
-          "takeaway": "一个月构成一对",
-          "scope": "同一站点、相同历月。"
+          "heading": "提问",
+          "takeaway": "先找相同月份",
+          "scope": "同一月份各取一个站点月均值。"
         },
         "notes": "这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。",
         "transition": "接着看逐月结果。",
@@ -47,10 +47,11 @@
         "body": [
           "这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。"
         ],
-        "seconds": 16
+        "seconds": 16,
+        "rehearsal_cue": "请听众指出每一对的观测单位。"
       },
       {
-        "title": "四个同月差值均为正",
+        "title": "先核对一个月，再读全图",
         "sources": [
           {
             "file": "source.md",
@@ -60,9 +61,9 @@
         ],
         "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
         "exhibit": {
-          "heading": "读图结论",
-          "takeaway": "2.59–3.44 ppm",
-          "scope": "使用月均值，保留原始单位。"
+          "heading": "现场读图",
+          "takeaway": "2 月相差 3.44 ppm",
+          "scope": "两年 2 月记录为 408.52 与 411.96 ppm。"
         },
         "notes": "四组 2019 年月均值都高于 2018 年同月，差值范围 2.59 至 3.44 ppm。",
         "transition": "最后把结论与限制放在一起。",
@@ -75,13 +76,19 @@
           ],
           "unit": "ppm",
           "kind": "bar",
-          "name": "同月差值"
+          "name": "同月差值",
+          "chart_title": "同月差值",
+          "series_labels": {
+            "difference_ppm": "同月差值"
+          },
+          "category_axis_title": "月份"
         },
         "minimum_seconds": 10,
-        "weight": 3
+        "weight": 3,
+        "rehearsal_cue": "先读两个原值，再看图中的差。"
       },
       {
-        "title": "什么结论越过了证据？",
+        "title": "能否推广到全年？",
         "sources": [
           {
             "file": "source.md",
@@ -91,9 +98,9 @@
         ],
         "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
         "exhibit": {
-          "heading": "适用范围",
-          "takeaway": "限定在这四组观测",
-          "scope": "月均差值不能代替全年增长率。"
+          "heading": "答问边界",
+          "takeaway": "这里仅看四个月",
+          "scope": "要回答全年问题，需要全年数据。"
         },
         "notes": "四个月的同月比较无法给出全年平均增长率或归因。",
         "transition": "结束。",
@@ -102,7 +109,8 @@
           "四个月的同月比较无法给出全年平均增长率或归因。"
         ],
         "minimum_seconds": 10,
-        "weight": 1
+        "weight": 1,
+        "rehearsal_cue": "留时间回答季节性与范围问题。"
       }
     ],
     "sources": [

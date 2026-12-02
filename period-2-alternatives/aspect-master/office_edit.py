@@ -79,8 +79,10 @@ class ImportParts:
                 child=self.copy(absolute(old,r.get('Target')));r.set('Target',pp.relpath(child,pp.dirname(new)))
             self.target[relpart(new)]=dump(rel)
         return new
-def geometry(shape,target,source_size,target_size):
-    w,h=source_size;tw,th=target_size;scale=min(tw/w,th/h)
+def geometry(shape,target,source_size,target_size,frame=None):
+    w,h=source_size;tw,th=target_size;sx=sy=tx=ty=0
+    if frame:(sx,sy,w,h),(tx,ty,tw,th)=frame
+    scale=min(tw/w,th/h)
     x,y,cx,cy=shape.left,shape.top,shape.width,shape.height
     if any(v is None for v in (x,y,cx,cy)):return
     xfrm=target.find(tag(P,'xfrm'))
@@ -93,12 +95,14 @@ def geometry(shape,target,source_size,target_size):
     if table is not None:
         for element in table.iter(tag(A,'gridCol')):element.set('w',str(round(int(element.get('w'))*scale)))
         for element in table.iter(tag(A,'tr')):element.set('h',str(round(int(element.get('h'))*scale)))
-    for name,args in [('off',{'x':round((tw-w*scale)/2+x*scale),'y':round((th-h*scale)/2+y*scale)}),('ext',{'cx':round(cx*scale),'cy':round(cy*scale)})]:
+    for name,args in [('off',{'x':round(tx+(tw-w*scale)/2+(x-sx)*scale),'y':round(ty+(th-h*scale)/2+(y-sy)*scale)}),('ext',{'cx':round(cx*scale),'cy':round(cy*scale)})]:
         node=xfrm.find(tag(A,name))
         if node is None:node=X.SubElement(xfrm,tag(A,name))
         for k,v in args.items():node.set(k,str(v))
 def adapt(p,root,out):
     from slides import choose_layout
+    from content_fit import frame_for, bbox, readbacks
+    fits=[]
     src=inside(root,p['starting_deck']);template=inside(root,p['template'])
     donor=Presentation(src);model=Presentation(template);items=loadzip(src);incoming=ImportParts(items,loadzip(template))
     pres='ppt/presentation.xml';doc=xml(items[pres]);rel=xml(items[relpart(pres)]);masters=doc.find(tag(P,'sldMasterIdLst'))
@@ -107,7 +111,11 @@ def adapt(p,root,out):
     settings=p.get('layouts',[None]*len(donor.slides))
     if len(settings)!=len(donor.slides):raise ValueError('Supply a target layout for each original page.')
     for i,(sl,choice) in enumerate(zip(donor.slides,settings),1):
-        layout=choose_layout(model,choice); lname=incoming.copy(str(layout.part.partname).lstrip('/'));mname=incoming.copy(str(layout.slide_master.part.partname).lstrip('/'))
+        layout=choose_layout(model,choice)
+        setting=p.get("content_regions",{}).get(str(i),p.get("content_region"))
+        frame=frame_for(sl,layout,setting,donor,model)
+        if frame:fits.append({"slide":i,"layout":layout.name,"source_emu":frame[0],"content_emu":frame[1],"objects":[]})
+        lname=incoming.copy(str(layout.part.partname).lstrip('/'));mname=incoming.copy(str(layout.slide_master.part.partname).lstrip('/'))
         if mname not in known:
             rid=1
             while 'rId'+str(rid) in existing:rid+=1
@@ -139,11 +147,13 @@ def adapt(p,root,out):
                             if child.tag in [tag(A,q) for q in ('latin','ea','cs','solidFill')]:rp.remove(child)
             else:
                 if ph is not None:ph.getparent().remove(ph)
-                geometry(shape,el,(donor.slide_width,donor.slide_height),(model.slide_width,model.slide_height))
+                geometry(shape,el,(donor.slide_width,donor.slide_height),(model.slide_width,model.slide_height),frame if not shape.is_placeholder else None)
+                if frame and not shape.is_placeholder and bbox(shape):fits[-1]["objects"].append({"id":shape.shape_id,"name":shape.name,"before_emu":bbox(shape)})
             page_map.append({'shape':shape.shape_id,'placeholder':hit.placeholder_format.idx if hit is not None else None})
         items[part]=dump(page);mapping.append({'slide':i,'source_part':part,'layout':layout.name,'target_part':lname,'objects':page_map})
     size=doc.find(tag(P,'sldSz'));size.set('cx',str(model.slide_width));size.set('cy',str(model.slide_height))
     items[pres]=dump(doc);items[relpart(pres)]=dump(rel);items['[Content_Types].xml']=dump(incoming.tct)
     savezip(items,out/'presentation.pptx');write(out/'slide-map.json',mapping)
+    readbacks(Presentation(out/'presentation.pptx'),fits);write(out/'content-fit.json',fits)
     write(out/'edit-log.json',{'original':p['starting_deck'],'sha256':digest(src),'template':p['template'],'template_sha256':digest(template),'slides':mapping})
     return {'editable':'presentation.pptx','pages':len(mapping),'imported_template_parts':len(incoming.names)}

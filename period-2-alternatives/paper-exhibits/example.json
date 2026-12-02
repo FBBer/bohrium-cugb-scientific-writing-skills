@@ -83,7 +83,12 @@
           ],
           "unit": "ppm",
           "kind": "bar",
-          "name": "同月差值"
+          "name": "同月差值",
+          "chart_title": "同月差值",
+          "series_labels": {
+            "difference_ppm": "同月差值"
+          },
+          "category_axis_title": "月份"
         },
         "seconds": 35
       },

@@ -104,6 +104,9 @@ def build(p,root,out,mode):
         if note:slide.notes_slide.notes_text_frame.text=note
         if s.get('source_label'):add_text(slide,prs,[.07,.91,.86,.06],s['source_label'],11,'Source and scope')
         sec=s.get('seconds',0)
+        if s.get('rehearsal_cue'):
+            from talk_layout import cue_label
+            cue_label(slide,prs,elapsed,elapsed+sec,s['rehearsal_cue'])
         if type(sec) not in (int,float) or sec<0:raise ValueError('Use nonnegative slide seconds.')
         timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa')});elapsed+=sec
         notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')

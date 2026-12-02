@@ -51,6 +51,9 @@ def add_visual(slide,prs,pic,root):
     sh=slide.shapes.add_picture(stream,int(x+(w-nw)/2),int(y+(h-nh)/2),nw,nh);sh.name=pic.get('id','Source figure')
 def build(p,root,out,mode):
     if p.get('starting_deck'):
+        if p.get('chart_edits'):
+            from chart_edit import build as update_cells
+            return update_cells(p,root,out,mode)
         from office_edit import adapt,edit_deck
         if p.get('template') and not p.get('edits'):return adapt(p,root,out)
         return edit_deck(p,root,out)
@@ -104,6 +107,9 @@ def build(p,root,out,mode):
         if note:slide.notes_slide.notes_text_frame.text=note
         if s.get('source_label'):add_text(slide,prs,[.07,.91,.86,.06],s['source_label'],11,'Source and scope')
         sec=s.get('seconds',0)
+        if s.get('rehearsal_cue'):
+            from talk_layout import cue_label
+            cue_label(slide,prs,elapsed,elapsed+sec,s['rehearsal_cue'])
         if type(sec) not in (int,float) or sec<0:raise ValueError('Use nonnegative slide seconds.')
         timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa')});elapsed+=sec
         notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')

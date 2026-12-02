@@ -62,3 +62,12 @@ def cues(plan,out):
         for n,s in enumerate(plan['slides'],1):
             stop=t+s.get('seconds',0);refs=' | '.join(str(r['file'])+' '+str(r.get('loc','')) for r in s.get('sources',[]))
             w.writerow([n,t,stop,s['title'],plan.get('audience',''),s.get('notes',''),s.get('transition',''),s.get('qa',''),refs]);t=stop
+
+def cue_label(slide,prs,start,end,cue):
+    from slides import add_text
+    def clock(v):
+        m,s=divmod(int(v),60)
+        return f'{m:02d}:{s:02d}'
+    shape=add_text(slide,prs,[.065,.842,.89,.056],clock(start)+'–'+clock(end)+'   '+cue,15,'Rehearsal timing cue')
+    for para in shape.text_frame.paragraphs:
+        para.font.bold=True;para.font.color.rgb=RGBColor.from_string('245B64')
