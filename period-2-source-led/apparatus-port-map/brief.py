@@ -70,11 +70,17 @@ def build_brief(root,work):
     case=read(root/'case.json')
     inventory=read(work/'inventory.json')
     index=read(work/'sources.json')
-    decks={}; issues={}
+    decks={};issues={};figures={}
     for file in inventory:
         if Path(file).suffix.casefold()=='.pptx':
             try: decks[file]=slide_detail(root/file)
             except (ImportError,ValueError,KeyError,TypeError,AttributeError,OSError) as err: issues[file]=str(err)
+        if Path(file).suffix.casefold()=='.pdf':
+            try:
+                from paper_index import scan
+                figures[file]=scan(root/file)
+            except (ImportError,RuntimeError,ValueError,OSError) as err:issues[file]=str(err)
+    write(work/'figure-candidates.json',figures)
     write(work/'slide-locations.json',{'decks':decks,'unreadable':issues})
     anchors={(s['source'],s['location']) for s in index['sources']}
     def add(file,loc,txt):
@@ -87,6 +93,9 @@ def build_brief(root,work):
             add(file,obj['anchor'],obj.get('text',''))
             for cell in obj.get('cells',[]):add(file,cell['anchor'],cell['text'])
             enrich(file,obj.get('children',[]))
+    for file,captions in figures.items():
+        for rec in captions:
+            add(file,'p'+str(rec['page'])+'/'+rec['label'],rec['caption'])
     for deck,slides in decks.items():
         for slide in slides:
             enrich(deck,slide['objects']);note=slide['notes'];add(deck,note['anchor'],note['text'])

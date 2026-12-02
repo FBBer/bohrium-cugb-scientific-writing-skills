@@ -34,3 +34,5 @@ facts 为可选数组。每项给出 id、kind、object（figure 或 id:图元ID
 若材料区分接口或信号端，给相关 nodes 添加 ports 名称数组，在对应边用 from_port、to_port 指向原件中的名称。成图时检查端口存在，并将两个端点、关系类型和来源位置保留在可编辑连线的属性及说明中。
 
 数值必须同时出现在实际图元或页面，且等于来源复算值。若可见句子包含多个数，measurement.visible_span 指定只含目标数的原句片段，例如“相差 3 cm”。mean_paired_difference 读取按（后、前）排列的成对单元格，报告配对差值的算术均值。计划可给 answer，包含 conclusion、evidence（facts 的 ID 列表）、scope；成功复核后，findings.md 和主结果会包含真实结论、来源与范围。
+
+论文图表的物理页、图号、原图注与邻近图像的坐标保存在工作区 figure-candidates.json。命令 python3 paper_index.py 论文.pdf --page 5 --preview /app/work/原页.png 可叠加图注和图像候选边界。看过原页后再确定裁图，保留坐标轴、图例与单位。纯矢量、多图拼页或扫描材料需要逐页目视定位。来源可用图号定位，如 p5/Figure 1。

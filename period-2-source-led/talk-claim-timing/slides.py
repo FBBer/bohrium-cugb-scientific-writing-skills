@@ -43,7 +43,11 @@ def add_visual(slide,prs,pic,root):
             if not 1<=int(pic['page'])<=len(doc):raise ValueError('PDF page outside source document.')
             page=doc[int(pic['page'])-1];clip=fitz.Rect(pic['clip_pt']) if 'clip_pt' in pic else page.rect
             if clip.is_empty or not page.rect.contains(clip):raise ValueError('Figure crop outside PDF page')
-            stream=BytesIO(page.get_pixmap(matrix=fitz.Matrix(2,2),clip=clip,alpha=False).tobytes('png'))
+            target_width=prs.slide_width/914400*pic.get('box',[.52,.24,.42,.48])[2]
+            requested=float(pic.get('render_dpi',220))
+            if not 72<=requested<=600:raise ValueError('Set render_dpi between 72 and 600 for a paper crop.')
+            scale=min(8,3200/max(clip.width,clip.height),max(1,target_width*requested/clip.width))
+            stream=BytesIO(page.get_pixmap(matrix=fitz.Matrix(scale,scale),clip=clip,alpha=False).tobytes('png'))
     else:stream=BytesIO(path.read_bytes())
     x,y,w,h=box(prs,pic.get('box',[.52,.24,.42,.48]))
     with Image.open(stream) as im:iw,ih=im.size
