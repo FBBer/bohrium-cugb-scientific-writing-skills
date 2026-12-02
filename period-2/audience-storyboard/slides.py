@@ -40,6 +40,7 @@ def add_visual(slide,prs,pic,root):
     if path.suffix.lower()=='.pdf':
         import fitz
         with fitz.open(path) as doc:
+            if not 1<=int(pic['page'])<=len(doc):raise ValueError('PDF page outside source document.')
             page=doc[int(pic['page'])-1];clip=fitz.Rect(pic['clip_pt']) if 'clip_pt' in pic else page.rect
             if clip.is_empty or not page.rect.contains(clip):raise ValueError('Figure crop outside PDF page')
             stream=BytesIO(page.get_pixmap(matrix=fitz.Matrix(2,2),clip=clip,alpha=False).tobytes('png'))
@@ -61,28 +62,48 @@ def build(p,root,out,mode):
     if p.get('slide_count',len(story))!=len(story):raise ValueError('Requested page count differs from storyboard.')
     if p.get('duration_seconds') is not None and sum(s.get('seconds',0) for s in story)!=p['duration_seconds']:
         raise ValueError('Slide durations must add up to the specified total.')
-    evidence=[]
+    evidence=[];timeline=[];elapsed=0;notes=[]
     for n,s in enumerate(story,1):
         layout=choose_layout(prs,s.get('layout'));slide=prs.slides.add_slide(layout)
         title=slide.shapes.title
         if title is None:title=add_text(slide,prs,[.06,.05,.88,.13],s['title'],30,'Claim')
         else:title.text=s['title']
+        if p.get('title_align')=='left':
+            from pptx.enum.text import PP_ALIGN
+            for para in title.text_frame.paragraphs:para.alignment=PP_ALIGN.LEFT
         body=s.get('body',[])
         if body:
             ph=next((x for x in slide.placeholders if x!=title and x.placeholder_format.type in (PP_PLACEHOLDER.BODY,PP_PLACEHOLDER.OBJECT,PP_PLACEHOLDER.SUBTITLE)),None)
             if ph is not None and 'body_box' not in s:write_body(ph.text_frame,body)
             else:add_text(slide,prs,s.get('body_box',[.06,.24,.87,.46]),'\n'.join(body),20,'Body')
+        chart_map=[]
+        if s.get('chart'):
+            from native_chart import insert
+            chart_map=insert(slide,prs,s['chart'],root,s['chart'].get('box',[.1,.29,.80,.55]))
         if s.get('picture'):add_visual(slide,prs,s['picture'],root)
         if s.get('table'):
             t=s['table'];rows=t['rows']
             if not rows or not rows[0] or len({len(r) for r in rows})!=1:raise ValueError('Require a rectangular editable table')
             tbl=slide.shapes.add_table(len(rows),len(rows[0]),*box(prs,t.get('box',[.08,.51,.83,.31]))).table
             for i,row in enumerate(rows):
-                for j,v in enumerate(row):tbl.cell(i,j).text=str(v)
+                for j,v in enumerate(row):
+                    cell=tbl.cell(i,j);cell.text=str(v)
+                    from pptx.enum.text import MSO_ANCHOR,PP_ALIGN
+                    cell.vertical_anchor=MSO_ANCHOR.MIDDLE
+                    for para in cell.text_frame.paragraphs:
+                        para.font.size=Pt(t.get('font_pt',18));para.font.bold=(i==0);para.alignment=PP_ALIGN.CENTER
         note='\n'.join(filter(None,[s.get('notes'),s.get('transition'),s.get('qa')]))
+        citations=' · '.join(str(r.get('file',''))+' '+str(r.get('loc','')) for r in s.get('sources',[]))
+        note='\n'.join(filter(None,[note,citations]))
         if note:slide.notes_slide.notes_text_frame.text=note
+        if s.get('source_label'):add_text(slide,prs,[.07,.91,.86,.06],s['source_label'],11,'Source and scope')
+        sec=s.get('seconds',0)
+        if type(sec) not in (int,float) or sec<0:raise ValueError('Use nonnegative slide seconds.')
+        timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa')});elapsed+=sec
+        notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')
         evidence.append({'slide':n,'title':s['title'],'layout':layout.name,'layout_part':str(layout.part.partname),
-                         'sources':s.get('sources',[]),'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})
+                         'sources':s.get('sources',[]),'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})
     prs.save(out/'presentation.pptx')
+    write(out/'timing.json',timeline);(out/'speaker-notes.md').write_text('\n'.join(notes),encoding='utf-8')
     write(out/'storyboard.json',p);write(out/'slide-map.json',evidence)
     return {'editable':'presentation.pptx','pages':len(story)}

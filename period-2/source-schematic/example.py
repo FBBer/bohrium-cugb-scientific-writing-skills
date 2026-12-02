@@ -9,10 +9,11 @@ def create(base):
     for name,text in e['files'].items():(src/name).write_text(text,encoding='utf-8')
     p=e['plan']
     if 'template' in p:
-        from pptx import Presentation
-        from pptx.util import Inches
-        prs=Presentation();prs.slide_width=Inches(13.333);prs.slide_height=Inches(7.5)
-        prs.save(src/p['template'])
+        from teaching import sample_template
+        sample_template(src/p['template'])
+    if 'starting_deck' in p:
+        from teaching import original_deck
+        original_deck(src/p['starting_deck'])
     write(base/'work'/'plan.json',p)
     return src
 if __name__=='__main__':

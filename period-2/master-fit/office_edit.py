@@ -92,6 +92,10 @@ def geometry(shape,target,source_size,target_size):
         if prop is None:return
         xfrm=prop.find(tag(A,'xfrm'))
         if xfrm is None:xfrm=X.Element(tag(A,'xfrm'));prop.insert(0,xfrm)
+    table=target.find('.//'+tag(A,'tbl'))
+    if table is not None:
+        for element in table.iter(tag(A,'gridCol')):element.set('w',str(round(int(element.get('w'))*scale)))
+        for element in table.iter(tag(A,'tr')):element.set('h',str(round(int(element.get('h'))*scale)))
     for name,args in [('off',{'x':round((tw-w*scale)/2+x*scale),'y':round((th-h*scale)/2+y*scale)}),('ext',{'cx':round(cx*scale),'cy':round(cy*scale)})]:
         node=xfrm.find(tag(A,name))
         if node is None:node=X.SubElement(xfrm,tag(A,name))

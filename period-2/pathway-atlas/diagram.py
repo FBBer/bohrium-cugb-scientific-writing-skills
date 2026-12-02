@@ -36,6 +36,9 @@ def wrap(s,units):
                 if width(cur+c)>units: lines.append(cur);cur=''
                 cur+=c
         else: cur+=tok if cur else tok.lstrip()
+    if lines and cur and width(cur.strip())<2.1 and len(lines[-1])>4:
+        tail=lines[-1][-2:]
+        if all(unicodedata.east_asian_width(c) in 'WF' for c in tail):lines[-1]=lines[-1][:-2];cur=tail+cur
     return lines+[cur.rstrip()] if cur else lines or ['']
 def route(start,end,boxes):
     """Orthogonal visibility grid; turns cost more than a short straight detour."""
@@ -147,14 +150,34 @@ def build(plan,root,out,mode):
             if n.get('kind'):glyph(ng,n['kind'],nx+23,ny+nh/2)
             tx=nx+nw/2+(16 if n.get('kind') else 0)
             for j,s in enumerate(rows[n['id']]):label(ng,tx,ny+nh/2-(len(rows[n['id']])-1)*10+6+j*21,s,17,'middle')
+    ports=defaultdict(list)
+    def side(pt,box):
+        x,y,w,h=box
+        if pt[0]==x:return 'left'
+        if pt[0]==x+w:return 'right'
+        return 'top' if pt[1]==y else 'bottom'
+    endpoints={}
     for i,e in enumerate(edges):
-        a,b=anchors(boxes[e['from']],boxes[e['to']])
+        if e['from']==e['to']:continue
+        for end,pt in zip(('from','to'),anchors(boxes[e['from']],boxes[e['to']])):
+            key=(e[end],side(pt,boxes[e[end]]));ports[key].append((i,end));endpoints[i,end]=key
+    def port(i,end):
+        key=endpoints[i,end];items=ports[key];f=(items.index((i,end))+1)/(len(items)+1);x,y,w,h=boxes[key[0]]
+        if key[1]=='left':return (x,y+h*f),(x-10,y+h*f)
+        if key[1]=='right':return (x+w,y+h*f),(x+w+10,y+h*f)
+        if key[1]=='top':return (x+w*f,y),(x+w*f,y-10)
+        return (x+w*f,y+h),(x+w*f,y+h+10)
+    padded=[(x-3,y-3,w+6,h+6) for x,y,w,h in boxes.values()]
+    for i,e in enumerate(edges):
         if e['from']==e['to']:
             x,y,w,h=boxes[e['from']]; pts=[(x+w,y+h*.65),(x+w+10,y+h*.65),(x+w+10,y-10),(x+w*.7,y-10),(x+w*.7,y)]
-        else:pts=route(a,b,list(boxes.values()))
+        else:
+            a,ao=port(i,'from');b,bo=port(i,'to');pts=[a,*route(ao,bo,padded),b]
         typ=e.get('type','flow')
         pe=add(paths,'polyline',id=e.get('id',f'edge-{i+1}'),points=' '.join(f'{x:.2f},{y:.2f}' for x,y in pts),fill='none',stroke='black',stroke_width=2)
-        edge_style(pe,typ);add(pe,'title').text=e.get('label',typ)
+        edge_style(pe,typ)
+        if e.get('certainty')=='indirect':pe.set('stroke-dasharray','5 4')
+        add(pe,'title').text=e.get('label',typ)
     lg=add(svg,'g',id='legend')
     for x,y,typ,s in slots:
         el=line(lg,x,y-5,x+29,y-5,stroke='black',stroke_width=1.9);edge_style(el,typ);label(lg,x+38,y,s,15)
