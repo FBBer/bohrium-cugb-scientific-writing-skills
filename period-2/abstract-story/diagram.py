@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from itertools import count
 from pathlib import Path
 from casework import write
+from fonts import choose
 
 NS='http://www.w3.org/2000/svg'
 ET.register_namespace('',NS)
@@ -131,7 +132,7 @@ def build(plan,root,out,mode):
     ht=ly+24+len(caption)*20
     mm=plan.get('width_mm',180)
     svg=ET.Element('{'+NS+'}svg',{'width':f'{mm}mm','height':f'{mm*ht/wid:.3f}mm','viewBox':f'0 0 {wid} {ht}',
-                'font-family':plan.get('font','Noto Sans CJK SC, PingFang SC, DejaVu Sans, sans-serif'),'fill':'black'})
+                'font-family':choose(plan.get('font'))[0],'fill':'black'})
     marker_defs(svg);add(svg,'rect',x=0,y=0,width=wid,height=ht,fill='white')
     for i,s in enumerate(titlelines):label(svg,left,40+i*32,s,26,weight='bold')
     bg=add(svg,'g',id='groups');paths=add(svg,'g',id='relations');fg=add(svg,'g',id='entities')

@@ -1,12 +1,14 @@
 """Produce actual previews of a native file with a fresh output/profile per conversion."""
 from pathlib import Path
 import shutil
+import os
+from fonts import choose
 import subprocess
 import tempfile
 from casework import write
 
-def call(args):
-    proc=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=120)
+def call(args,env=None):
+    proc=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=120,env=env)
     if proc.returncode:raise RuntimeError(proc.stderr[-700:] or proc.stdout[-700:] or 'Renderer failed')
 def export(out,editable,plan):
     src=out/editable
@@ -18,7 +20,16 @@ def export(out,editable,plan):
             import fitz
             try:
                 import cairosvg
-                cairosvg.svg2pdf(url=str(src),write_to=str(pdf))
+                from lxml import etree
+                tree=etree.parse(str(src),etree.XMLParser(resolve_entities=False,no_network=True))
+                for node in tree.iter():
+                    family=node.get('font-family')
+                    if family and ',' in family:
+                        # Cairo's toy text API can mistake a CSS family list for one missing font.
+                        candidates=[f.strip().strip(chr(34)+chr(39)) for f in family.split(',')]
+                        actual=next((f for f in candidates if choose(f)[0]==f and choose(f)[1]),choose()[0])
+                        node.set('font-family',actual)
+                cairosvg.svg2pdf(bytestring=etree.tostring(tree),url=str(src),write_to=str(pdf))
                 engine='CairoSVG'
             except (ImportError,OSError):
                 if not shutil.which('inkscape'):raise RuntimeError('Install CairoSVG with Cairo or Inkscape.')
@@ -32,8 +43,15 @@ def export(out,editable,plan):
         office=shutil.which('soffice') or shutil.which('libreoffice')
         if not office:raise RuntimeError('LibreOffice unavailable: editable presentation retained; record missing preview.')
         with tempfile.TemporaryDirectory() as tmp:
-            profile=(Path(tmp)/'profile').as_uri()
-            call([office,'-env:UserInstallation='+profile,'--headless','--convert-to','pdf','--outdir',tmp,src])
+            profile=Path(tmp)/'profile'
+            env=os.environ.copy()
+            family,filename=choose(plan.get('font'))
+            if filename:
+                private=profile/'user'/'fonts';private.mkdir(parents=True)
+                (private/Path(filename).name).symlink_to(Path(filename).resolve())
+                env['SAL_FONTPATH']=str(private)+os.pathsep+env.get('SAL_FONTPATH','')
+                env['SAL_FONTPATH_PRIVATE']=str(private)
+            call([office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to','pdf','--outdir',tmp,src],env)
             generated=Path(tmp)/pdf.name
             if not generated.is_file():raise RuntimeError('Office renderer produced no PDF.')
             shutil.copyfile(generated,pdf)

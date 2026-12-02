@@ -49,6 +49,10 @@ def add_visual(slide,prs,pic,root):
     scale=min(w/iw,h/ih);nw,nh=int(iw*scale),int(ih*scale);stream.seek(0)
     sh=slide.shapes.add_picture(stream,int(x+(w-nw)/2),int(y+(h-nh)/2),nw,nh);sh.name=pic.get('id','Source figure')
 def build(p,root,out,mode):
+    if p.get('starting_deck'):
+        from office_edit import adapt,edit_deck
+        if p.get('template') and not p.get('edits'):return adapt(p,root,out)
+        return edit_deck(p,root,out)
     template=p.get('template')
     prs=Presentation(inside(root,template)) if template else Presentation()
     clear_sample_slides(prs)

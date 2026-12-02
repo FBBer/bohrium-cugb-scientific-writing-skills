@@ -21,10 +21,13 @@ def main():
     if a.stage=='inspect':
         print(json.dumps(inspect(root,work),ensure_ascii=False));return
     mode=read(Path(__file__).with_name('topic.json'))['mode']
-    if mode=='chart':from chart import build
+    plan=read(a.plan or work/'plan.json')
+    if plan.get('starting_svg') and mode in ('scheme','chart','pathway','apparatus','abstract'):
+        from svg_edit import build
+    elif mode=='chart':from chart import build
     elif mode in ('scheme','pathway','apparatus','abstract'):from diagram import build
     else:from slides import build
-    plan=read(a.plan or work/'plan.json');work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     product=build(plan,root,out,mode)
     rendered=export(out,product['editable'],plan)
     report={'case_id':case['case_id'],'product':product,'rendered':rendered}
