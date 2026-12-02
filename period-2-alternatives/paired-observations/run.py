@@ -23,7 +23,7 @@ def main():
         if case['case_id']!=report['case_id']:raise ValueError('Work and input case IDs differ.')
         finalize(case,report,report['files'],work,out,a.fields);print('Verified',out/'result.json');return
     plan=read(a.plan or work/'plan.json')
-    if plan.get('starting_svg') and mode in ('scheme','chart','pathway','apparatus','abstract'):from svg_edit import build
+    if plan.get('starting_svg') and mode in ('scheme','chart','pathway','apparatus','abstract'):from svg_delta import build
     elif mode=='chart' and plan.get('kind')=='paired':from paired import build
     elif mode=='chart':from chart import build
     elif mode in ('scheme','pathway','apparatus','abstract'):from diagram import build
