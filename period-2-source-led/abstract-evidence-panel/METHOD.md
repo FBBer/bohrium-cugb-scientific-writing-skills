@@ -1,0 +1,34 @@
+# 图形摘要的接口与检查
+
+新建的计划以 `title, groups, nodes, edges` 为骨架。groups 项用 id、label、可选 color。nodes 项用 id、group、label、sources，可加 row 调整同组次序。edges 项用 from、to、type、sources，可加 id、label。类型可用 flow、sequence、activates、inhibits、binds、association、transfer、signal、feedback、evidence、inferred；间接作用可在保留原类型的同时设 certainty 为 indirect。legend 将本次实际使用的类型映成目标语言。width_mm 控制物理宽度，dpi 控制印刷预览，caption 保存材料条件。
+
+修原图时，计划直接填写 starting_svg 和 edits。每个 edits 项用原元素 id；改文字填 old 和 text，改视觉属性填 attributes 对象。按唯一的原字串或原 ID 执行，多个同名对象先到 inventory.json 核实。运行产生 edit-log.json 及同一渲染器的逐页 comparison 记录；原始输入保留。
+
+如果正文提供了趋势数据，inset 用 file、x、y、title、xlabel、ylabel 指向原始 CSV 数值列；空值在曲线上形成真实断点，inset-data-map.json 记录行号。
+
+## 最小调用示例
+
+在本 Skill 目录内，用一个新的可写目录运行下列示例。example.py 只生成标明为教学示例的材料；比赛运行读取本次实际附件。
+
+```sh
+D=$(mktemp -d)
+python3 example.py "$D"
+python3 run.py inspect --input "$D/input" --work "$D/work" --output "$D/output"
+python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
+```
+
+检查 `$D/output/result.json`、实际可编辑文件及对应的渲染预览。多次重画应指向同一版输入和计划。版本 3.0，使用 Python 3.9+。用镜像已有的 PyMuPDF、Pillow、lxml；示意图导出还需要 CairoSVG 与 Cairo 或 Inkscape，数据图使用 matplotlib 和 openpyxl（XLSX），演示稿使用 python-pptx 及 LibreOffice。可通过 fontconfig 查找本机包含目标文字的字体；推荐 Noto Sans CJK SC。渲染失败会留下可编辑稿、实际错误与 partial 状态。
+
+## 复核与其他格式
+
+先看缩略图判断阅读顺序，再放大核对标注与原材料；对编辑工作并看原件与成品。定位相同内容时必须补足页、行、表列、实验条件。示例使用可编辑 SVG 或原生 PPTX，PDF 是实际导出件，PNG 可用来查看结果。其他强制格式、复杂外部媒体或多面板构图按案例用原生工具补做，核对相对路径和真实内容。自行产生额外交付物时，可用 `python3 casework.py deliver -h` 查看如何把真实输出和自定义字段绑定到原契约。
+
+原始材料没有提供的关系、数值、显著性和额外推论应列为待核。来源匹配和文件检查只验证对应证据与技术结构；最后要逐项判断该证据能否支撑图面或页级主张。
+
+## 逐项复核
+
+facts 为可选数组。每项给出 id、kind、object（figure 或 id:图元ID）、text（成品中可见的原文），以及 sources（file、loc、quote）。脚本反查原始附件和成品对象；文献支持的因果强度仍需结合原段判断。含测量的主张可另给 measurement，包含 operation、cells、expected、unit。cells 按运算顺序列出 file、row、column，XLSX 另给 sheet。行从 1 开始并包含表头。difference 取第一项减第二项，ratio 取第一项除以第二项，percent_change 用第二项绝对值作分母；有依据的逐位舍入由 decimals 指定。原始缺测不填零。
+
+若材料区分接口或信号端，给相关 nodes 添加 ports 名称数组，在对应边用 from_port、to_port 指向原件中的名称。成图时检查端口存在，并将两个端点、关系类型和来源位置保留在可编辑连线的属性及说明中。
+
+数值必须同时出现在实际图元或页面，且等于来源复算值。若可见句子包含多个数，measurement.visible_span 指定只含目标数的原句片段，例如“相差 3 cm”。mean_paired_difference 读取按（后、前）排列的成对单元格，报告配对差值的算术均值。计划可给 answer，包含 conclusion、evidence（facts 的 ID 列表）、scope；成功复核后，findings.md 和主结果会包含真实结论、来源与范围。

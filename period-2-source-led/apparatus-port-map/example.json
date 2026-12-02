@@ -1,0 +1,235 @@
+{
+  "case": {
+    "case_id": "example-apparatus-port-map",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "实验装置与技术路线图。示例材料，仅用于演示接口。",
+  "files": {
+    "source.md": "蓄水箱经循环泵向直线水槽供水。\n\n液位计测量水槽水位，信号进入时序记录。\n\n时序记录随后与水尺复核。\n"
+  },
+  "plan": {
+    "title": "循环水槽的测量与校验",
+    "groups": [
+      {
+        "id": "g0",
+        "label": "循环供水"
+      },
+      {
+        "id": "g1",
+        "label": "观测段"
+      },
+      {
+        "id": "g2",
+        "label": "测量记录"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "tank",
+        "label": "蓄水箱",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ],
+        "kind": "tank"
+      },
+      {
+        "id": "pump",
+        "label": "循环泵",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ],
+        "kind": "pump"
+      },
+      {
+        "id": "flume",
+        "label": "直线水槽",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ],
+        "kind": "vessel"
+      },
+      {
+        "id": "gauge",
+        "label": "液位计",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "液位计测量水槽水位，信号进入时序记录。"
+          }
+        ],
+        "kind": "sensor"
+      },
+      {
+        "id": "log",
+        "label": "时序记录",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "液位计测量水槽水位，信号进入时序记录。"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "label": "与水尺复核",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "时序记录随后与水尺复核。"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "tank",
+        "to": "pump",
+        "type": "transfer",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ]
+      },
+      {
+        "from": "pump",
+        "to": "flume",
+        "type": "transfer",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ]
+      },
+      {
+        "from": "flume",
+        "to": "gauge",
+        "type": "signal",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "液位计测量水槽水位，信号进入时序记录。"
+          }
+        ]
+      },
+      {
+        "from": "gauge",
+        "to": "log",
+        "type": "signal",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "液位计测量水槽水位，信号进入时序记录。"
+          }
+        ]
+      },
+      {
+        "from": "log",
+        "to": "review",
+        "type": "sequence",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "时序记录随后与水尺复核。"
+          }
+        ]
+      }
+    ],
+    "caption": "装置示意 · 实线空心箭头为供水，点线为测量信号。",
+    "width_mm": 180,
+    "dpi": 230,
+    "legend": {
+      "association": "相关观测",
+      "activates": "促进",
+      "signal": "测量信号",
+      "transfer": "物料流",
+      "sequence": "先后顺序",
+      "flow": "流向",
+      "binds": "结合",
+      "evidence": "提供证据"
+    },
+    "procedure": [
+      {
+        "label": "建立循环供水",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ]
+      },
+      {
+        "label": "采集液位信号",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "液位计测量水槽水位，信号进入时序记录。"
+          }
+        ]
+      },
+      {
+        "label": "与水尺复核",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "时序记录随后与水尺复核。"
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-node",
+        "kind": "observation",
+        "object": "id:tank",
+        "text": "蓄水箱",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蓄水箱经循环泵向直线水槽供水。"
+          }
+        ]
+      }
+    ]
+  }
+}

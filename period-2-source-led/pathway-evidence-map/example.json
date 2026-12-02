@@ -1,0 +1,151 @@
+{
+  "case": {
+    "case_id": "example-pathway-evidence-map",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "生物机制图与通路图。示例材料，仅用于演示接口。",
+  "files": {
+    "source.md": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。\n\n质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。\n\n内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。\n\n出处为 Kinoshita 与 Shimazaki，EMBO Journal 18，5548–5558（1999），图 8–9。https://doi.org/10.1093/emboj/18.20.5548\n"
+  },
+  "plan": {
+    "title": "蚕豆保卫细胞的蓝光响应",
+    "groups": [
+      {
+        "id": "g0",
+        "label": "光信号"
+      },
+      {
+        "id": "g1",
+        "label": "质膜蛋白状态"
+      },
+      {
+        "id": "g2",
+        "label": "生化证据"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "light",
+        "label": "蓝光",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+          }
+        ]
+      },
+      {
+        "id": "enzyme",
+        "label": "H⁺-ATPase C 端磷酸化",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+          }
+        ]
+      },
+      {
+        "id": "binding",
+        "label": "14-3-3 蛋白",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。"
+          }
+        ]
+      },
+      {
+        "id": "activity",
+        "label": "ATP 水解活性变化",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "light",
+        "to": "enzyme",
+        "type": "activates",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+          }
+        ]
+      },
+      {
+        "from": "enzyme",
+        "to": "binding",
+        "type": "binds",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。"
+          }
+        ]
+      },
+      {
+        "from": "enzyme",
+        "to": "activity",
+        "type": "association",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。"
+          }
+        ]
+      }
+    ],
+    "caption": "蚕豆保卫细胞原生质体 · Kinoshita 与 Shimazaki，1999",
+    "width_mm": 180,
+    "dpi": 230,
+    "legend": {
+      "association": "相关观测",
+      "activates": "促进",
+      "signal": "测量信号",
+      "transfer": "物料流",
+      "sequence": "先后顺序",
+      "flow": "流向",
+      "binds": "结合",
+      "evidence": "提供证据"
+    },
+    "facts": [
+      {
+        "id": "f-node",
+        "kind": "observation",
+        "object": "id:light",
+        "text": "蓝光",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+          }
+        ]
+      }
+    ]
+  }
+}
