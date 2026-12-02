@@ -28,7 +28,7 @@ def build(p, root, out, mode):
     fig.suptitle(p['title'],x=.012,ha='left',fontweight='bold',fontsize=13)
     for ax,title in zip((left,right),ttl):
         ax.set_title(title,loc='left',fontsize=10,pad=8);ax.set_axisbelow(True)
-    left.grid(axis='y',lw=.5,alpha=.32);right.grid(axis='x',lw=.5,alpha=.32)
+    right.grid(axis='x',lw=.5,alpha=.32)
     right.axvline(0,color='#47595c',lw=.8,ls='--'); colors=['#216988','#b54c23']
     all_records=[]; diffs=[]; ypos=[]; names=[]; ends=[]
     for i,(key,cells) in enumerate(groups.items()):
@@ -61,6 +61,11 @@ def build(p, root, out, mode):
                           arrowprops={'arrowstyle':'-','color':'#52646b','lw':.55},annotation_clip=False)
     if p.get('pair_label'):right.set_ylabel(p['pair_label'])
     left.set_xlim(-.17,1.51 if len(ends)<=12 else 1.18);left.set_xticks([0,1],p.get('level_labels',levels))
+    lo,hi=left.get_ylim();xmin,xmax=left.get_xlim()
+    stop=(1.025-xmin)/(xmax-xmin)
+    for tick in left.get_yticks():
+        if lo<tick<hi:left.axhline(tick,xmin=0,xmax=stop,color='#bcc7c9',lw=.5,alpha=.55,zorder=0)
+    left.set_ylim(lo,hi)
     left.set_ylabel(p.get('ylabel',spec['y']))
     right.set_xlabel(p.get('difference_label',levels[1]+' − '+levels[0]))
     note=p.get('caption')
