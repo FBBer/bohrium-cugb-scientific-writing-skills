@@ -54,8 +54,13 @@ def build(p,root,out,mode):
         from office_edit import adapt,edit_deck
         if p.get('template') and not p.get('edits'):return adapt(p,root,out)
         return edit_deck(p,root,out)
+    from talk_layout import prepare, exhibit, cues
+    p=prepare(p,mode)
     template=p.get('template')
     prs=Presentation(inside(root,template)) if template else Presentation()
+    if not template and p.get('canvas')=='wide':
+        from pptx.util import Inches
+        prs.slide_width=Inches(13.333333);prs.slide_height=Inches(7.5)
     clear_sample_slides(prs)
     story=p['slides']
     if not story:raise ValueError('No pages supplied.')
@@ -92,6 +97,7 @@ def build(p,root,out,mode):
                     cell.vertical_anchor=MSO_ANCHOR.MIDDLE
                     for para in cell.text_frame.paragraphs:
                         para.font.size=Pt(t.get('font_pt',18));para.font.bold=(i==0);para.alignment=PP_ALIGN.CENTER
+        exhibit(slide,prs,s)
         note='\n'.join(filter(None,[s.get('notes'),s.get('transition'),s.get('qa')]))
         citations=' · '.join(str(r.get('file',''))+' '+str(r.get('loc','')) for r in s.get('sources',[]))
         note='\n'.join(filter(None,[note,citations]))
@@ -103,6 +109,7 @@ def build(p,root,out,mode):
         notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')
         evidence.append({'slide':n,'title':s['title'],'layout':layout.name,'layout_part':str(layout.part.partname),
                          'sources':s.get('sources',[]),'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})
+    cues(p,out)
     prs.save(out/'presentation.pptx')
     write(out/'timing.json',timeline);(out/'speaker-notes.md').write_text('\n'.join(notes),encoding='utf-8')
     write(out/'storyboard.json',p);write(out/'slide-map.json',evidence)

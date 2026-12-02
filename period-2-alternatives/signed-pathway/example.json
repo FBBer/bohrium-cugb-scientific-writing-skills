@@ -1,6 +1,6 @@
 {
   "case": {
-    "case_id": "example-pathway-atlas",
+    "case_id": "example-signed-pathway",
     "output_contract": {
       "required": [
         "case_id",
@@ -11,126 +11,116 @@
       ]
     }
   },
-  "task": "生物机制图与通路图。示例材料，仅用于演示接口。",
+  "task": "生物机制图与通路图。公开使用示例，按给定材料交付可编辑成果、来源定位和实际渲染。",
   "files": {
-    "source.md": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。\n\n质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。\n\n内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。\n\n出处为 Kinoshita 与 Shimazaki，EMBO Journal 18，5548–5558（1999），图 8–9。https://doi.org/10.1093/emboj/18.20.5548\n"
+    "primary-source.txt": "Park SY et al. Science 324, 1068–1071 (2009). https://doi.org/10.1126/science.1173041\n",
+    "source.md": "Park 等在 2009 年的原始研究中报告，脱落酸与 PYR1 结合。\n\n脱落酸存在时，PYR1 与 PP2C 类磷酸酶相互作用并抑制其活性。\n\n图面限定在这项研究报告的受体与磷酸酶关系。\n"
   },
   "plan": {
-    "title": "蚕豆保卫细胞的蓝光响应",
+    "title": "脱落酸感知与 PP2C 活性",
     "groups": [
       {
         "id": "g0",
-        "label": "光信号"
+        "label": "植物激素",
+        "color": "#a7cfd2"
       },
       {
         "id": "g1",
-        "label": "质膜蛋白状态"
+        "label": "受体",
+        "color": "#f2c291"
       },
       {
         "id": "g2",
-        "label": "生化证据"
+        "label": "下游作用",
+        "color": "#c1d9ad"
       }
     ],
     "nodes": [
       {
-        "id": "light",
-        "label": "蓝光",
+        "id": "aba",
+        "label": "脱落酸",
         "group": "g0",
         "sources": [
           {
             "file": "source.md",
             "loc": "L1-1",
-            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+            "quote": "Park 等在 2009 年的原始研究中报告，脱落酸与 PYR1 结合。"
           }
         ]
       },
       {
-        "id": "enzyme",
-        "label": "H⁺-ATPase C 端磷酸化",
+        "id": "receptor",
+        "label": "PYR1",
         "group": "g1",
         "sources": [
           {
             "file": "source.md",
             "loc": "L1-1",
-            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+            "quote": "Park 等在 2009 年的原始研究中报告，脱落酸与 PYR1 结合。"
           }
         ]
       },
       {
-        "id": "binding",
-        "label": "14-3-3 蛋白",
-        "group": "g2",
-        "sources": [
-          {
-            "file": "source.md",
-            "loc": "L5-5",
-            "quote": "内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。"
-          }
-        ]
-      },
-      {
-        "id": "activity",
-        "label": "ATP 水解活性变化",
+        "id": "phosphatase",
+        "label": "PP2C 活性",
         "group": "g2",
         "sources": [
           {
             "file": "source.md",
             "loc": "L3-3",
-            "quote": "质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。"
+            "quote": "脱落酸存在时，PYR1 与 PP2C 类磷酸酶相互作用并抑制其活性。"
           }
         ]
       }
     ],
     "edges": [
       {
-        "from": "light",
-        "to": "enzyme",
-        "type": "activates",
+        "id": "r1",
+        "from": "aba",
+        "to": "receptor",
+        "type": "binds",
+        "label": "结合",
         "sources": [
           {
             "file": "source.md",
             "loc": "L1-1",
-            "quote": "蚕豆保卫细胞原生质体响应蓝光时，质膜 H⁺-ATPase 的 C 端发生磷酸化。"
+            "quote": "Park 等在 2009 年的原始研究中报告，脱落酸与 PYR1 结合。"
           }
         ]
       },
       {
-        "from": "enzyme",
-        "to": "binding",
-        "type": "binds",
-        "sources": [
-          {
-            "file": "source.md",
-            "loc": "L5-5",
-            "quote": "内源 14-3-3 蛋白与磷酸化的质膜 H⁺-ATPase 结合。"
-          }
-        ]
-      },
-      {
-        "from": "enzyme",
-        "to": "activity",
-        "type": "association",
+        "id": "r2",
+        "from": "receptor",
+        "to": "phosphatase",
+        "type": "inhibits",
+        "label": "ABA 存在时抑制",
         "sources": [
           {
             "file": "source.md",
             "loc": "L3-3",
-            "quote": "质膜 H⁺-ATPase 的磷酸化与其 ATP 水解活性的变化相伴。"
+            "quote": "脱落酸存在时，PYR1 与 PP2C 类磷酸酶相互作用并抑制其活性。"
           }
         ]
       }
     ],
-    "caption": "蚕豆保卫细胞原生质体 · Kinoshita 与 Shimazaki，1999",
-    "width_mm": 180,
-    "dpi": 230,
     "legend": {
-      "association": "相关观测",
-      "activates": "促进",
-      "signal": "测量信号",
-      "transfer": "物料流",
-      "sequence": "先后顺序",
-      "flow": "流向",
+      "flow": "数据流",
+      "sequence": "步骤顺序",
       "binds": "结合",
-      "evidence": "提供证据"
-    }
+      "inhibits": "抑制",
+      "signal": "测量信号",
+      "association": "位置关联",
+      "transfer": "物质流"
+    },
+    "width_mm": 180,
+    "dpi": 220,
+    "caption": "Park 等，Science 2009 · 受体与磷酸酶的原始研究",
+    "sources": [
+      {
+        "file": "source.md",
+        "loc": "L1-1",
+        "quote": "Park 等在 2009 年的原始研究中报告，脱落酸与 PYR1 结合。"
+      }
+    ]
   }
 }

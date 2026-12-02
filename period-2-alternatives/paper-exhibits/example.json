@@ -1,6 +1,6 @@
 {
   "case": {
-    "case_id": "example-paper-talk",
+    "case_id": "example-paper-exhibits",
     "output_contract": {
       "required": [
         "case_id",
@@ -11,143 +11,112 @@
       ]
     }
   },
-  "task": "论文转学术 PPT。示例材料，仅用于演示接口。",
+  "task": "论文转学术 PPT。公开使用示例，按给定材料交付可编辑成果、来源定位和实际渲染。",
   "files": {
-    "source.md": "教学数据对两种标尺的示值作了三次成对记录。\n\n在 40、60、80 cm 三个设置下，标尺甲和乙各自读取同一液面。\n\n标尺甲的示值为 40、60、80 cm，标尺乙的示值为 41、61、81 cm。\n\n本次教学记录只有三个设置，不能把这个差值外推到全部量程。\n",
-    "pair.csv": "设置,标尺甲,标尺乙\n40,40,41\n60,60,61\n80,80,81\n"
+    "observations.csv": "month,year,ppm,source_line\n1,2018,408.15,761\n2,2018,408.52,762\n3,2018,409.59,763\n4,2018,410.45,764\n1,2019,411.03,773\n2,2019,411.96,774\n3,2019,412.18,775\n4,2019,413.54,776\n",
+    "wide.csv": "month,2018,2019,difference_ppm\n1,408.15,411.03,2.88\n2,408.52,411.96,3.44\n3,409.59,412.18,2.59\n4,410.45,413.54,3.09\n",
+    "provenance.txt": "NOAA Global Monitoring Laboratory, Trends in Atmospheric Carbon Dioxide. Mauna Loa monthly mean CO2 (ppm).\nhttps://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt\nFull source SHA256 e6d6c73cd73eab0ccc27123035a0adeab1a34584b91a06a8e6b82ad4a6664ec6\nOriginal line numbers appear in observations.csv. The four contrasts compare calendar-matched months and are not annual growth rates.\n",
+    "source.md": "NOAA 毛纳罗亚月平均二氧化碳序列由逐日均值构成。\n\n这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。\n\n四组 2019 年月均值都高于 2018 年同月，差值范围 2.59 至 3.44 ppm。\n\n四个月的同月比较无法给出全年平均增长率或归因。\n"
   },
   "plan": {
-    "title": "标尺比对",
-    "template": "template.pptx",
+    "title": "毛纳罗亚四个月的同月比较",
+    "canvas": "wide",
+    "title_align": "left",
+    "audience": "跨学科研究生",
+    "duration_seconds": 70,
+    "slide_count": 3,
     "slides": [
       {
-        "title": "两把标尺读同一液面",
-        "body": [
-          "三个设置，三组成对读数"
-        ],
-        "sources": [
-          {
-            "file": "source.md",
-            "loc": "L1-1",
-            "quote": "教学数据对两种标尺的示值作了三次成对记录。"
-          }
-        ],
-        "seconds": 18,
-        "notes": "先说明观察单位是同一液面下的一对读数。",
-        "layout": "观测报告",
-        "source_label": "教学比对记录 · L1-1",
-        "body_box": [
-          0.07,
-          0.39,
-          0.82,
-          0.27
-        ]
-      },
-      {
-        "title": "怎样保持读数可比？",
-        "body": [
-          "设置 40、60、80 cm",
-          "每次设置读取同一液面"
-        ],
+        "title": "同一个月份怎样比较？",
         "sources": [
           {
             "file": "source.md",
             "loc": "L3-3",
-            "quote": "在 40、60、80 cm 三个设置下，标尺甲和乙各自读取同一液面。"
+            "quote": "这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。"
           }
         ],
-        "seconds": 25,
-        "notes": "依次说明液面设置与成对读取。",
-        "layout": "观测报告",
-        "source_label": "教学比对记录 · L3-3",
-        "body_box": [
-          0.07,
-          0.33,
-          0.32,
-          0.42
-        ],
-        "chart": {
-          "file": "pair.csv",
-          "category": "设置",
-          "series": [
-            "标尺甲",
-            "标尺乙"
+        "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
+        "exhibit": {
+          "heading": "研究问题",
+          "takeaway": "一个月构成一对",
+          "scope": "同一站点、相同历月。"
+        },
+        "notes": "这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。",
+        "transition": "接着看逐月结果。",
+        "qa": "为何配对？同一月份便于比较季节位置。",
+        "picture": {
+          "file": "brief.pdf",
+          "page": 2,
+          "clip_pt": [
+            45,
+            90,
+            470,
+            305
           ],
-          "unit": "示值（cm）",
-          "box": [
-            0.43,
-            0.25,
-            0.48,
-            0.56
-          ]
-        }
+          "id": "Original source extract"
+        },
+        "seconds": 20
       },
       {
-        "title": "三个设置的示值均相差 1 cm",
-        "body": [],
+        "title": "四个同月差值均为正",
         "sources": [
           {
             "file": "source.md",
             "loc": "L5-5",
-            "quote": "标尺甲的示值为 40、60、80 cm，标尺乙的示值为 41、61、81 cm。"
+            "quote": "四组 2019 年月均值都高于 2018 年同月，差值范围 2.59 至 3.44 ppm。"
           }
         ],
-        "seconds": 34,
-        "notes": "读表时按行比较。每组均为乙减甲。",
-        "table": {
-          "rows": [
-            [
-              "设置（cm）",
-              "标尺甲",
-              "标尺乙"
-            ],
-            [
-              "40",
-              "40",
-              "41"
-            ],
-            [
-              "60",
-              "60",
-              "61"
-            ],
-            [
-              "80",
-              "80",
-              "81"
-            ]
-          ],
-          "box": [
-            0.09,
-            0.33,
-            0.82,
-            0.49
-          ],
-          "font_pt": 21
+        "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
+        "exhibit": {
+          "heading": "读图结论",
+          "takeaway": "2.59–3.44 ppm",
+          "scope": "使用月均值，保留原始单位。"
         },
-        "layout": "观测报告",
-        "source_label": "教学比对记录 · L5-5"
+        "notes": "四组 2019 年月均值都高于 2018 年同月，差值范围 2.59 至 3.44 ppm。",
+        "transition": "最后把结论与限制放在一起。",
+        "qa": "是否每个月都为正？这四个都是。",
+        "chart": {
+          "file": "wide.csv",
+          "category": "month",
+          "series": [
+            "difference_ppm"
+          ],
+          "unit": "ppm",
+          "kind": "bar",
+          "name": "同月差值"
+        },
+        "seconds": 35
       },
       {
-        "title": "证据覆盖三个设置",
-        "body": [
-          "尚未覆盖其他量程和重复日期。"
-        ],
+        "title": "什么结论越过了证据？",
         "sources": [
           {
             "file": "source.md",
             "loc": "L7-7",
-            "quote": "本次教学记录只有三个设置，不能把这个差值外推到全部量程。"
+            "quote": "四个月的同月比较无法给出全年平均增长率或归因。"
           }
         ],
-        "seconds": 13,
-        "notes": "回到观察范围，说明外推需要补充哪些测量。",
-        "layout": "观测报告",
-        "source_label": "教学比对记录 · L7-7"
+        "source_label": "NOAA Global Monitoring Laboratory · Mauna Loa monthly mean CO₂ · 2018–2019",
+        "exhibit": {
+          "heading": "适用范围",
+          "takeaway": "限定在这四组观测",
+          "scope": "月均差值不能代替全年增长率。"
+        },
+        "notes": "四个月的同月比较无法给出全年平均增长率或归因。",
+        "transition": "结束。",
+        "qa": "能否推断全年？这里仅使用四个月。",
+        "body": [
+          "四个月的同月比较无法给出全年平均增长率或归因。"
+        ],
+        "seconds": 15
       }
     ],
-    "duration_seconds": 90,
-    "slide_count": 4,
-    "title_align": "left"
+    "sources": [
+      {
+        "file": "source.md",
+        "loc": "L1-1",
+        "quote": "NOAA 毛纳罗亚月平均二氧化碳序列由逐日均值构成。"
+      }
+    ]
   }
 }

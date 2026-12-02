@@ -1,0 +1,61 @@
+"""Plot matched observations and their within-unit differences from the original table."""
+from collections import OrderedDict
+from statistics import mean
+from pathlib import Path
+from matplotlib import pyplot as plt
+from matplotlib.lines import Line2D
+from casework import write
+from chart import apply_fonts, number, table
+from evidence import inside, digest
+
+def build(p, root, out, mode):
+    spec=p['data']; levels=[str(k) for k in spec['levels']]
+    if len(levels)!=2 or len(set(levels))!=2:
+        raise ValueError('Specify two distinct condition values in subtraction order.')
+    groups=OrderedDict(); unused=[]
+    for loc,row in table(root,spec):
+        pair=row[spec['pair']]; raw=row[spec['y']]; level=str(row[spec['condition']])
+        if pair is None or not str(pair).strip() or level not in levels:
+            unused.append({'location':loc,'reason':'missing pair ID or condition outside selected contrast'});continue
+        cells=groups.setdefault(str(pair),{})
+        if level in cells:raise ValueError(f'Duplicate measurement for pair {pair}, condition {level}. Resolve actual replicates before plotting.')
+        cells[level]={'location':loc,'raw':raw,'value':number(raw)}
+    if not groups or not any(c['value'] is not None for cells in groups.values() for c in cells.values()):
+        raise ValueError('No selected numeric observations.')
+    apply_fonts(p.get('font')); zh=any('\u3400'<=c<='\u9fff' for c in p['title'])
+    ttl=p.get('panel_titles',['配对观测','逐对差值'] if zh else ['Matched observations','Within-pair differences'])
+    fig,(left,right)=plt.subplots(1,2,figsize=(p.get('width_mm',182)/25.4,p.get('height_mm',104)/25.4),layout='constrained',gridspec_kw={'width_ratios':[1,1.15]})
+    fig.suptitle(p['title'],x=.012,ha='left',fontweight='bold',fontsize=13)
+    for ax,title in zip((left,right),ttl):
+        ax.set_title(title,loc='left',fontsize=10,pad=8);ax.set_axisbelow(True)
+    left.grid(axis='y',lw=.5,alpha=.32);right.grid(axis='x',lw=.5,alpha=.32)
+    right.axvline(0,color='#47595c',lw=.8,ls='--'); colors=['#216988','#b54c23']
+    all_records=[]; diffs=[]; ypos=[];names=[]
+    for i,(key,cells) in enumerate(groups.items()):
+        values=[cells.get(l,{}).get('value') for l in levels]
+        delta=values[1]-values[0] if all(x is not None for x in values) else None
+        if delta is not None:
+            left.plot([0,1],values,color='#89999e',lw=1.05,zorder=1)
+            m=right.scatter(delta,i,s=27,zorder=3,color='#176878',edgecolor='black',linewidth=.4);m.set_gid(f'paired-difference-{i+1}')
+            diffs.append(delta)
+        for k,val in enumerate(values):
+            if val is not None:
+                m=left.scatter(k,val,color=colors[k],s=29,edgecolor='black',marker=['o','s'][k],linewidth=.45,zorder=3);m.set_gid(f'pair-{i+1}-level-{k+1}')
+        ypos.append(i); names.append(key if delta is not None else key+('（缺配）' if zh else ' (unpaired)'))
+        all_records.append({'pair':key,'cells':cells,'difference':delta,'sign':f'{levels[1]} minus {levels[0]}'})
+    if diffs:
+        name='均值' if zh else 'Mean';y=len(names)+.3
+        right.axhline(len(names)-.45,color='#9da6a8',lw=.6)
+        m=right.scatter(mean(diffs),y,marker='D',s=42,color='#a84622',edgecolor='black',linewidth=.5);m.set_gid('mean-paired-difference')
+        ypos.append(y);names.append(name)
+    right.set_yticks(ypos,names);right.invert_yaxis()
+    left.set_xlim(-.24,1.24);left.set_xticks([0,1],p.get('level_labels',levels))
+    left.set_ylabel(p.get('ylabel',spec['y']))
+    right.set_xlabel(p.get('difference_label',levels[1]+' − '+levels[0]))
+    note=p.get('caption')
+    if note:fig.supxlabel(note,fontsize=8)
+    for ext in ('svg','pdf','png'):fig.savefig(out/('figure.'+ext),dpi=p.get('dpi',300))
+    plt.close(fig)
+    write(out/'data-map.json',{'source':spec['file'],'source_sha256':digest(inside(root,spec['file'])),'fields':spec,'pairs':all_records,'excluded':unused,'complete':len(diffs),'mean_difference':mean(diffs) if diffs else None})
+    write(out/'figure-plan.json',p)
+    return {'editable':'figure.svg','pairs_total':len(groups),'pairs_complete':len(diffs),'mean_difference':mean(diffs) if diffs else None}

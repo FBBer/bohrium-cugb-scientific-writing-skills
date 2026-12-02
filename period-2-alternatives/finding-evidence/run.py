@@ -25,7 +25,7 @@ def main():
     plan=read(a.plan or work/'plan.json')
     if plan.get('starting_svg') and mode in ('scheme','chart','pathway','apparatus','abstract'):from svg_edit import build
     elif mode=='chart':from chart import build
-    elif mode in ('scheme','pathway','apparatus','abstract'):from diagram import build
+    elif mode in ('scheme','pathway','apparatus','abstract'):from relationship_view import build
     else:from slides import build
     inspect(root,work)
     sources,issues=check_references(plan,root,work)

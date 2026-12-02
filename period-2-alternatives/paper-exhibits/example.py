@@ -12,8 +12,11 @@ def create(base):
         from teaching import sample_template
         sample_template(src/p['template'])
     if 'starting_deck' in p:
-        from teaching import original_deck
-        original_deck(src/p['starting_deck'])
+        from demo_sources import chart_deck
+        chart_deck(src,p['starting_deck'],bool(p.get('chart_edits')))
+    if any(s.get('picture',{}).get('file')=='brief.pdf' for s in p.get('slides',[])):
+        from demo_sources import brief
+        brief(src)
     write(base/'work'/'plan.json',p)
     return src
 if __name__=='__main__':
