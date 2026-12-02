@@ -1,0 +1,160 @@
+{
+  "case": {
+    "case_id": "example-source-schematic",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "科研示意图生成与编辑。示例材料，仅用于演示接口。",
+  "files": {
+    "source.md": "水尺基准点用于估计水尺偏移量。\n\n传感器时序先做时标对齐。\n\n两支结果共同进入校正水位曲线。\n"
+  },
+  "plan": {
+    "title": "两种观测共同约束水位校正",
+    "groups": [
+      {
+        "id": "g0",
+        "label": "原始观测"
+      },
+      {
+        "id": "g1",
+        "label": "处理与对齐"
+      },
+      {
+        "id": "g2",
+        "label": "交付"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "staff",
+        "label": "水尺基准点",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "水尺基准点用于估计水尺偏移量。"
+          }
+        ]
+      },
+      {
+        "id": "series",
+        "label": "传感器时序",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "传感器时序先做时标对齐。"
+          }
+        ]
+      },
+      {
+        "id": "offset",
+        "label": "水尺偏移量",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "水尺基准点用于估计水尺偏移量。"
+          }
+        ]
+      },
+      {
+        "id": "sync",
+        "label": "时标对齐",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "传感器时序先做时标对齐。"
+          }
+        ]
+      },
+      {
+        "id": "water",
+        "label": "校正水位曲线",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "两支结果共同进入校正水位曲线。"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "staff",
+        "to": "offset",
+        "type": "flow",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "水尺基准点用于估计水尺偏移量。"
+          }
+        ]
+      },
+      {
+        "from": "series",
+        "to": "sync",
+        "type": "flow",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "传感器时序先做时标对齐。"
+          }
+        ]
+      },
+      {
+        "from": "offset",
+        "to": "water",
+        "type": "flow",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "两支结果共同进入校正水位曲线。"
+          }
+        ]
+      },
+      {
+        "from": "sync",
+        "to": "water",
+        "type": "flow",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "两支结果共同进入校正水位曲线。"
+          }
+        ]
+      }
+    ],
+    "caption": "教学示例 · 两路来源在最终曲线处汇合。",
+    "width_mm": 180,
+    "dpi": 230,
+    "legend": {
+      "association": "相关观测",
+      "activates": "促进",
+      "signal": "测量信号",
+      "transfer": "物料流",
+      "sequence": "先后顺序",
+      "flow": "流向",
+      "binds": "结合",
+      "evidence": "提供证据"
+    }
+  }
+}
