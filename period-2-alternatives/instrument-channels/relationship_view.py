@@ -32,7 +32,8 @@ def relation_rows(doc, p, mode, y, width):
     for i,e in enumerate(p['edges']):
         a,b=nodes[e['from']],nodes[e['to']]; kind=e.get('type','flow')
         verb=e.get('label') or p.get('legend',{}).get(kind) or STYLE[kind][2]
-        evidence=source_loc(e); cells=[a['label'],str(verb),b['label'],evidence]
+        def name(node):return node['label']+(' · '+str(node['qualifier']) if node.get('qualifier') else '')
+        evidence=source_loc(e); cells=[name(a),str(verb),name(b),evidence]
         widths=[usable*.26,usable*.21-30,usable*.23,usable*.20]
         tall=max(1,*[len(wrap(c,max(3,w/14))) for c,w in zip(cells,widths)])*18+18
         row=add(g,'g',id=f'register-row-{i+1}')

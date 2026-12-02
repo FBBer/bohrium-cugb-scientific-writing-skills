@@ -32,7 +32,8 @@ def main():
     issues+=list(plan.get('uncertainty',[]))
     with tempfile.TemporaryDirectory(prefix='.render-',dir=out) as tmp:
         stage=Path(tmp);product=build(plan,root,stage,mode);rendered={}
-        try:rendered=export(stage,product['editable'],plan)
+        render_plan={**plan,'preview_via_odp':product.get('preview_via_odp',False)}
+        try:rendered=export(stage,product['editable'],render_plan)
         except Exception as error:
             # Preserve the genuine editable draft and report the failing conversion.
             issues.append('Preview export: '+str(error))
@@ -46,7 +47,7 @@ def main():
             from visual import inspect_pdf,compare
             audit=inspect_pdf(stage/rendered['pdf']);comparisons=[]
             if plan.get('visual_compare',True) and (plan.get('starting_deck') or plan.get('starting_svg')):
-                try:comparisons=compare(plan,root,stage,rendered)
+                try:comparisons=compare(render_plan,root,stage,rendered)
                 except Exception as ex:issues.append('Original/revised visual comparison: '+str(ex))
             for page in audit:
                 if page['missing_glyph_candidates'] or page['low_contrast_text']:issues.append('Inspect rendered page '+str(page['page'])+' in visual-check.json.')

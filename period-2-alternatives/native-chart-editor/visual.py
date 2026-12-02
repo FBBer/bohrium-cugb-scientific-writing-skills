@@ -41,7 +41,7 @@ def compare(p,root,out,rendered):
             tree=etree.parse(str(original),etree.XMLParser(resolve_entities=False,no_network=True))
             local_media(tree,original,root,temp);tree.write(str(native),encoding='UTF-8',xml_declaration=True)
         else:shutil.copyfile(original,native)
-        ref=export(temp,native.name,{'dpi':120,'font':p.get('font')})
+        ref=export(temp,native.name,{'dpi':120,'font':p.get('font'),'preview_via_odp':p.get('preview_via_odp',False)})
         with fitz.open(temp/ref['pdf']) as a,fitz.open(out/rendered['pdf']) as b:
             for i in range(min(len(a),len(b))):
                 ia,ib=image_of(a[i]),image_of(b[i])

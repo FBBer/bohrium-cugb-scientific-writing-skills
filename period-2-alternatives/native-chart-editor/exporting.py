@@ -51,11 +51,16 @@ def export(out,editable,plan):
                 (private/Path(filename).name).symlink_to(Path(filename).resolve())
                 env['SAL_FONTPATH']=str(private)+os.pathsep+env.get('SAL_FONTPATH','')
                 env['SAL_FONTPATH_PRIVATE']=str(private)
-            call([office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to','pdf','--outdir',tmp,src],env)
+            source=src
+            if plan.get('preview_via_odp'):
+                call([office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to','odp','--outdir',tmp,src],env)
+                source=Path(tmp)/(src.stem+'.odp')
+                if not source.is_file():raise RuntimeError('Signed-chart preview conversion produced no intermediate ODP.')
+            call([office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to','pdf','--outdir',tmp,source],env)
             generated=Path(tmp)/pdf.name
             if not generated.is_file():raise RuntimeError('Office renderer produced no PDF.')
             shutil.copyfile(generated,pdf)
-        engine='LibreOffice'
+        engine='LibreOffice via ODP for signed native columns' if plan.get('preview_via_odp') else 'LibreOffice'
     import fitz
     with fitz.open(pdf) as doc:
         if not len(doc):raise ValueError('PDF has no pages')

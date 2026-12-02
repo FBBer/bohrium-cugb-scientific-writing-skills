@@ -51,7 +51,7 @@ def patch(items, prs, e):
     buf=BytesIO();wb.save(buf);wb.close();items[workbook]=buf.getvalue()
     old_cache=pt.text;pt.text=format(valnum,'.15g');items[part]=dump(doc)
     return {'slide':page,'object':shape.name,'shape_id':shape.shape_id,'series':e['series'],'category':e['category'],'chart_part':part,
-            'workbook_part':workbook,'cell':sheet+'!'+coord,'old_cache':old_cache,'old_workbook':was,'new':valnum,'sources':e.get('sources',[])}
+            'workbook_part':workbook,'cell':sheet+'!'+coord,'signed_bar':ser.getparent().tag==tag(C,'barChart') and min(number(old_cache),valnum)<0,'old_cache':old_cache,'old_workbook':was,'new':valnum,'sources':e.get('sources',[])}
 def build(p,root,out,mode):
     path=inside(root,p['starting_deck']); prs=Presentation(path);original=loadzip(path);log={}
     if p.get('edits'):
@@ -63,4 +63,4 @@ def build(p,root,out,mode):
     savezip(items,out/'presentation.pptx')
     log.update(original=p['starting_deck'],sha256=digest(path),chart_changes=changes,changed_parts=changed,unchanged_parts=sum(items[k]==original[k] for k in original))
     write(out/'edit-log.json',log)
-    return {'editable':'presentation.pptx','pages':len(prs.slides),'changed_parts':len(changed),'native_cells':len(changes)}
+    return {'editable':'presentation.pptx','pages':len(prs.slides),'changed_parts':len(changed),'native_cells':len(changes),'preview_via_odp':any(e['signed_bar'] for e in changes)}
