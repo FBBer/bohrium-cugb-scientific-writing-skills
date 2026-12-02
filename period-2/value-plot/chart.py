@@ -1,5 +1,6 @@
 """Draw directly from source rows; preserve each raw token and the graphic it controls."""
 import csv
+import json
 import math
 from collections import defaultdict
 from pathlib import Path
@@ -18,6 +19,15 @@ def number(v):
     return result
 def table(root,spec):
     path=inside(root,spec['file'])
+    if path.suffix.lower() in ('.json','.jsonl'):
+        if path.suffix.lower()=='.jsonl':
+            return [(f'L{n}',json.loads(line)) for n,line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(),1) if line.strip()]
+        obj=json.loads(path.read_text(encoding='utf-8-sig'));pointer=spec.get('pointer','')
+        if pointer and not pointer.startswith('/'):raise ValueError('Use a JSON Pointer relative to the original file.')
+        for part in pointer.split('/')[1:]:
+            key=part.replace('~1','/').replace('~0','~');obj=obj[int(key)] if isinstance(obj,list) else obj[key]
+        if not isinstance(obj,list) or not all(isinstance(v,dict) for v in obj):raise ValueError('Select a JSON array of row objects.')
+        return [(pointer+'/'+str(n),v) for n,v in enumerate(obj)]
     if path.suffix.lower()=='.xlsx':
         from openpyxl import load_workbook
         wb=load_workbook(path,read_only=True,data_only=True)
@@ -42,7 +52,7 @@ def apply_fonts(font=None):
     return selected
 def build(p,root,out,mode):
     spec=p['data']; rows=table(root,spec); path=inside(root,spec['file']);fields=[spec['x'],spec['y']]
-    for key in ('series','error'): 
+    for key in ('series','error'):
         if spec.get(key):fields.append(spec[key])
     if not rows or any(k not in rows[0][1] for k in fields):raise ValueError('Missing data or exact column name: '+repr(fields))
     if spec.get('error') and not spec.get('error_definition'):raise ValueError('Identify the uncertainty in the source before including it.')
@@ -65,6 +75,8 @@ def build(p,root,out,mode):
     if not any(r['y'] is not None for r in data):raise ValueError('No numeric observations to plot.')
     fonts=apply_fonts(p.get('font'));w=p.get('width_mm',165)/25.4;h=p.get('height_mm',98)/25.4
     fig,ax=plt.subplots(figsize=(w,h),layout='constrained')
+    unique=sorted({r['x'] for r in data}) if numeric else []
+    space=min((b-a for a,b in zip(unique,unique[1:]) if b>a),default=1)
     for j,(key,items) in enumerate(series.items()):
         color=COLORS[j%len(COLORS)];shape=MARKERS[j%len(MARKERS)]
         xs=[r['x'] if numeric else categories.index(r['x']) for r in items]
@@ -77,8 +89,8 @@ def build(p,root,out,mode):
             if r['y'] is None:continue
             label=key if first else '_nolegend_';first=False
             if chart=='bar':
-                xx=x+(j-(len(series)-1)/2)*.75/len(series)
-                mark=ax.bar(xx,r['y'],width=.75/len(series),color=color,label=label,edgecolor='black',linewidth=.5)[0]
+                xx=x+(j-(len(series)-1)/2)*.75*space/len(series)
+                mark=ax.bar(xx,r['y'],width=.75*space/len(series),color=color,label=label,edgecolor='black',linewidth=.5)[0]
             else:
                 xx=x;mark=ax.scatter([x],[r['y']],s=28,marker=shape,c=[color],edgecolors='black',linewidths=.5,label=label,zorder=3)
             mark.set_gid(r['id'])
@@ -87,6 +99,13 @@ def build(p,root,out,mode):
     ax.set_xlabel(p.get('xlabel',spec['x']));ax.set_ylabel(p.get('ylabel',spec['y']))
     ax.set_title(p['title'],loc='left',fontweight='bold',pad=9,fontsize=12)
     ax.grid(axis='y',linewidth=.45,alpha=.28);ax.set_axisbelow(True);ax.yaxis.set_major_locator(ticker.MaxNLocator(nbins=6))
+    for axis in ('x','y'):
+        limit=p.get(axis+'lim')
+        if limit is not None:
+            if len(limit)!=2 or not limit[0]<limit[1]:raise ValueError('Provide increasing axis limits')
+            if chart=='bar' and axis=='y' and not(limit[0]<=0<=limit[1]) and not p.get('scale_note'):
+                raise ValueError('A cropped bar axis requires an explicit scale note.')
+            getattr(ax,'set_'+axis+'lim')(limit)
     if len(series)>1:ax.legend(frameon=False,loc='upper left',bbox_to_anchor=(1.0,1),borderaxespad=0)
     if spec.get('error_definition'):fig.supxlabel(spec['error_definition'],fontsize=8)
     for ext in ['svg','pdf','png']:fig.savefig(out/f'figure.{ext}',dpi=int(p.get('dpi',300)))

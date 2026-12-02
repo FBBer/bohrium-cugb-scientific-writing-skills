@@ -1,5 +1,7 @@
 """Edit requested SVG elements by their real IDs, retaining unrelated subtrees and namespaces."""
-from copy import deepcopy
+import shutil
+from urllib.parse import urlsplit,unquote
+from pathlib import Path
 from lxml import etree
 from casework import write
 from evidence import inside,digest
@@ -12,13 +14,24 @@ def patch_text(element,old,new):
             walk(child)
             if child.tail is not None:slots.append((child,'tail'))
     walk(element)
-    strings=[getattr(e,k) for e,k in slots];total=''.join(strings)
-    if total.count(old)!=1:raise ValueError('Old text missing or ambiguous on selected SVG element: '+old)
-    begin=total.index(old);end=begin+len(old);pos=0
-    for (e,k),s in zip(slots,strings):
-        stop=pos+len(s)
-        if pos<end and stop>begin:setattr(e,k,s[:max(0,begin-pos)]+(new if pos<=begin<stop else '')+s[max(0,end-pos):])
-        pos=stop
+    from richtext import replace_slots
+    replace_slots(slots,old,new)
+def local_media(tree,src,root,out):
+    copied=[]
+    for el in tree.iter():
+        if el.tag.rsplit('}',1)[-1] not in ('image','use','feImage'):continue
+        for key in ['href','{http://www.w3.org/1999/xlink}href']:
+            value=el.get(key)
+            if not value or value.startswith(('#','data:')):continue
+            link=urlsplit(value)
+            if link.scheme or link.netloc:raise ValueError('A referenced image needs a local source copy: '+value)
+            target=(src.parent/unquote(link.path)).resolve()
+            if not target.is_relative_to(root.resolve()) or not target.is_file():raise ValueError('Missing local SVG resource: '+value)
+            rel='media/'+digest(target)[:12]+'-'+target.name;dst=out/rel;dst.parent.mkdir(exist_ok=True)
+            shutil.copyfile(target,dst);el.set(key,rel+(('#'+link.fragment) if link.fragment else ''))
+            copied.append({'source':value,'asset':rel,'sha256':digest(target)})
+    return copied
+
 def build(p,root,out,mode):
     src=inside(root,p['starting_svg'])
     tree=etree.parse(str(src),etree.XMLParser(remove_blank_text=False,resolve_entities=False,no_network=True))
@@ -44,6 +57,7 @@ def build(p,root,out,mode):
         if before==after:raise ValueError('Requested edit had no effect on '+edit['id'])
         changes.append({'id':edit['id'],'old':edit.get('old'),'new':edit.get('text'),'attributes':edit.get('attributes',{}),'sources':edit.get('sources',[])})
     if not changes:raise ValueError('Supply case-specific edits to the original SVG.')
+    media=local_media(tree,src,root,out)
     tree.write(str(out/'figure.svg'),encoding='UTF-8',xml_declaration=True)
-    write(out/'edit-log.json',{'original':p['starting_svg'],'sha256':digest(src),'changes':changes})
+    write(out/'edit-log.json',{'original':p['starting_svg'],'sha256':digest(src),'changes':changes,'local_media':media})
     return {'editable':'figure.svg','edits':len(changes)}

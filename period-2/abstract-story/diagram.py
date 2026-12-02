@@ -17,7 +17,7 @@ PALETTE=['#b9dceb','#f5d2a3','#cbdfb2','#dbcae8','#f1c7ca','#c7ddd6']
 STYLE={'flow':('','arrow','flow'), 'activates':('','arrow','activation'), 'inhibits':('','bar','inhibition'),
        'binds':('','none','binding'), 'association':('5 4','none','association'), 'inferred':('5 4','arrow','inferred'),
        'signal':('2 4','arrow','measured signal'), 'transfer':('','open','transport'),
-       'feedback':('6 3','arrow','feedback'), 'sequence':('','arrow','sequence'), 'evidence':('3 3','none','evidence')}
+       'feedback':('6 3','arrow','feedback'), 'sequence':('8 3','arrow','sequence'), 'evidence':('3 3','none','evidence')}
 def add(parent, tag, **attrs):
     return ET.SubElement(parent,'{'+NS+'}'+tag,{k.replace('_','-'):str(v) for k,v in attrs.items()})
 def line(parent,x1,y1,x2,y2,**attrs):
@@ -38,7 +38,8 @@ def wrap(s,units):
         else: cur+=tok if cur else tok.lstrip()
     if lines and cur and width(cur.strip())<2.1 and len(lines[-1])>4:
         tail=lines[-1][-2:]
-        if all(unicodedata.east_asian_width(c) in 'WF' for c in tail):lines[-1]=lines[-1][:-2];cur=tail+cur
+        take=2 if all(unicodedata.east_asian_width(c) in 'WF' for c in tail) else 1 if unicodedata.east_asian_width(tail[-1]) in 'WF' else 0
+        if take:cur=lines[-1][-take:]+cur;lines[-1]=lines[-1][:-take].rstrip()
     return lines+[cur.rstrip()] if cur else lines or ['']
 def route(start,end,boxes):
     """Orthogonal visibility grid; turns cost more than a short straight detour."""
@@ -122,6 +123,7 @@ def build(plan,root,out,mode):
         x=left+ix*pitch;y=top+53
         for n in sorted(by[g['id']],key=lambda a:a.get('row',0)):
             kind=n.get('kind'); txt=wrap(n['label'],(nodew-(54 if kind else 20))/17)
+            if n.get('qualifier'):txt+=wrap(n['qualifier'],(nodew-20)/17)
             height=max(48,len(txt)*21+20)
             rows[n['id']]=txt;boxes[n['id']]=(x+16,y,nodew,height);y+=height+34
         heights[g['id']]=y-18
@@ -132,7 +134,8 @@ def build(plan,root,out,mode):
         if lx+size>wid-left and lx>left:lx=left;ly+=25
         slots.append((lx,ly,typ,name));lx+=size
     caption=wrap(plan.get('caption',''),(wid-50)/16) if plan.get('caption') else []
-    ht=ly+24+len(caption)*20
+    from panels import extra_height,draw
+    extra=extra_height(plan,mode);ht=ly+24+len(caption)*20+extra
     mm=plan.get('width_mm',180)
     svg=ET.Element('{'+NS+'}svg',{'width':f'{mm}mm','height':f'{mm*ht/wid:.3f}mm','viewBox':f'0 0 {wid} {ht}',
                 'font-family':choose(plan.get('font'))[0],'fill':'black'})
@@ -172,7 +175,9 @@ def build(plan,root,out,mode):
         if e['from']==e['to']:
             x,y,w,h=boxes[e['from']]; pts=[(x+w,y+h*.65),(x+w+10,y+h*.65),(x+w+10,y-10),(x+w*.7,y-10),(x+w*.7,y)]
         else:
-            a,ao=port(i,'from');b,bo=port(i,'to');pts=[a,*route(ao,bo,padded),b]
+            a,ao=port(i,'from');b,bo=port(i,'to')
+            if e.get('type')=='inhibits':b=((b[0]+bo[0])/2,(b[1]+bo[1])/2)
+            pts=[a,*route(ao,bo,padded),b]
         typ=e.get('type','flow')
         pe=add(paths,'polyline',id=e.get('id',f'edge-{i+1}'),points=' '.join(f'{x:.2f},{y:.2f}' for x,y in pts),fill='none',stroke='black',stroke_width=2)
         edge_style(pe,typ)
@@ -181,7 +186,8 @@ def build(plan,root,out,mode):
     lg=add(svg,'g',id='legend')
     for x,y,typ,s in slots:
         el=line(lg,x,y-5,x+29,y-5,stroke='black',stroke_width=1.9);edge_style(el,typ);label(lg,x+38,y,s,15)
-    for i,s in enumerate(caption):label(svg,left,ly+24+i*20,s,15)
+    if extra:draw(svg,plan,mode,root,out,left,ly+22,wid-2*left)
+    for i,s in enumerate(caption):label(svg,left,ly+24+extra+i*20,s,15)
     ET.ElementTree(svg).write(out/'figure.svg',encoding='utf-8',xml_declaration=True)
     write(out/'figure-plan.json',plan)
     return {'editable':'figure.svg','objects':len(nodes),'relations':len(edges),'groups':len(groups)}

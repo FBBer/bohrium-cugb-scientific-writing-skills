@@ -26,7 +26,7 @@ def check_references(plan,root,work):
                 res={**ref,'match':'visual region nominated; human or model inspection required','sha256':digest(path)},None
         else:res=None,f'{file} {loc}: {len(hits)} source passages matched. Check quote, page or record identity.'
         seen[key]=res;return res
-    objects=[('document',plan)]+[(f'{key}/{obj.get("id",obj.get("title",i+1))}',obj) for key in ('nodes','edges','edits','slides') for i,obj in enumerate(plan.get(key,[]))]
+    objects=[('document',plan)]+[(f'{key}/{obj.get("id",obj.get("title",i+1))}',obj) for key in ('nodes','edges','edits','slides','procedure') for i,obj in enumerate(plan.get(key,[]))]
     for name,obj in objects:
         refs=obj.get('sources',[])
         if name!='document' and not refs:notes.append(f'{name}: supply evidence or identify it as an editorial/layout decision.');continue

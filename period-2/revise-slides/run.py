@@ -42,9 +42,20 @@ def main():
                     with fitz.open(invalid) as doc:ok=len(doc)>0
                 except Exception:ok=False
                 if not ok:invalid.unlink()
+        if rendered:
+            from visual import inspect_pdf,compare
+            audit=inspect_pdf(stage/rendered['pdf']);comparisons=[]
+            if plan.get('visual_compare',True) and (plan.get('starting_deck') or plan.get('starting_svg')):
+                try:comparisons=compare(plan,root,stage,rendered)
+                except Exception as ex:issues.append('Original/revised visual comparison: '+str(ex))
+            for page in audit:
+                if page['missing_glyph_candidates'] or page['low_contrast_text']:issues.append('Inspect rendered page '+str(page['page'])+' in visual-check.json.')
+            write(stage/'visual-check.json',{'pages':audit,'comparisons':comparisons})
         if 'pages' in product and rendered and product['pages']!=len(rendered['pages']):issues.append('Slide/PDF page count mismatch.')
         changes=read(stage/'edit-log.json') if (stage/'edit-log.json').is_file() else []
         write(stage/'evidence.json',{'sources':sources,'uncertainty':issues,'case_id':case['case_id']})
+        from filenames import relocate
+        product,rendered=relocate(stage,plan.get('filenames',{}),product,rendered)
         files={p.relative_to(stage).as_posix():digest(p) for p in sorted(stage.rglob('*')) if p.is_file()}
         for name in files:
             target=out/name;target.parent.mkdir(parents=True,exist_ok=True);os.replace(stage/name,target)

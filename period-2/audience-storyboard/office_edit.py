@@ -31,11 +31,8 @@ def change_text(el,edit):
         ts=list(par.iter(tag(A,'t')));s=''.join(t.text or '' for t in ts)
         if old in s:matches.extend([(ts,s)]*s.count(old))
     if len(matches)!=1:raise ValueError(f'Expected one exact text match, found {len(matches)}: {old}')
-    ts,s=matches[0];start=s.index(old);end=start+len(old);pos=0
-    for t in ts:
-        s=t.text or '';stop=pos+len(s)
-        if start<stop and pos<end:t.text=s[:max(0,start-pos)]+(new if pos<=start<stop else '')+s[max(0,end-pos):]
-        pos=stop
+    from richtext import replace_slots
+    ts,_=matches[0];replace_slots([(t,'text') for t in ts],old,new)
 def edit_deck(p,root,out):
     src=inside(root,p['starting_deck']);prs=Presentation(src);items=loadzip(src);changes=[]
     parts=[str(s.part.partname).lstrip('/') for s in prs.slides]
