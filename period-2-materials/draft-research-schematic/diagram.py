@@ -17,7 +17,7 @@ PALETTE=['#b9dceb','#f5d2a3','#cbdfb2','#dbcae8','#f1c7ca','#c7ddd6']
 STYLE={'flow':('','arrow','flow'), 'activates':('','arrow','activation'), 'inhibits':('','bar','inhibition'),
        'binds':('','none','binding'), 'association':('5 4','none','association'), 'inferred':('5 4','arrow','inferred'),
        'signal':('2 4','arrow','measured signal'), 'transfer':('','open','transport'),
-       'feedback':('6 3','arrow','feedback'), 'sequence':('8 3','arrow','sequence'), 'evidence':('3 3','none','evidence')}
+       'feedback':('6 3','arrow','feedback'), 'sequence':('8 3','arrow','sequence'), 'contains':('','none','containment'), 'evidence':('3 3','none','evidence')}
 def add(parent, tag, **attrs):
     return ET.SubElement(parent,'{'+NS+'}'+tag,{k.replace('_','-'):str(v) for k,v in attrs.items()})
 def line(parent,x1,y1,x2,y2,**attrs):
@@ -111,6 +111,9 @@ def build(plan,root,out,mode):
     if any(n['group'] not in gids for n in nodes):raise ValueError('Unknown containing group.')
     if any(e['from'] not in ids or e['to'] not in ids or e.get('type','flow') not in STYLE for e in edges):
         raise ValueError('Unresolved relation endpoint or type. Check actual materials.')
+    if any(e.get('type')=='contains' for e in edges):
+        from hierarchy import layout
+        return layout(plan,root,out)
     by=defaultdict(list)
     for n in nodes:by[n['group']].append(n)
     fold=mode=='scheme' and bool(plan.get('fold_groups'))

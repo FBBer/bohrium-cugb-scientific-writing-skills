@@ -69,6 +69,9 @@ def build(p,root,out,mode):
     evidence=[];timeline=[];elapsed=0;notes=[]
     for n,s in enumerate(story,1):
         layout=choose_layout(prs,s.get('layout'));slide=prs.slides.add_slide(layout)
+        if template and p.get('use_native_master_geometry'):
+            from talk_evidence import within_template
+            s=within_template(prs,slide,s)
         title=slide.shapes.title
         if title is None:title=add_text(slide,prs,[.06,.05,.88,.13],s['title'],30,'Claim')
         else:title.text=s['title']
@@ -113,7 +116,7 @@ def build(p,root,out,mode):
         citations=' · '.join(str(r.get('file',''))+' '+str(r.get('loc','')) for r in s.get('sources',[]))
         note='\n'.join(filter(None,[note,citations]))
         if note:slide.notes_slide.notes_text_frame.text=note
-        if s.get('source_label'):add_text(slide,prs,[.07,.91,.86,.06],s['source_label'],s.get('source_font_pt',11),'Source and scope')
+        if s.get('source_label'):add_text(slide,prs,s.get('footer_box',[.07,.91,.86,.06]),s['source_label'],s.get('source_font_pt',11),'Source and scope')
         sec=s.get('seconds',0)
         if type(sec) not in (int,float) or sec<0:raise ValueError('Use nonnegative slide seconds.')
         timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa'),'seconds_origin':s.get('seconds_origin')});elapsed+=sec
@@ -122,6 +125,9 @@ def build(p,root,out,mode):
                          'sources':s.get('sources',[]),'comparison_source':comparison,'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})
     from slide_evidence import timing_review
     timing_review(story,timeline,out)
+    if p.get('presenter_guide'):
+        from talk_evidence import speaker_guide
+        speaker_guide(story,timeline,out)
     prs.save(out/'presentation.pptx')
     write(out/'timing.json',timeline);(out/'speaker-notes.md').write_text('\n'.join(notes),encoding='utf-8')
     write(out/'storyboard.json',p);write(out/'slide-map.json',evidence)

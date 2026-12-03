@@ -11,10 +11,13 @@ def create(folder):
     work=folder/'work';out=folder/'output'
     data={'case_id':'teaching-raw-example','output_contract':{'type':'object','required':['case_id','status','sources','artifacts','uncertainty']}}
     (raw/'case.json').write_text(json.dumps(data,ensure_ascii=False))
-    title='Three checks on one scale'
-    table(raw/'agenda.csv',['title','claim','notes'],[['One scale under observation','Three marks were read on one scale.','Each mark was checked once.'],['Recorded offsets','The three offsets were 4, 6 and 5 mm.','Compare the measured mark with the reference for each check.']])
-    table(raw/'marks.csv',['check','reference','reading'],[['A',0,4],['B',0,6],['C',0,5]])
-    opts=['--source','agenda.csv','--comparison','marks.csv','--category','check','--before','reference','--after','reading','--unit','mm','--on-slide','2','--seconds','75','--language','en']
+    from pptx import Presentation
+    title='Three reference marks in one session'
+    deck=Presentation();deck.save(raw/'reference-template.pptx')
+    (raw/'readings.md').write_text('One reference scale was used.\n\nThe three offsets were 4, 6 and 5 mm.\n',encoding='utf8')
+    table(raw/'agenda.tsv',['title','claim','notes','seconds','layout'],[['One scale under observation','Three marks were read using the same scale.','Describe the conditions.',28,'Title Only'],['Recorded offsets','The offsets were 4, 6 and 5 mm.','Discuss only this session.',47,'Title Only']])
+    table(raw/'references.tsv',['slide','file','loc','quote','kind'],[[1,'readings.md','L1-1','One reference scale was used.','text'],[2,'readings.md','L3-3','The three offsets were 4, 6 and 5 mm.','text']])
+    opts=['--source','agenda.tsv','--template','reference-template.pptx','--references','references.tsv','--slide-count','2','--seconds','75','--language','en']
     (raw/'task.md').write_text('# '+title+'\n',encoding='utf-8')
     app=Path(__file__).resolve().with_name('run.py')
     for stage in ('inspect','draft','build','finish'):

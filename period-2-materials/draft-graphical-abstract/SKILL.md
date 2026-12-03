@@ -21,10 +21,14 @@ python3 run.py finish
 
 [接口与完整示例](METHOD.md) · [复测材料说明](CHECKS.md) · [公开作品](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-materials/draft-graphical-abstract)
 
-## 本版复核
+## 本版用法
 
-带原始数值序列的图形摘要让测量曲线作为主图。实测极值、原始行号和横坐标由原表计算。空值保留在 inset-data-map.json；两侧已有观测之间的缺测断开曲线。
+原始观测按同一采样单元成对比较时，使用 --graph paired 并指定标识列、条件列和两个条件。差值固定为第二条件减第一条件。主图包含原值、配对差和样本范围。原始缺配和未参与的条件行保留于 paired-data-map.json。
 
-打开导出页，核对标题、图例或标注、原始数据及修改范围。答复按本案的实际发现或修订写起，再说明支持它的原文位置、数值、条件与输出文件。
+~~~sh
+python3 run.py draft --source readings.tsv --graph paired --pair point --condition session --levels before after --y reading --unit mm
+~~~
 
-[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-graphical-abstract.png) · [九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-layout-review-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料重新构建。
+只有条件明确一致或研究设计规定同单位配对时才选这个模式。若原表一组有多行，先确认是否有重复测量或需要更细的样本标识。没有明确配对时可以沿用数值序列或带出处的关系图。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-graphical-abstract.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

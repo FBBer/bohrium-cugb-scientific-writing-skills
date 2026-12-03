@@ -105,6 +105,9 @@ def glyph(parent,kind,x,y):
     else:
         add(g,'circle',cx=0,cy=0,r=5,fill='black')
 def build(plan,root,out,mode):
+    if mode=='abstract' and plan.get('paired_abstract'):
+        from paired_abstract import build as draw_comparison
+        return draw_comparison(plan,root,out)
     if mode=='abstract' and plan.get('inset',{}).get('display')=='observed-span':
         from observed_span import build as draw_span
         return draw_span(plan,root,out)

@@ -38,3 +38,15 @@ python3 run.py draft --source temperature.csv --x time --y temperature --unit °
 ## 新一轮复核
 
 带原始数值序列的图形摘要让测量曲线作为主图。实测极值、原始行号和横坐标由原表计算。空值保留在 inset-data-map.json；两侧已有观测之间的缺测断开曲线。
+
+## 含出处的成品
+
+原始观测按同一采样单元成对比较时，使用 --graph paired 并指定标识列、条件列和两个条件。差值固定为第二条件减第一条件。主图包含原值、配对差和样本范围。原始缺配和未参与的条件行保留于 paired-data-map.json。
+
+~~~sh
+python3 run.py draft --source readings.tsv --graph paired --pair point --condition session --levels before after --y reading --unit mm
+~~~
+
+只有条件明确一致或研究设计规定同单位配对时才选这个模式。若原表一组有多行，先确认是否有重复测量或需要更细的样本标识。没有明确配对时可以沿用数值序列或带出处的关系图。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-graphical-abstract.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

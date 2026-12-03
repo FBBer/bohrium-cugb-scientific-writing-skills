@@ -50,3 +50,15 @@ python3 run.py draft --source outline.md --audience "实验室成员" --seconds 
 ## 新一轮复核
 
 大纲表可填 seconds、role、transition、qa。有指定时长时遵守原表，剩余时间按讲稿及过渡文字分配。讲者备注带过渡和问答；时长、来源与职责写入 timing.json。带正负差值的原生图表保留 PPT 数据，导出的图形核对符号及零线。
+
+## 含出处的成品
+
+汇报提纲支持 native layout 的确切名称列 layout，也支持零基的“母版索引/版式索引”。提供 PowerPoint 模板、页数、受众与总时长后，读取真实标题和正文占位符，图文使用母版留下的空间。
+
+~~~sh
+python3 run.py draft --source agenda.tsv --references references.tsv --template research-template.pptx --slide-count 3 --seconds 135
+~~~
+
+逐页证据表字段为 slide、file、loc、quote、kind、clip。kind=text 指向原文或原表定位。kind=figure 采用 p物理页/Figure 编号及图注的准确引文。多图时用 clip 给原 PDF 的点坐标。每页至少有一个可定位出处，遇到引文漂移、页数不符或目标版式空间不足时检查源材料和计划。逐页映射、备注和 presenter-guide.md 一起复阅。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-timed-talk.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

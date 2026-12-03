@@ -6,7 +6,7 @@
 
 ![岸边水位观测](draft-research-schematic.png)
 
-同一份五分区关系表，改成两行。长分区名留在线框内，另外保留可编辑的关系核对表。
+嵌套边框显示观测站、采集模块和设备的实际归属。图里的两条虚线信号仍分别指向远端归档表。
 
 ## [科研数据图表生成与编辑](../period-2-materials/draft-observation-chart/SKILL.md)
 
@@ -30,7 +30,7 @@
 
 ![毛纳罗亚 CO₂ 观测](draft-graphical-abstract.png)
 
-67 个实测年均值作为主图。极值卡附有年份及原始行号。
+将 NOAA GML 的 1960 年和 2024 年按月份配对。左列显示两个年份的月均原值，右列显示 2024 年减 1960 年的逐月差值。
 
 ## [论文转学术 PPT](../period-2-materials/draft-paper-talk/SKILL.md)
 
@@ -48,7 +48,7 @@
 
 ![三次标尺复核汇报](draft-timed-talk.png)
 
-时序表中的 25 秒和 45 秒照原表执行，第三页分配 35 秒。转场提示和问答写入讲者备注。新版也校正了 PDF 的负值方向。
+三页汇报使用原始 PowerPoint 母版，保留标题占位符。原论文图 1 和图 4 经原页定位，第三页说明 2023 年点为预测。
 
 ## [学术 PPT 模板与格式适配](../period-2-materials/draft-master-transfer/SKILL.md)
 

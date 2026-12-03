@@ -11,8 +11,8 @@ def create(folder):
     work=folder/'work';out=folder/'output'
     data={'case_id':'teaching-raw-example','output_contract':{'type':'object','required':['case_id','status','sources','artifacts','uncertainty']}}
     (raw/'case.json').write_text(json.dumps(data,ensure_ascii=False))
-    title='Two channels share one clock'
-    table(raw/'edges.tsv',['from','to','relation','from_group','to_group'],[['Probe A','Clock','signal','Sensors','Timebase'],['Probe B','Clock','signal','Sensors','Timebase']])
+    title='Source boundaries in a teaching station'
+    table(raw/'edges.tsv',['from','to','relation','from_id','to_id'],[['Station','Logger','contains','station','logger'],['Logger','Clock','contains','logger','clock'],['Clock','Reviewed record','signal','clock','record']])
     opts=['--source','edges.tsv','--language','en']
     (raw/'task.md').write_text('# '+title+'\n',encoding='utf-8')
     app=Path(__file__).resolve().with_name('run.py')

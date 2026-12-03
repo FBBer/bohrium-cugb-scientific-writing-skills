@@ -40,3 +40,13 @@ python3 run.py draft --source edges.tsv --title "热量采集与校正"
 ## 新一轮复核
 
 自动计划默认启用折行，超过四个分区时把流程按行布置。每个分区标题单独换行，主图为 figure.svg，关系及原表定位为 relationship-view.svg。修改已有 SVG 时仍按起始稿限制操作。
+
+## 含出处的成品
+
+关系表可使用 contains 或“包含”。把父对象写在 from、子对象写在 to，用稳定的 from_id/to_id 区分实体。多层归属画成可编辑 SVG 嵌套对象，原文明确记录的流程、证据或信号才使用连线。若一个子对象有多个父对象或原表形成环，先回源核对路径和归属。
+
+python3 run.py draft --source relationships.tsv
+
+打开 figure.svg 和 figure.pdf，逐一核对嵌套、箭头端点与标签。containment-map.json、relationship-view.svg、source-to-objects.json 分别保留父子关系、原表位置与反向索引。已有 SVG 使用原来的局部编辑接口。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-research-schematic.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

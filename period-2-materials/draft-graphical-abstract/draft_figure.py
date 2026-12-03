@@ -103,6 +103,16 @@ def chart(root,opts,abstract=False):
     plan={'title':infer_title(root,t.name.rsplit('.',1)[0]),'kind':kind,'data':data,'ylabel':ylabel,'xlabel':xlabel,'sources':docs}
     if kind=='paired':plan.update(pair_label=pair,difference_label=opts.levels[1]+' − '+opts.levels[0]+(' ('+opts.unit+')' if opts.unit else ''))
     if not abstract:return plan,[t.name],['Check units, missing observations and the requested contrast or geometry.']
+    if kind=='paired':
+        from paired_abstract import collect
+        spec={**data,'unit':opts.unit,'language':opts.language,'pair_caption':opts.x_label or pair}
+        pairs,_,_=collect(root,spec)
+        samples=[t.ref(choice['row'],y,choice['original']) for pair in pairs for choice in (pair['before'],pair['after']) if choice is not None and choice['value'] is not None]
+        # The full row register remains available in the graphic's data mapping.
+        plan['sources'].extend(samples[:8])
+        plan['paired_abstract']=spec
+        return plan,[t.name],['Check the direction of subtraction and the number of complete pairs.']
+
     if kind=='paired' or not x or not numeric_x or series:raise ValueError('For an inset choose one numeric x/y series.')
     if not t.name.lower().endswith(('.csv','.tsv')):raise ValueError('For an abstract inset select a CSV/TSV series.')
     from observed_span import observation

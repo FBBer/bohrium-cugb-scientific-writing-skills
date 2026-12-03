@@ -88,7 +88,7 @@ def arguments():
     pa.add_argument('--input',type=Path,default=Path('/input'))
     pa.add_argument('--work',type=Path,default=Path('/app/work'))
     pa.add_argument('--plan',type=Path,help='An unused path for the new plan. Defaults to work/plan.json.')
-    for name in ['source','sheet','title','x','y','series','pair','condition','graph','edges','x-unit','unit','deck','template','audience','language','comparison','category','before','after','x-label','y-label','stages','evidence-table']:
+    for name in ['source','sheet','title','x','y','series','pair','condition','graph','edges','x-unit','unit','deck','template','audience','language','comparison','category','before','after','x-label','y-label','stages','evidence-table','references']:
         pa.add_argument('--'+name)
     pa.add_argument('--header-row',type=int,default=1)
     pa.add_argument('--levels',nargs=2,metavar=('BASE','COMPARE'))
@@ -96,6 +96,7 @@ def arguments():
     pa.add_argument('--clip',action='append',help='Inspected paper region in physical points: PAGE:x0,y0,x1,y1')
     pa.add_argument('--pages',help='Ordered physical PDF pages, separated by commas')
     pa.add_argument('--seconds',type=int)
+    pa.add_argument('--slide-count',type=int)
     pa.add_argument('--on-slide',type=int,default=1)
     pa.add_argument('--width-mm',type=float)
     pa.add_argument('--height-mm',type=float)

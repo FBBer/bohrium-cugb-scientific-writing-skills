@@ -148,7 +148,7 @@ def timed(root,work,opts):
         from source_draft import Records
         t=Records(root,name,opts.sheet,opts.header_row);ti=t.col('title','heading','页标题','标题',required=True);cl=t.col('claim','finding','main_point','主张','结论',required=True);note=t.col('notes','备注','讲稿')
         more={'seconds':t.col('seconds','时长秒'),'transition':t.col('transition','过渡'),
-              'qa':t.col('qa','questions','问答'),'role':t.col('role','页功能')}
+              'qa':t.col('qa','questions','问答'),'role':t.col('role','页功能'),'layout':t.col('layout','版式')}
         for n,row in t.rows:
             tt=require_text(row[ti],'slide title');text=require_text(row[cl],'source claim');body_note=str(row[note]).strip() if note and row[note] else text
             refs=[t.ref(n,ti,row[ti]),t.ref(n,cl,row[cl])]+([t.ref(n,note,row[note])] if note and row[note] else [])
@@ -161,6 +161,10 @@ def timed(root,work,opts):
                     if not re.fullmatch(r'[1-9][0-9]*',value):raise ValueError(f'Agenda row {n} needs positive whole seconds.')
                     value=int(value)
                     item['seconds_origin']=t.ref(n,col,row[col])['loc']
+                if key=='layout':
+                    if not opts.template:raise ValueError('Supply the original deck defining the named layout.')
+                    match=re.fullmatch(r'(\d+)/(\d+)',value)
+                    if match:value={'master':int(match[1]),'index':int(match[2])}
                 item[key]=value
                 refs.append(t.ref(n,col,row[col]))
             story.append(item)
@@ -188,10 +192,18 @@ def timed(root,work,opts):
         sl.update(comparison={'file':ct.name,'category':names[0],'before':names[1],'after':names[2],'unit':opts.unit,'box':[.45,.26,.49,.55]},
                   body_box=[.06,.28,.35,.50],body_font_pt=19)
         inputs.append(ct.name)
+    if opts.slide_count is not None and len(story)!=opts.slide_count:
+        raise ValueError(f'Expected {opts.slide_count} slides based on the declared requirement, got {len(story)}.')
+    if opts.references:
+        from talk_evidence import attach
+        inputs.extend(attach(root,work,story,opts.references))
     for sl in story:
         sl.update(title_box=[.06,.065,.88,.155],title_font_pt=27,source_font_pt=11)
         sl.setdefault('body_box',[.06,.33,.83,.43]);sl.setdefault('body_font_pt',31 if len(' '.join(sl['body']))<88 else 24)
-    return story_plan(root,opts,story),inputs,['Confirm audience, time and the evidence allocated to each page.']
+    plan=story_plan(root,opts,story)
+    if opts.template:plan['use_native_master_geometry']=True
+    if opts.references:plan['presenter_guide']=True
+    return plan,inputs,['Confirm audience, time and the evidence allocated to each page.']
 
 def deck_names(root,opts,transfer=False):
     decks=candidates(root,{'.pptx'});template=opts.template

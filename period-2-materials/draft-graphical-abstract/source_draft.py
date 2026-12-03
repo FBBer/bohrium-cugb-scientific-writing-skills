@@ -163,6 +163,10 @@ def answer(work,out,plan,report):
         for e in plan.get('edges',[])[:4]:
             relation=e.get('label') or plan.get('legend',{}).get(e.get('type'),e.get('type',''))
             findings.append(f'{nodes.get(e["from"],e["from"])} — {relation} — {nodes.get(e["to"],e["to"])}')
+        if mode=='abstract' and (out/'paired-data-map.json').is_file():
+            data=read(out/'paired-data-map.json')
+            base,target=data['levels'];unit=' '+data['unit'] if data.get('unit') else ''
+            findings.insert(0,f'{target} − {base} = {number(float(data["mean"]))}{unit} ({data["complete"]} complete pairs, {data["incomplete"]} incomplete).')
         if mode=='abstract' and (out/'inset-data-map.json').is_file():
             items=read(out/'inset-data-map.json');used=[r['y'] for r in items if r.get('y') is not None]
             if used:findings.insert(0,f'{plan["inset"].get("ylabel","y")}: {number(min(used))}–{number(max(used))}, n={len(used)}.')

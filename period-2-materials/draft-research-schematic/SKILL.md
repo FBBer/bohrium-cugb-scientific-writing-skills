@@ -21,10 +21,12 @@ python3 run.py finish
 
 [接口与完整示例](METHOD.md) · [复测材料说明](CHECKS.md) · [公开作品](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-materials/draft-research-schematic)
 
-## 本版复核
+## 本版用法
 
-自动计划默认启用折行，超过四个分区时把流程按行布置。每个分区标题单独换行，主图为 figure.svg，关系及原表定位为 relationship-view.svg。修改已有 SVG 时仍按起始稿限制操作。
+关系表可使用 contains 或“包含”。把父对象写在 from、子对象写在 to，用稳定的 from_id/to_id 区分实体。多层归属画成可编辑 SVG 嵌套对象，原文明确记录的流程、证据或信号才使用连线。若一个子对象有多个父对象或原表形成环，先回源核对路径和归属。
 
-打开导出页，核对标题、图例或标注、原始数据及修改范围。答复按本案的实际发现或修订写起，再说明支持它的原文位置、数值、条件与输出文件。
+python3 run.py draft --source relationships.tsv
 
-[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-research-schematic.png) · [九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-layout-review-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料重新构建。
+打开 figure.svg 和 figure.pdf，逐一核对嵌套、箭头端点与标签。containment-map.json、relationship-view.svg、source-to-objects.json 分别保留父子关系、原表位置与反向索引。已有 SVG 使用原来的局部编辑接口。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-research-schematic.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

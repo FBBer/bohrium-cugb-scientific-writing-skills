@@ -21,10 +21,14 @@ python3 run.py finish
 
 [接口与完整示例](METHOD.md) · [复测材料说明](CHECKS.md) · [公开作品](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-materials/draft-timed-talk)
 
-## 本版复核
+## 本版用法
 
-大纲表可填 seconds、role、transition、qa。有指定时长时遵守原表，剩余时间按讲稿及过渡文字分配。讲者备注带过渡和问答；时长、来源与职责写入 timing.json。带正负差值的原生图表保留 PPT 数据，导出的图形核对符号及零线。
+汇报提纲支持 native layout 的确切名称列 layout，也支持零基的“母版索引/版式索引”。提供 PowerPoint 模板、页数、受众与总时长后，读取真实标题和正文占位符，图文使用母版留下的空间。
 
-打开导出页，核对标题、图例或标注、原始数据及修改范围。答复按本案的实际发现或修订写起，再说明支持它的原文位置、数值、条件与输出文件。
+~~~sh
+python3 run.py draft --source agenda.tsv --references references.tsv --template research-template.pptx --slide-count 3 --seconds 135
+~~~
 
-[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-timed-talk.png) · [九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-layout-review-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料重新构建。
+逐页证据表字段为 slide、file、loc、quote、kind、clip。kind=text 指向原文或原表定位。kind=figure 采用 p物理页/Figure 编号及图注的准确引文。多图时用 clip 给原 PDF 的点坐标。每页至少有一个可定位出处，遇到引文漂移、页数不符或目标版式空间不足时检查源材料和计划。逐页映射、备注和 presenter-guide.md 一起复阅。
+
+[用实际材料生成的预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-three-evidence-20261203/period-2-showcase/draft-timed-talk.png)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料复测。

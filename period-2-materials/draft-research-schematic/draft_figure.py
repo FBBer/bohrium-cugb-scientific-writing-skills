@@ -8,8 +8,8 @@ RELATIONS={
  'feedback':['feedback','return','回流','反馈'], 'signal':['signal','measurement','测量信号','信号'],
  'activates':['activates','activation','促进','激活'], 'inhibits':['inhibits','inhibition','抑制'],
  'binds':['binds','binding','结合'], 'association':['association','associated','correlation','相关','关联'],
- 'inferred':['inferred','推测','推断'], 'evidence':['evidence','supports','证据','支持']}
-NAMES={'flow':'流程','sequence':'先后顺序','transfer':'输送','feedback':'反馈或回流','signal':'测量信号','activates':'促进','inhibits':'抑制','binds':'结合','association':'相关','inferred':'推断','evidence':'证据支持'}
+ 'contains':['contains','containment','includes','包含','含有'], 'inferred':['inferred','推测','推断'], 'evidence':['evidence','supports','证据','支持']}
+NAMES={'contains':'包含','flow':'流程','sequence':'先后顺序','transfer':'输送','feedback':'反馈或回流','signal':'测量信号','activates':'促进','inhibits':'抑制','binds':'结合','association':'相关','inferred':'推断','evidence':'证据支持'}
 START=('from','source','from_label','起点','来源实体','始端');END=('to','target','to_label','终点','目标实体','末端')
 def relations(root,opts,mode):
     t=select_table(root,opts,lambda t:t.col(*START) and t.col(*END))
@@ -59,7 +59,11 @@ def relations(root,opts,mode):
     plan={'title':title,'groups':sections,'nodes':list(entities.values()),'edges':edges,'legend':legend,'width_mm':180,'sources':unique_refs(source_refs),
           'caption':' · '.join(dict.fromkeys(limits))}
     if mode=='apparatus' and opts.width_mm:plan['layout_fit']={'size_mm':[opts.width_mm,opts.height_mm],'margin_mm':3} if opts.height_mm else None
-    if mode=='scheme':plan.update(fold_groups=True,composition='network')
+    if mode=='scheme':
+        plan.update(fold_groups=True,composition='network')
+        if any(e['type']=='contains' for e in edges):
+            from hierarchy import forest
+            forest(plan['nodes'],edges)
     inputs=[t.name]
     if mode=='apparatus' and opts.stages:
         from source_draft import Records

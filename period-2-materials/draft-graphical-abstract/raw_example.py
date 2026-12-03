@@ -11,9 +11,9 @@ def create(folder):
     work=folder/'work';out=folder/'output'
     data={'case_id':'teaching-raw-example','output_contract':{'type':'object','required':['case_id','status','sources','artifacts','uncertainty']}}
     (raw/'case.json').write_text(json.dumps(data,ensure_ascii=False))
-    title='A gap in the recorded cooling sequence'
-    table(raw/'record.csv',['minute','temperature'],[[0,18],[2,22],[4,''],[6,17]])
-    opts=['--source','record.csv','--x','minute','--y','temperature','--x-unit','min','--unit','°C','--language','en']
+    title='Paired offsets from a calibration exercise'
+    table(raw/'readings.tsv',['point','session','reading'],[['A','before',3],['A','after',2],['B','before',1],['B','after',4],['C','before',0],['C','after',0],['D','before',5],['D','after','']])
+    opts=['--source','readings.tsv','--graph','paired','--pair','point','--condition','session','--levels','before','after','--y','reading','--unit','mm','--language','en']
     (raw/'task.md').write_text('# '+title+'\n',encoding='utf-8')
     app=Path(__file__).resolve().with_name('run.py')
     for stage in ('inspect','draft','build','finish'):
