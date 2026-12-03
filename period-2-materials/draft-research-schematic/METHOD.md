@@ -36,3 +36,7 @@ python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
 ```sh
 python3 run.py draft --source edges.tsv --title "热量采集与校正"
 ```
+
+## 新一轮复核
+
+自动计划默认启用折行，超过四个分区时把流程按行布置。每个分区标题单独换行，主图为 figure.svg，关系及原表定位为 relationship-view.svg。修改已有 SVG 时仍按起始稿限制操作。

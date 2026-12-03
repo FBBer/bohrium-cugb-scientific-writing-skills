@@ -59,6 +59,7 @@ def relations(root,opts,mode):
     plan={'title':title,'groups':sections,'nodes':list(entities.values()),'edges':edges,'legend':legend,'width_mm':180,'sources':unique_refs(source_refs),
           'caption':' · '.join(dict.fromkeys(limits))}
     if mode=='apparatus' and opts.width_mm:plan['layout_fit']={'size_mm':[opts.width_mm,opts.height_mm],'margin_mm':3} if opts.height_mm else None
+    if mode=='scheme':plan.update(fold_groups=True,composition='network')
     inputs=[t.name]
     if mode=='apparatus' and opts.stages:
         from source_draft import Records

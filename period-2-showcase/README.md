@@ -1,65 +1,71 @@
-# 第二期九题成品
+# 九题成品复核
 
-每道题的预览取自可复跑的本地案例。点击题名可查看实现与运行方法。
+这版作品包含九个可重复使用的技能。示例预览采用公开数据或教学材料。
 
 ## [科研示意图生成与编辑](../period-2-materials/draft-research-schematic/SKILL.md)
 
-![成品预览](draft-research-schematic.png)
+![岸边水位观测](draft-research-schematic.png)
 
-两处同名温度探头分别标为 east 和 west。关系清单标出每个端点与方向的原行。
+同一份五分区关系表，改成两行。长分区名留在线框内，另外保留可编辑的关系核对表。
 
 ## [科研数据图表生成与编辑](../period-2-materials/draft-observation-chart/SKILL.md)
 
-![成品预览](draft-observation-chart.png)
+![Palmer Penguins 体重](draft-observation-chart.png)
 
-Palmer Penguins 的 344 行原表有 342 个可画观测。三种形状和颜色对应物种，另一套数据核对配对差与缺配。
+同一组原始观测的汇总表。新增五组样本标准差的误差线，坐标保留克，保留组名的岛屿和物种。
 
 ## [生物机制图与通路图](../period-2-materials/draft-plant-pathway/SKILL.md)
 
-![成品预览](draft-plant-pathway.png)
+![蚕豆气孔蓝光响应](draft-plant-pathway.png)
 
-教学观察按取样位置与指标分区。非因果的相关关系以没有箭头的虚线表示，页脚写明适用时段。
+同一份蚕豆保卫细胞的关系清单。虚线箭头的“间接促进”有独立图例，图底保留适用条件。
 
 ## [实验装置与技术路线图](../period-2-materials/draft-apparatus/SKILL.md)
 
-![成品预览](draft-apparatus.png)
+![循环水台与回流](draft-apparatus.png)
 
-水箱、泵和仪表采用不同符号。装置图注明输送、回流和信号，把记录所列步骤排在图下。
+同一份循环水台记录。独立回流通道让输送、回水和测量信号更易辨认，保留 170 × 108 mm 画幅。
 
 ## [Graphical Abstract（图形摘要）](../period-2-materials/draft-graphical-abstract/SKILL.md)
 
-![成品预览](draft-graphical-abstract.png)
+![毛纳罗亚 CO₂ 观测](draft-graphical-abstract.png)
 
-NOAA 毛纳罗亚观测覆盖 1959–2025 年，67 个年均值为 315.98 至 427.35 ppm。另一组记录的缺测在曲线上留出断点。
+67 个实测年均值作为主图。极值卡附有年份及原始行号。
 
 ## [论文转学术 PPT](../period-2-materials/draft-paper-talk/SKILL.md)
 
-![成品预览](draft-paper-talk.png)
+![论文转学术汇报](draft-paper-talk.png)
 
-从原论文裁取图像。独立阅读者复核了累计排放份额与海洋碳汇的两个年代读数，并用可编辑表格在投影页呈现。
+两张原图来自同一论文。改用宽屏，每页保留独立的标题区、原图区和来源。
 
 ## [学术 PPT 生成与编辑](../period-2-materials/draft-slide-corrections/SKILL.md)
 
-![成品预览](draft-slide-corrections.png)
+![PPT 指定文本勘误](draft-slide-corrections.png)
 
-依勘误表定位旧值。一个示例修订原生图表、嵌入工作簿、表头和备注，保留其余页。
+左侧为未经修改的原稿。旧版遇到同一句两次出现时会中止。右侧按原表定位到第 2 段第 2 处，只改指定的文字与备注。
 
 ## [学术汇报内容组织](../period-2-materials/draft-timed-talk/SKILL.md)
 
-![成品预览](draft-timed-talk.png)
+![三次标尺复核汇报](draft-timed-talk.png)
 
-根据原始提纲分配 83 秒或 95 秒。在对应页加入原生测量表或差值图，保留可回查的原始数值。
+时序表中的 25 秒和 45 秒照原表执行，第三页分配 35 秒。转场提示和问答写入讲者备注。新版也校正了 PDF 的负值方向。
 
 ## [学术 PPT 模板与格式适配](../period-2-materials/draft-master-transfer/SKILL.md)
 
-![成品预览](draft-master-transfer.png)
+![PPT 母版适配](draft-master-transfer.png)
 
-两个不同宽高比的母版适配案例都保留了原生图表、表格与备注，并重新打开检查。
+母版标题框位置相同。下移原生图表及表格至可用区域，避开标题，同时保留数据和备注。
 
-## 数据、原图与编排参考
+## 原始数据和排版参考
 
-论文图像来自 Friedlingstein 等（2023）Global Carbon Budget 2023，依 CC BY 4.0 裁切并重新编排，文字、数表和备注另行制作。[论文](https://essd.copernicus.org/articles/15/5301/2023/) · [许可](https://creativecommons.org/licenses/by/4.0/)
+[PLOS 科研图示例](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833)
 
-企鹅记录来自 Palmer Station LTER，由 Horst、Hill 和 Gorman 整理为 palmerpenguins。CO₂ 年均数据来自 NOAA Global Monitoring Laboratory 的 Trends in Atmospheric Carbon Dioxide。[Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) · [NOAA GML](https://gml.noaa.gov/ccgg/trends/data.html)
+[Palmer Penguins 原始数据](https://allisonhorst.github.io/palmerpenguins/)
 
-版面参照 Naegle 的投影页重排实例与 Rougier 等的科学图表示例。[演示页图 1](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009554) · [科学绘图示例](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833)
+[蓝光与蚕豆保卫细胞原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC1171623/)
+
+[NOAA GML 实测数据](https://gml.noaa.gov/ccgg/trends/data.html)
+
+[Global Carbon Budget 2023，原图裁切自 CC BY 4.0 论文](https://essd.copernicus.org/articles/15/5301/2023/)
+
+[PLOS 幻灯片改排实例](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009554)

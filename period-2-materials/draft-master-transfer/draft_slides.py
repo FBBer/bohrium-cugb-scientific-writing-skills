@@ -243,11 +243,7 @@ def master(root,work,opts):
                 options.append(((miss,not same,extra,m,l),layout.name,m,l))
         if not options:raise ValueError('Target template has no native layout.')
         _,name,m,l=min(options)
-        from content_fit import TYPES,bbox
-        chosen=model.slide_masters[m].slide_layouts[l]
-        if any(p.placeholder_format.type in TYPES and bbox(p) for p in chosen.placeholders):
-            regions[str(n)]='layout-body'
-        else:regions[str(n)]='slide'
+        regions[str(n)]='layout-safe'
         layouts.append({'master':m,'index':l});notes.append(f'p{n} {slide.slide_layout.name} → {name}')
         hits=[s for s in idx if s['location'].startswith(f'ppt/slides/slide{n}.xml:')]
         if hits:refs.append(locref(donor,hits[0]))

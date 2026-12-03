@@ -88,7 +88,7 @@ def arguments():
     pa.add_argument('--input',type=Path,default=Path('/input'))
     pa.add_argument('--work',type=Path,default=Path('/app/work'))
     pa.add_argument('--plan',type=Path,help='An unused path for the new plan. Defaults to work/plan.json.')
-    for name in ['source','sheet','title','x','y','series','pair','condition','graph','edges','x-unit','unit','deck','template','audience','language','comparison','category','before','after','x-label','y-label','stages','evidence-table']:
+    for name in ['source','sheet','title','x','y','series','pair','condition','graph','edges','x-unit','unit','deck','template','audience','language','comparison','category','before','after','x-label','y-label','error','error-definition','stages','evidence-table']:
         pa.add_argument('--'+name)
     pa.add_argument('--header-row',type=int,default=1)
     pa.add_argument('--levels',nargs=2,metavar=('BASE','COMPARE'))
@@ -157,7 +157,10 @@ def answer(work,out,plan,report):
             xs=[r for r in a['marks'] if r.get('y') is not None]
             if xs:
                 hi=max(xs,key=lambda r:r['y']);lo=min(xs,key=lambda r:r['y']);findings.append(f'{plan.get("ylabel","y")}: {number(lo["y"])}–{number(hi["y"])} ({len(xs)} measured rows).')
-                findings+=['Minimum: '+str(lo['location'])+'; maximum: '+str(hi['location'])]
+                findings+=['Minimum: '+str(lo['location'])+' · Maximum: '+str(hi['location'])]
+                if a['fields'].get('error_definition'):
+                    count=sum(r.get('error') is not None for r in xs)
+                    findings.append(f'{a["fields"]["error_definition"]} · {count}/{len(xs)} measured rows with an extent.')
     elif mode in ('scheme','pathway','apparatus','abstract'):
         nodes={n['id']:n['label']+(' · '+n['qualifier'] if n.get('qualifier') else '') for n in plan.get('nodes',[])}
         for e in plan.get('edges',[])[:4]:

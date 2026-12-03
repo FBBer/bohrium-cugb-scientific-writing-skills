@@ -46,7 +46,8 @@ def relations(root,opts,mode):
         e={'id':en,'from':ends[0],'to':ends[1],'type':typ,'label':raw,'sources':[t.ref(n,left,row[left]),ref,t.ref(n,right,row[right])]}
         if q and row[q] and normalized(row[q]) in ('indirect','间接'):e['certainty']='indirect'
         if scope and row[scope]:
-            condition=str(row[scope]).strip();limits.append(condition);e['sources'].append(t.ref(n,scope,condition))
+            condition=str(row[scope]).strip();limits.append(condition);e['condition']=condition
+            e['sources'].append(t.ref(n,scope,condition))
         edges.append(e)
     labels=Counter(node['label'] for node in entities.values())
     combinations=Counter((n['label'],n['_group']) for n in entities.values())
@@ -59,6 +60,7 @@ def relations(root,opts,mode):
     plan={'title':title,'groups':sections,'nodes':list(entities.values()),'edges':edges,'legend':legend,'width_mm':180,'sources':unique_refs(source_refs),
           'caption':' · '.join(dict.fromkeys(limits))}
     if mode=='apparatus' and opts.width_mm:plan['layout_fit']={'size_mm':[opts.width_mm,opts.height_mm],'margin_mm':3} if opts.height_mm else None
+    if mode=='pathway':plan['show_certainty']=True
     inputs=[t.name]
     if mode=='apparatus' and opts.stages:
         from source_draft import Records

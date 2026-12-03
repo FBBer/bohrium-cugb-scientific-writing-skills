@@ -25,14 +25,13 @@ def savezip(items,path):
 def loadzip(path):
     with ZipFile(path) as z:return {n:z.read(n) for n in z.namelist() if not n.endswith('/')}
 def change_text(el,edit):
-    paragraphs=el.iter(tag(A,'p'));old=edit['old'];new=edit['text'];matches=[]
-    if not old:raise ValueError('Old text must be nonempty.')
-    for par in paragraphs:
-        ts=list(par.iter(tag(A,'t')));s=''.join(t.text or '' for t in ts)
-        if old in s:matches.extend([(ts,s)]*s.count(old))
-    if len(matches)!=1:raise ValueError(f'Expected one exact text match, found {len(matches)}: {old}')
-    from richtext import replace_slots
-    ts,_=matches[0];replace_slots([(t,'text') for t in ts],old,new)
+    from richtext import locate,replace_slots
+    parts=[list(par.iter(tag(A,'t'))) for par in el.iter(tag(A,'p'))]
+    texts=[''.join(t.text or '' for t in para) for para in parts]
+    index,offset=locate(texts,edit['old'],edit.get('paragraph'),edit.get('occurrence'))
+    replace_slots([(t,'text') for t in parts[index]],edit['old'],edit['text'],offset)
+    return index+1,offset
+
 def edit_deck(p,root,out):
     src=inside(root,p['starting_deck']);prs=Presentation(src);items=loadzip(src);changes=[]
     parts=[str(s.part.partname).lstrip('/') for s in prs.slides]
@@ -42,7 +41,9 @@ def edit_deck(p,root,out):
         part=parts[n-1];doc=xml(items[part]);tree=doc.find('.//'+tag(P,'spTree'))
         if e.get('target')=='notes':
             if not prs.slides[n-1].has_notes_slide:raise ValueError('No source notes page')
-            part=str(prs.slides[n-1].notes_slide.part.partname).lstrip('/');doc=xml(items[part]); candidates=[doc]
+            part=str(prs.slides[n-1].notes_slide.part.partname).lstrip('/');doc=xml(items[part])
+            candidates=[shape for shape in doc.iter(tag(P,'sp'))
+                        if any(ph.get('type')=='body' for ph in shape.iter(tag(P,'ph')))]
         else:
             candidates=[]
             for shape in tree.iter():
@@ -56,7 +57,9 @@ def edit_deck(p,root,out):
             r,c=e['cell'];tbl=content.find('.//'+tag(A,'tbl'))
             if tbl is None or min(r,c)<1:raise ValueError('Use a native table cell (1-based row, column).')
             content=tbl.findall(tag(A,'tr'))[r-1].findall(tag(A,'tc'))[c-1]
-        change_text(content,e);items[part]=dump(doc);changes.append({**e,'part':part})
+        paragraph,offset=change_text(content,e)
+        items[part]=dump(doc)
+        changes.append({**e,'part':part,'verified_paragraph':paragraph,'original_offset':offset})
     if not changes:raise ValueError('No requested source edits.')
     savezip(items,out/'presentation.pptx')
     write(out/'edit-log.json',{'original':p['starting_deck'],'sha256':digest(src),'changes':changes})

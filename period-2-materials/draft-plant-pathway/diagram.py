@@ -127,12 +127,16 @@ def build(plan,root,out,mode):
             height=max(48,len(txt)*21+20)
             rows[n['id']]=txt;boxes[n['id']]=(x+16,y,nodew,height);y+=height+34
         heights[g['id']]=y-18
-    bot=max(heights.values()); legends=list(dict.fromkeys(e.get('type','flow') for e in edges))
+    bot=max(heights.values())
+    legend_types=list(dict.fromkeys((e.get('type','flow'),plan.get('show_certainty') and e.get('certainty')=='indirect') for e in edges))
     labels=plan.get('legend',{}); slots=[];lx=left;ly=bot+38
-    for typ in legends:
-        name=labels.get(typ,STYLE[typ][2]);size=48+width(name)*15+22
+    zh=any('\u3400'<=c<='\u9fff' for c in plan['title'])
+    for typ,indirect in legend_types:
+        name=labels.get(typ,STYLE[typ][2])
+        if indirect:name=('间接' if zh else 'Indirect ')+name
+        size=48+width(name)*15+22
         if lx+size>wid-left and lx>left:lx=left;ly+=25
-        slots.append((lx,ly,typ,name));lx+=size
+        slots.append((lx,ly,typ,name,indirect));lx+=size
     caption=wrap(plan.get('caption',''),(wid-50)/16) if plan.get('caption') else []
     from panels import extra_height,draw
     extra=extra_height(plan,mode);ht=ly+24+len(caption)*20+extra
@@ -183,9 +187,12 @@ def build(plan,root,out,mode):
         edge_style(pe,typ)
         if e.get('certainty')=='indirect':pe.set('stroke-dasharray','5 4')
         add(pe,'title').text=e.get('label',typ)
+        if e.get('condition'):add(pe,'desc').text=e['condition']
     lg=add(svg,'g',id='legend')
-    for x,y,typ,s in slots:
-        el=line(lg,x,y-5,x+29,y-5,stroke='black',stroke_width=1.9);edge_style(el,typ);label(lg,x+38,y,s,15)
+    for x,y,typ,s,indirect in slots:
+        el=line(lg,x,y-5,x+29,y-5,stroke='black',stroke_width=1.9);edge_style(el,typ)
+        if indirect:el.set('stroke-dasharray','5 4')
+        label(lg,x+38,y,s,15)
     if extra:draw(svg,plan,mode,root,out,left,ly+22,wid-2*left)
     for i,s in enumerate(caption):label(svg,left,ly+24+extra+i*20,s,15)
     ET.ElementTree(svg).write(out/'figure.svg',encoding='utf-8',xml_declaration=True)

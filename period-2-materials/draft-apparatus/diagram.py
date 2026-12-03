@@ -128,7 +128,9 @@ def build(plan,root,out,mode):
             rows[n['id']]=txt;boxes[n['id']]=(x+16,y,nodew,height);y+=height+34
         heights[g['id']]=y-18
     bot=max(heights.values()); legends=list(dict.fromkeys(e.get('type','flow') for e in edges))
-    labels=plan.get('legend',{}); slots=[];lx=left;ly=bot+38
+    loops=[i for i,e in enumerate(edges) if plan.get('separate_returns') and e.get('type')=='feedback' and e['from']!=e['to']]
+    lane={edge:bot+20+j*16 for j,edge in enumerate(loops)}
+    labels=plan.get('legend',{}); slots=[];lx=left;ly=bot+38+16*len(loops)
     for typ in legends:
         name=labels.get(typ,STYLE[typ][2]);size=48+width(name)*15+22
         if lx+size>wid-left and lx>left:lx=left;ly+=25
@@ -162,8 +164,13 @@ def build(plan,root,out,mode):
     endpoints={}
     for i,e in enumerate(edges):
         if e['from']==e['to']:continue
-        for end,pt in zip(('from','to'),anchors(boxes[e['from']],boxes[e['to']])):
-            key=(e[end],side(pt,boxes[e[end]]));ports[key].append((i,end));endpoints[i,end]=key
+        a,b=boxes[e['from']],boxes[e['to']]
+        for end,pt in zip(('from','to'),anchors(a,b)):
+            if i in lane:
+                left_end='from' if a[0]<b[0] else 'to'
+                direction='left' if end==left_end else 'right'
+            else:direction=side(pt,boxes[e[end]])
+            key=(e[end],direction);ports[key].append((i,end));endpoints[i,end]=key
     def port(i,end):
         key=endpoints[i,end];items=ports[key];f=(items.index((i,end))+1)/(len(items)+1);x,y,w,h=boxes[key[0]]
         if key[1]=='left':return (x,y+h*f),(x-10,y+h*f)
@@ -177,10 +184,14 @@ def build(plan,root,out,mode):
         else:
             a,ao=port(i,'from');b,bo=port(i,'to')
             if e.get('type')=='inhibits':b=((b[0]+bo[0])/2,(b[1]+bo[1])/2)
-            pts=[a,*route(ao,bo,padded),b]
+            if i in lane:
+                y=lane[i]
+                pts=[a,ao,(ao[0],y),(bo[0],y),bo,b]
+            else:pts=[a,*route(ao,bo,padded),b]
         typ=e.get('type','flow')
         pe=add(paths,'polyline',id=e.get('id',f'edge-{i+1}'),points=' '.join(f'{x:.2f},{y:.2f}' for x,y in pts),fill='none',stroke='black',stroke_width=2)
         edge_style(pe,typ)
+        if i in lane:pe.set('data-route','return')
         if e.get('certainty')=='indirect':pe.set('stroke-dasharray','5 4')
         add(pe,'title').text=e.get('label',typ)
     lg=add(svg,'g',id='legend')

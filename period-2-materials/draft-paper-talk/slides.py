@@ -3,7 +3,7 @@ from pathlib import Path
 from io import BytesIO
 from pptx import Presentation
 from pptx.enum.shapes import PP_PLACEHOLDER
-from pptx.util import Pt
+from pptx.util import Inches,Pt
 from casework import write
 from evidence import inside
 def choose_layout(prs, selector):
@@ -60,6 +60,7 @@ def build(p,root,out,mode):
         return edit_deck(p,root,out)
     template=p.get('template')
     prs=Presentation(inside(root,template)) if template else Presentation()
+    if not template and p.get('canvas_ratio')=='16:9':prs.slide_width=Inches(40/3);prs.slide_height=Inches(7.5)
     clear_sample_slides(prs)
     story=p['slides']
     if not story:raise ValueError('No pages supplied.')
@@ -123,7 +124,7 @@ def build(p,root,out,mode):
         timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa')});elapsed+=sec
         notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')
         evidence.append({'slide':n,'title':s['title'],'layout':layout.name,'layout_part':str(layout.part.partname),
-                         'sources':s.get('sources',[]),'metric':metric,'comparison_source':comparison,'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})
+                         'sources':s.get('sources',[]),'metric':metric,'comparison_source':comparison,'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture'),'title_box':s.get('title_box'),'body_box':s.get('body_box')})
     from slide_evidence import timing_review
     timing_review(story,timeline,out)
     prs.save(out/'presentation.pptx')

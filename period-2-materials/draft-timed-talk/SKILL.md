@@ -21,8 +21,10 @@ python3 run.py finish
 
 [接口与完整示例](METHOD.md) · [复测材料说明](CHECKS.md) · [公开作品](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-materials/draft-timed-talk)
 
-## 实际成品
+## 本版复核
 
-根据原始提纲分配 83 秒或 95 秒。在对应页加入原生测量表或差值图，保留可回查的原始数值。
+大纲表可填 seconds、role、transition、qa。有指定时长时遵守原表，剩余时间按讲稿及过渡文字分配。讲者备注带过渡和问答；时长、来源与职责写入 timing.json。带正负差值的原生图表保留 PPT 数据，导出的图形核对符号及零线。
 
-查看[成品预览](https://raw.githubusercontent.com/FBBer/bohrium-cugb-scientific-writing-skills/cugb-p2-source-draft-20261203/period-2-showcase/draft-timed-talk.png)和[九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可在新的文件夹生成教学材料，从零构建并重新验证。
+打开导出页，核对标题、图例或标注、原始数据及修改范围。答复按本案的实际发现或修订写起，再说明支持它的原文位置、数值、条件与输出文件。
+
+[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-timed-talk.png) · [九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-layout-review-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料重新构建。

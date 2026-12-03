@@ -1,5 +1,6 @@
 """Draw a native difference chart from selected record columns, retaining units, original values and row addresses."""
 import csv
+import math
 import re
 from decimal import Decimal,InvalidOperation
 from pptx.chart.data import CategoryChartData
@@ -38,9 +39,14 @@ def add_comparison(slide,prs,root,spec):
         if Decimal(r['difference'])<0:
             bar=series.points[j];bar.format.fill.solid();bar.format.fill.fore_color.rgb=RGBColor.from_string('AF552F')
     lo=min([0]+[float(q['difference']) for q in rows]);hi=max([0]+[float(q['difference']) for q in rows])
-    padding=(hi-lo)*.28 or 1
-    chart.value_axis.minimum_scale=lo-padding if lo<0 else 0
-    chart.value_axis.maximum_scale=hi+padding if hi>0 else (0 if lo<0 else 1)
+    span=hi-lo or 1
+    target=span/5
+    base=10**math.floor(math.log10(target))
+    stride=base*next(step for step in (1,2,2.5,5,10) if step*base>=target*(1-1e-12))
+    padding=span*.1
+    chart.value_axis.minimum_scale=math.floor((lo-padding)/stride)*stride if lo<0 else 0
+    chart.value_axis.maximum_scale=math.ceil((hi+padding)/stride)*stride if hi>0 else (0 if lo<0 else 1)
+    chart.value_axis.major_unit=stride
     chart.value_axis.has_major_gridlines=False;chart.value_axis.tick_labels.font.size=Pt(10)
     chart.category_axis.tick_label_position=XL_TICK_LABEL_POSITION.LOW
     chart.category_axis.tick_labels.font.size=Pt(12)

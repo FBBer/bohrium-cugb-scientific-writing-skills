@@ -32,3 +32,7 @@ python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
 ```sh
 python3 run.py draft --source observations.tsv --title "植株光环境观察"
 ```
+
+## 新一轮复核
+
+原表可填 certainty 为 indirect 或间接，并填写 condition。间接促进、间接抑制等独立进入图例，相关关系保留无端箭头的虚线。关系的条件同时进入 SVG 说明和证据记录。

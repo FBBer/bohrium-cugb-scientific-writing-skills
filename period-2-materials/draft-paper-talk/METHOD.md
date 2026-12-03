@@ -58,3 +58,7 @@ facts 为可选数组。每项给出 id、kind、object（slide:2、slide:2/note
 ```sh
 python3 run.py draft --source paper.pdf --figures "Figure 1,Figure 2" --seconds 120
 ```
+
+## 新一轮复核
+
+从 PDF 自动起草时，常规宽度的原图与文字并排，横向原图放入单独的横向图片区。没有模板时按 16:9 起草，提供模板时沿用该模板的画幅。原图物理页码、引用、图注和生成的单独图片对象可核对。

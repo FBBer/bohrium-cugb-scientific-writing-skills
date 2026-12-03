@@ -44,3 +44,7 @@ facts 为可选数组。每项给出 id、kind、object（slide:2、slide:2/note
 ```sh
 python3 run.py draft --source corrections.tsv --deck original.pptx
 ```
+
+## 新一轮复核
+
+可在勘误表补 paragraph 和 occurrence，均从 1 开始。同一段内出现重复旧值时必须同时给定两列。备注只检查讲者正文。段落文字跨格式片段时，按原位置编辑字符，保留原有格式和未修改对象。

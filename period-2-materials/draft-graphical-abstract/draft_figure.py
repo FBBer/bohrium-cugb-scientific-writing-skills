@@ -105,12 +105,13 @@ def chart(root,opts,abstract=False):
     if not abstract:return plan,[t.name],['Check units, missing observations and the requested contrast or geometry.']
     if kind=='paired' or not x or not numeric_x or series:raise ValueError('For an inset choose one numeric x/y series.')
     if not t.name.lower().endswith(('.csv','.tsv')):raise ValueError('For an abstract inset select a CSV/TSV series.')
+    from observed_span import observation
     vals=[];holes=0
     for n,row in t.rows:
-        if row[x] is None or str(row[x]).strip()=='':raise ValueError(f'Missing inset x coordinate at row {n}.')
-        if row[y] is None or str(row[y]).strip()=='':holes+=1;continue
-        if not numeric(row[y]):raise ValueError(f'Invalid inset observation at row {n}.')
-        vals.append((n,Decimal(str(row[y])),row))
+        xv=observation(row[x]);yv=observation(row[y])
+        if xv is None:raise ValueError(f'Missing inset x coordinate at row {n}.')
+        if yv is None:holes+=1;continue
+        vals.append((n,Decimal(str(yv)),row))
     if not vals:raise ValueError('No numeric observations.')
     hi=max(vals,key=lambda val:val[1]);lo=min(vals,key=lambda val:val[1]);suffix=' '+opts.unit if opts.unit else ''
     zh=opts.language!='en';rows=[('实测最小值' if zh else 'Observed minimum',lo),('实测最大值' if zh else 'Observed maximum',hi)]
@@ -120,7 +121,7 @@ def chart(root,opts,abstract=False):
     count=f'{len(vals)} 个有效观测，{holes} 个缺测' if zh else f'{len(vals)} observed, {holes} missing'
     return {'title':plan['title'],'groups':[{'id':'g1','label':'观测量' if zh else 'Measurement'},{'id':'g2','label':'已测范围' if zh else 'Observed range'}],
             'nodes':nodes,'edges':[{'from':'measure','to':n['id'],'type':'evidence','sources':n['sources']} for n in nodes[1:]],'legend':{'evidence':'原始读数' if zh else 'Measured value'},
-            'caption':count,'sources':docs,'inset':{'file':t.name,'header_row':t.header_row,'delimiter':'\t' if t.name.lower().endswith('.tsv') else ',','x':x,'y':y,'xlabel':xlabel,'ylabel':ylabel,'axis_as_title':True,'title':ylabel}},[t.name],['Extrema describe only the observed range; check tied values in the original table.']
+            'caption':count,'sources':docs,'inset':{'file':t.name,'header_row':t.header_row,'delimiter':'\t' if t.name.lower().endswith('.tsv') else ',','x':x,'y':y,'xlabel':xlabel,'ylabel':ylabel,'display':'observed-span','unit':opts.unit,'language':'zh' if zh else 'en','title':ylabel}},[t.name],['Extrema describe only the observed range; check tied values in the original table.']
 
 def draft(root,work,mode,opts):
     if mode=='chart':return chart(root,opts)

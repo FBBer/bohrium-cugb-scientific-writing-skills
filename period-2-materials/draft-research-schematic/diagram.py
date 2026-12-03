@@ -113,21 +113,31 @@ def build(plan,root,out,mode):
         raise ValueError('Unresolved relation endpoint or type. Check actual materials.')
     by=defaultdict(list)
     for n in nodes:by[n['group']].append(n)
-    col=254;gap=34;left=25;top=90;gw=col-gap
-    wid=max(680,left*2+len(groups)*col-gap)
-    avail=wid-left*2; pitch=(avail+gap)/len(groups);gw=pitch-gap
-    nodew=gw-32
-    titlelines=wrap(plan['title'],(wid-50)/25); top+=32*(len(titlelines)-1)
-    rows={};boxes={};heights={}
-    for ix,g in enumerate(groups):
-        x=left+ix*pitch;y=top+53
-        for n in sorted(by[g['id']],key=lambda a:a.get('row',0)):
-            kind=n.get('kind'); txt=wrap(n['label'],(nodew-(54 if kind else 20))/17)
-            if n.get('qualifier'):txt+=wrap(n['qualifier'],(nodew-20)/17)
-            height=max(48,len(txt)*21+20)
-            rows[n['id']]=txt;boxes[n['id']]=(x+16,y,nodew,height);y+=height+34
-        heights[g['id']]=y-18
-    bot=max(heights.values()); legends=list(dict.fromkeys(e.get('type','flow') for e in edges))
+    fold=mode=='scheme' and bool(plan.get('fold_groups'))
+    ncols=3 if fold and len(groups)>4 else len(groups)
+    pitch_default,gap=(262,38) if fold else (254,34)
+    left=25;wid=max(680,left*2+ncols*pitch_default-gap)
+    pitch=(wid-left*2+gap)/ncols;gw=pitch-gap;nodew=gw-32
+    titlelines=wrap(plan['title'],(wid-50)/25);row_top=90+32*(len(titlelines)-1)
+    rows={};boxes={};headings={};grouped_bounds={}
+    for start in range(0,len(groups),ncols):
+        columns=groups[start:start+ncols]
+        for g in columns:headings[g['id']]=wrap(g['label'],(gw-28)/18) if fold else [g['label']]
+        header_height=38+21*max(len(headings[g['id']]) for g in columns) if fold else 53
+        heights=[]
+        indices=[ncols-1-i if start//ncols%2 else i for i in range(len(columns))]
+        for ix,g in zip(indices,columns):
+            x=left+ix*pitch;y=row_top+header_height
+            for n in sorted(by[g['id']],key=lambda a:a.get('row',0)):
+                kind=n.get('kind');txt=wrap(n['label'],(nodew-(54 if kind else 20))/17)
+                if n.get('qualifier'):txt+=wrap(n['qualifier'],(nodew-20)/17)
+                height=max(48,len(txt)*21+20)
+                rows[n['id']]=txt;boxes[n['id']]=(x+16,y,nodew,height);y+=height+34
+            heights.append(y-18)
+        bot=max(heights)
+        for ix,g in zip(indices,columns):grouped_bounds[g['id']]=(left+ix*pitch,row_top,bot)
+        row_top=bot+54
+    legends=list(dict.fromkeys(e.get('type','flow') for e in edges))
     labels=plan.get('legend',{}); slots=[];lx=left;ly=bot+38
     for typ in legends:
         name=labels.get(typ,STYLE[typ][2]);size=48+width(name)*15+22
@@ -143,10 +153,12 @@ def build(plan,root,out,mode):
     for i,s in enumerate(titlelines):label(svg,left,40+i*32,s,26,weight='bold')
     bg=add(svg,'g',id='groups');paths=add(svg,'g',id='relations');fg=add(svg,'g',id='entities')
     for ix,g in enumerate(groups):
-        x=left+ix*pitch; colr=g.get('color',PALETTE[ix%len(PALETTE)])
+        x,group_top,group_bottom=grouped_bounds[g['id']]
+        colr=g.get('color',PALETTE[ix%len(PALETTE)])
         gg=add(bg,'g',id='group-'+g['id'])
-        add(gg,'rect',x=x,y=top,width=gw,height=bot-top,rx=9,fill=colr,fill_opacity=.34,stroke='black',stroke_width=1.4,stroke_dasharray='5 4')
-        label(gg,x+14,top+27,g['label'],17,weight='bold')
+        add(gg,'rect',x=x,y=group_top,width=gw,height=group_bottom-group_top,rx=9,fill=colr,fill_opacity=.34,stroke='black',stroke_width=1.4,stroke_dasharray='5 4')
+        for j,hdr in enumerate(headings.get(g['id'],[g['label']])):
+            label(gg,x+14,group_top+27+j*21,hdr,17,weight='bold')
         for n in by[g['id']]:
             nx,ny,nw,nh=boxes[n['id']];ng=add(fg,'g',id=n['id'])
             add(ng,'rect',x=nx,y=ny,width=nw,height=nh,rx=18 if mode=='pathway' else 5,fill=colr,stroke='black',stroke_width=1.5)
@@ -171,6 +183,7 @@ def build(plan,root,out,mode):
         if key[1]=='top':return (x+w*f,y),(x+w*f,y-10)
         return (x+w*f,y+h),(x+w*f,y+h+10)
     padded=[(x-3,y-3,w+6,h+6) for x,y,w,h in boxes.values()]
+    if fold:padded.extend((x+6,y+9,gw-12,23+21*(len(headings[g])-1)) for g,(x,y,_) in grouped_bounds.items())
     for i,e in enumerate(edges):
         if e['from']==e['to']:
             x,y,w,h=boxes[e['from']]; pts=[(x+w,y+h*.65),(x+w+10,y+h*.65),(x+w+10,y-10),(x+w*.7,y-10),(x+w*.7,y)]

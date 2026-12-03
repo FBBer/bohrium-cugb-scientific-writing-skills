@@ -36,3 +36,7 @@ python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
 ```sh
 python3 run.py draft --deck original.pptx --template template.pptx
 ```
+
+## 新一轮复核
+
+母版适配先匹配真实占位符，再根据已填标题、正文和页脚位置安排独立图表和表格。适配后的形状坐标以及等比变换记录在 content-fit.json。可编辑表格、图表数据和讲者备注仍从原稿读取。

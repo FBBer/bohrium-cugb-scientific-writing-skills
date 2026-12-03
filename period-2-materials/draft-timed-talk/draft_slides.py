@@ -22,18 +22,29 @@ def text_source(root,opts,suffixes):
     return names[0]
 
 def duration(story,seconds):
-    if seconds is None:return
-    if seconds<len(story):raise ValueError('The time budget must permit at least one second per slide.')
-    weights=[max(1,len(s.get('notes',''))+len(s['title'])) for s in story]
-    shares=[Fraction((seconds-len(story))*w,sum(weights)) for w in weights];alloc=[1+int(x) for x in shares]
-    for i in sorted(range(len(shares)),key=lambda i:(-(shares[i]-int(shares[i])),i))[:seconds-sum(alloc)]:alloc[i]+=1
-    for s,n in zip(story,alloc):s['seconds']=n
+    scheduled=[s for s in story if 'seconds' in s]
+    if seconds is None:
+        if scheduled and len(scheduled)!=len(story):raise ValueError('Supply a total duration or enter seconds for all agenda rows.')
+        return sum(s['seconds'] for s in scheduled) if scheduled else None
+    unscheduled=[s for s in story if 'seconds' not in s]
+    available=seconds-sum(s['seconds'] for s in scheduled)
+    if available<len(unscheduled) or not unscheduled and available:
+        raise ValueError('Fixed agenda times do not fit the requested budget.')
+    if not unscheduled:return seconds
+    spoken=r'[\u3400-\u9fff]|[A-Za-z0-9]+(?:[-.][A-Za-z0-9]+)*'
+    weights=[max(1,len(re.findall(spoken,' '.join((s.get('notes',''),s.get('transition','')))))) for s in unscheduled]
+    shares=[Fraction((available-len(unscheduled))*w,sum(weights)) for w in weights]
+    allocation=[1+int(v) for v in shares]
+    order=sorted(range(len(shares)),key=lambda i:(-(shares[i]-int(shares[i])),i))
+    for i in order[:available-sum(allocation)]:allocation[i]+=1
+    for slide,sec in zip(unscheduled,allocation):slide['seconds']=sec
+    return seconds
 
 def story_plan(root,opts,story):
     if not story:raise ValueError('No supported content was located in the selected original.')
-    duration(story,opts.seconds)
+    seconds=duration(story,opts.seconds)
     plan={'title':infer_title(root,story[0]['title']),'slides':story,'slide_count':len(story),'sources':unique_refs([s['sources'][0] for s in story])}
-    if opts.seconds is not None:plan['duration_seconds']=opts.seconds
+    if seconds is not None:plan['duration_seconds']=seconds
     if opts.audience:plan['audience']=opts.audience
     if opts.template:inside(root,opts.template);plan['template']=opts.template
     return plan
@@ -136,10 +147,23 @@ def timed(root,work,opts):
     else:
         from source_draft import Records
         t=Records(root,name,opts.sheet,opts.header_row);ti=t.col('title','heading','页标题','标题',required=True);cl=t.col('claim','finding','main_point','主张','结论',required=True);note=t.col('notes','备注','讲稿')
+        more={'seconds':t.col('seconds','时长秒'),'transition':t.col('transition','过渡'),
+              'qa':t.col('qa','questions','问答'),'role':t.col('role','页功能')}
         for n,row in t.rows:
             tt=require_text(row[ti],'slide title');text=require_text(row[cl],'source claim');body_note=str(row[note]).strip() if note and row[note] else text
             refs=[t.ref(n,ti,row[ti]),t.ref(n,cl,row[cl])]+([t.ref(n,note,row[note])] if note and row[note] else [])
-            story.append({'title':tt,'body':[text],'notes':body_note,'sources':refs,'source_label':name+' · '+refs[1]['loc']})
+            item={'title':tt,'body':[text],'notes':body_note,'sources':refs,'source_label':name+' · '+refs[1]['loc']}
+            for key,col in more.items():
+                if not col or row[col] is None or not str(row[col]).strip():continue
+                value=str(row[col]).strip()
+                if key=='seconds':
+                    if isinstance(row[col],float) and row[col].is_integer():value=str(int(row[col]))
+                    if not re.fullmatch(r'[1-9][0-9]*',value):raise ValueError(f'Agenda row {n} needs positive whole seconds.')
+                    value=int(value)
+                    item['seconds_origin']=t.ref(n,col,row[col])['loc']
+                item[key]=value
+                refs.append(t.ref(n,col,row[col]))
+            story.append(item)
     inputs=[name]+([opts.template] if opts.template else [])
     if opts.evidence_table:
         from source_draft import Records

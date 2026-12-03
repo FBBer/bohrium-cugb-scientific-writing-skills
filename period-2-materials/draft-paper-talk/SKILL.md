@@ -21,8 +21,10 @@ python3 run.py finish
 
 [接口与完整示例](METHOD.md) · [复测材料说明](CHECKS.md) · [公开作品](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-materials/draft-paper-talk)
 
-## 实际成品
+## 本版复核
 
-从原论文裁取图像。独立阅读者复核了累计排放份额与海洋碳汇的两个年代读数，并用可编辑表格在投影页呈现。
+从 PDF 自动起草时，常规宽度的原图与文字并排，横向原图放入单独的横向图片区。没有模板时按 16:9 起草，提供模板时沿用该模板的画幅。原图物理页码、引用、图注和生成的单独图片对象可核对。
 
-查看[成品预览](https://raw.githubusercontent.com/FBBer/bohrium-cugb-scientific-writing-skills/cugb-p2-source-draft-20261203/period-2-showcase/draft-paper-talk.png)和[九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-source-draft-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可在新的文件夹生成教学材料，从零构建并重新验证。
+打开导出页，核对标题、图例或标注、原始数据及修改范围。答复按本案的实际发现或修订写起，再说明支持它的原文位置、数值、条件与输出文件。
+
+[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-paper-talk.png) · [九题图册](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-layout-review-20261203/period-2-showcase)。运行 `python3 raw_example.py NEW_FOLDER` 可从随包教学材料重新构建。

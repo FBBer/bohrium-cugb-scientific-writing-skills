@@ -183,9 +183,11 @@ def deck_names(root,opts,transfer=False):
 
 def changes(root,work,opts):
     from decimal import Decimal
+    from richtext import locate
     t=select_table(root,opts,lambda t:t.col('old','原值') and t.col('new','新值'));donor,_=deck_names(root,opts);prs=Presentation(inside(root,donor))
     pg=t.col('page','slide','页码','页',required=True);old=t.col('old','原值',required=True);new=t.col('new','新值',required=True)
     target=t.col('target','对象类型');name=t.col('shape','shape_name','对象名');sid=t.col('shape_id','对象编号');rowcol=t.col('table_row','行');column=t.col('table_col','列');series=t.col('series','系列');category=t.col('category','类别')
+    para=t.col('paragraph','段落');instance=t.col('occurrence','出现次序')
     edits=[];charts=[];refs=[]
     def optional(row,k):return str(row[k]).strip() if k and row[k] is not None else ''
     for n,row in t.rows:
@@ -193,9 +195,16 @@ def changes(root,work,opts):
         if not 1<=page<=len(prs.slides):raise ValueError(f'Correction row {n} names a nonexistent slide.')
         sl=prs.slides[page-1];a=require_text(row[old],'old value');b=require_text(row[new],'new value');kind=normalized(optional(row,target) or 'text')
         rs=[t.ref(n,old,row[old]),t.ref(n,new,row[new])];refs.extend(rs)
+        coordinates={}
+        for key,col in (('paragraph',para),('occurrence',instance)):
+            if optional(row,col):
+                coordinates[key]=int(optional(row,col))
+                rs.append(t.ref(n,col,row[col]))
+        if 'occurrence' in coordinates and 'paragraph' not in coordinates:raise ValueError('Select the paragraph before naming a repeated occurrence.')
         if kind in ('notes','备注'):
-            if not sl.has_notes_slide or a not in sl.notes_slide.notes_text_frame.text:raise ValueError('Original speaker note is missing on page '+str(page))
-            edits.append({'slide':page,'target':'notes','old':a,'text':b,'sources':rs});continue
+            if not sl.has_notes_slide:raise ValueError('Original speaker note is missing on page '+str(page))
+            locate([p.text for p in sl.notes_slide.notes_text_frame.paragraphs],a,**coordinates)
+            edits.append({'slide':page,'target':'notes','old':a,'text':b,'sources':rs,**coordinates});continue
         hits=[]
         for sh in sl.shapes:
             if optional(row,name) and sh.name!=optional(row,name):continue
@@ -208,9 +217,11 @@ def changes(root,work,opts):
                     for xx,cell in enumerate(rr.cells,1):
                         if optional(row,rowcol) and yy!=int(optional(row,rowcol)):continue
                         if optional(row,column) and xx!=int(optional(row,column)):continue
-                        if cell.text==a:hits.append((sh,[yy,xx]))
+                        if cell.text==a or (optional(row,rowcol) and optional(row,column) and a in cell.text):hits.append((sh,[yy,xx]))
             elif kind in ('text','title','文字','标题'):
-                if sh.has_text_frame and any(a in para.text for para in sh.text_frame.paragraphs):hits.append((sh,None))
+                if sh.has_text_frame and any(a in p.text for j,p in enumerate(sh.text_frame.paragraphs,1)
+                                             if coordinates.get('paragraph',j)==j):
+                    hits.append((sh,None))
             else:raise ValueError('Unknown correction target '+kind)
         if len(hits)!=1:raise ValueError(f'Correction row {n} matched {len(hits)} objects on slide {page}. Specify the object name or coordinates.')
         sh,cell=hits[0]
@@ -220,7 +231,9 @@ def changes(root,work,opts):
             if not before.is_finite() or not after.is_finite():raise ValueError('The chart correction requires finite numbers.')
             charts.append({'slide':page,'name':sh.name,'series':optional(row,series),'category':optional(row,category),'expect':float(before),'value':float(after),'sources':rs})
         else:
-            edit={'slide':page,'shape_id':sh.shape_id,'old':a,'text':b,'sources':rs}
+            frame=sh.table.cell(cell[0]-1,cell[1]-1).text_frame if cell else sh.text_frame
+            locate([p.text for p in frame.paragraphs],a,**coordinates)
+            edit={'slide':page,'shape_id':sh.shape_id,'old':a,'text':b,'sources':rs,**coordinates}
             if cell:edit['cell']=cell
             edits.append(edit)
     return {'title':infer_title(root,Path(donor).stem),'starting_deck':donor,'edits':edits,'chart_edits':charts,'sources':unique_refs(refs)},[t.name,donor],['Open the revised native chart/table cell, speaker note and one untouched page.']

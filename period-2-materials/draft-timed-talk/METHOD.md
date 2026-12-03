@@ -46,3 +46,7 @@ python3 run.py draft --source outline.md --audience "实验室成员" --seconds 
 ```
 
 对比数据来自独立原表时，可用 --comparison measures.csv --on-slide 2 --category check --before reference --after measured --unit mm。在指定页生成可编辑差值图，各点的原值和原行进入 slide-map.json。
+
+## 新一轮复核
+
+大纲表可填 seconds、role、transition、qa。有指定时长时遵守原表，剩余时间按讲稿及过渡文字分配。讲者备注带过渡和问答；时长、来源与职责写入 timing.json。带正负差值的原生图表保留 PPT 数据，导出的图形核对符号及零线。

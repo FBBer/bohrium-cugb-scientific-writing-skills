@@ -10,6 +10,21 @@ from casework import write
 def call(args,env=None):
     proc=subprocess.run([str(x) for x in args],capture_output=True,text=True,timeout=120,env=env)
     if proc.returncode:raise RuntimeError(proc.stderr[-700:] or proc.stdout[-700:] or 'Renderer failed')
+def signed_bars(native):
+    """Detect negative bar data already stored in the native chart, before previewing it."""
+    from zipfile import ZipFile
+    from xml.etree import ElementTree as ET
+    ns={'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'}
+    with ZipFile(native) as deck:
+        for name in deck.namelist():
+            if not name.startswith('ppt/charts/') or not name.endswith('.xml'):continue
+            tree=ET.fromstring(deck.read(name))
+            for value in tree.findall('.//c:barChart/c:ser/c:val//c:v',ns):
+                try:
+                    if float(value.text)<0:return True
+                except (TypeError,ValueError):continue
+    return False
+
 def export(out,editable,plan):
     src=out/editable
     if src.suffix=='.svg':
@@ -51,11 +66,18 @@ def export(out,editable,plan):
                 (private/Path(filename).name).symlink_to(Path(filename).resolve())
                 env['SAL_FONTPATH']=str(private)+os.pathsep+env.get('SAL_FONTPATH','')
                 env['SAL_FONTPATH_PRIVATE']=str(private)
-            call([office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to','pdf','--outdir',tmp,src],env)
+            args=[office,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to']
+            render_from=src
+            through_odp=src.suffix.lower()=='.pptx' and signed_bars(src)
+            if through_odp:
+                call([*args,'odp','--outdir',tmp,src],env)
+                render_from=Path(tmp)/src.with_suffix('.odp').name
+                if not render_from.is_file():raise RuntimeError('Office renderer could not prepare a signed-chart ODP preview.')
+            call([*args,'pdf','--outdir',tmp,render_from],env)
             generated=Path(tmp)/pdf.name
             if not generated.is_file():raise RuntimeError('Office renderer produced no PDF.')
             shutil.copyfile(generated,pdf)
-        engine='LibreOffice'
+        engine='LibreOffice via ODP' if through_odp else 'LibreOffice'
     import fitz
     with fitz.open(pdf) as doc:
         if not len(doc):raise ValueError('PDF has no pages')

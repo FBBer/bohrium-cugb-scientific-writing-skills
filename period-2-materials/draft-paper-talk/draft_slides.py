@@ -102,13 +102,21 @@ def paper(root,work,opts):
         if not detail or detail.rstrip('.。').casefold()==heading.rstrip('.。').casefold():
             detail=next((display(c) for c in sentences(content)[1:] if 20<=len(c)<=162), '')
         note=' '.join(note.split())
-        story.append({'title':heading,'title_box':[.06,.038,.88,.175],'title_font_pt':26,
-                      'body':[detail] if detail else [],'body_font_pt':17,'body_box':[.055,.275,.29,.56],
-                      'picture':{'file':name,'page':page,'clip_pt':crop,'box':[.369,.235,.595,.60],'id':tag},
+        ratio=(crop[2]-crop[0])/(crop[3]-crop[1]) if crop[2]>crop[0] and crop[3]>crop[1] else 0
+        wide=ratio>=2.30
+        if wide:
+            body_box=[.055,.197,.89,.15];picture_box=[.05,.325,.90,.54]
+        else:
+            body_box=[.055,.255,.28,.52];picture_box=[.345,.207,.62,.662]
+        story.append({'title':heading,'title_box':[.055,.042,.89,.146],'title_font_pt':28,
+                      'body':[detail] if detail else [],'body_font_pt':18,'body_box':body_box,
+                      'picture':{'file':name,'page':page,'clip_pt':crop,'box':picture_box,'id':tag},
                       'source_label':f'{tag} · {Path(name).stem} · p{page}','source_font_pt':11,
                       'notes':note,'caption_text':caption,'sources':refs})
         visits.append(f'{tag} — p{page}')
-    return story_plan(root,opts,story),[name]+([opts.template] if opts.template else []),visits
+    plan=story_plan(root,opts,story)
+    if not opts.template:plan['canvas_ratio']='16:9'
+    return plan,[name]+([opts.template] if opts.template else []),visits
 
 def timed(root,work,opts):
     name=text_source(root,opts,{'.txt','.md','.tsv','.csv','.xlsx'});f=inside(root,name);story=[]

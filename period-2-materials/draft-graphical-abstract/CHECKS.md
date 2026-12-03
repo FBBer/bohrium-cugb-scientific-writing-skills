@@ -1,14 +1,15 @@
-# 本地实测
+# 实际复测
 
-从两组原材料分别生成计划和成品，并重新打开原生文件与 PDF。每组的输入目录均未预置制作计划。
+67 个实测年均值作为主图。极值卡附有年份及原始行号。
 
-NOAA 毛纳罗亚观测覆盖 1959–2025 年，67 个年均值为 315.98 至 427.35 ppm。另一组记录的缺测在曲线上留出断点。
+本题基于同一输入运行前后两版，另以两套独立材料重跑。可编辑产物和实际渲染均已打开核对。
 
-| 材料 | 可编辑件 | PDF 页数 | 核对项目 |
-|---|---|---:|---|
-| raw-graphical-abstract-1 | figure.svg | 1 | {"pdf_pages": 1, "points": 67, "range": [315.98, 427.35], "source_first_row": 45} |
-| raw-graphical-abstract-2 | figure.svg | 1 | {"pdf_pages": 1, "points": 4, "range": [16, 24], "source_first_row": 2} |
+前后图显示从材料起草的实际结果。
 
-旧有手工计划也完成构建。单独改写源文件后，构建与定稿均中止。已由人编辑的计划可保留。
+| 复测材料 | 核对项 |
+| --- | --- |
+| 同材料对照 | {"years": [1959, 2025], "observed": 67, "ppm": [315.98, 427.35], "source_rows": [45, 111]} |
+| raw-graphical-abstract-2 | {"pdf_pages": 1, "points": 4, "range": [16, 24], "source_first_row": 2} |
+| raw-graphical-abstract-1 | {"pdf_pages": 1, "points": 67, "range": [315.98, 427.35], "source_first_row": 45} |
 
-可执行 `python3 raw_example.py NEW_FOLDER` 复跑另一个独立的教学例子，输出目录含可编辑成品、PDF 和定位信息。
+[成品预览](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/blob/cugb-p2-layout-review-20261203/period-2-showcase/draft-graphical-abstract.png)。同目录的 raw_example.py 还提供从空目录开始的教学示例。

@@ -101,7 +101,7 @@ def geometry(shape,target,source_size,target_size,frame=None):
         for k,v in args.items():node.set(k,str(v))
 def adapt(p,root,out):
     from slides import choose_layout
-    from content_fit import frame_for, bbox, readbacks
+    from content_fit import frame_for, bbox, readbacks, match_placeholders
     fits=[]
     src=inside(root,p['starting_deck']);template=inside(root,p['template'])
     donor=Presentation(src);model=Presentation(template);items=loadzip(src);incoming=ImportParts(items,loadzip(template))
@@ -113,7 +113,8 @@ def adapt(p,root,out):
     for i,(sl,choice) in enumerate(zip(donor.slides,settings),1):
         layout=choose_layout(model,choice)
         setting=p.get("content_regions",{}).get(str(i),p.get("content_region"))
-        frame=frame_for(sl,layout,setting,donor,model)
+        matches=match_placeholders(sl,layout)
+        frame=frame_for(sl,layout,setting,donor,model,matches)
         if frame:fits.append({"slide":i,"layout":layout.name,"source_emu":frame[0],"content_emu":frame[1],"objects":[]})
         lname=incoming.copy(str(layout.part.partname).lstrip('/'));mname=incoming.copy(str(layout.slide_master.part.partname).lstrip('/'))
         if mname not in known:
@@ -127,17 +128,12 @@ def adapt(p,root,out):
         page=xml(items[part]);cs=page.find(tag(P,'cSld'));bg=cs.find(tag(P,'bg'))
         if bg is not None:cs.remove(bg)
         page.attrib.pop('showMasterSp',None)
-        tree=cs.find(tag(P,'spTree'));used=set();page_map=[]
+        tree=cs.find(tag(P,'spTree'));page_map=[]
         for shape,el in zip(sl.shapes,[c for c in tree if c.tag not in [tag(P,'nvGrpSpPr'),tag(P,'grpSpPr'),tag(P,'extLst')]]):
-            ph=el.find('./*/'+tag(P,'nvPr')+'/'+tag(P,'ph'));hit=None
-            if ph is not None:
-                st=shape.placeholder_format.type
-                def family(t):
-                    return 'title' if int(t) in (1,3) else 'body' if int(t) in (2,4,7) else str(int(t))
-                options=[q for q in layout.placeholders if q.placeholder_format.idx not in used and family(q.placeholder_format.type)==family(st)]
-                if options:hit=next((q for q in options if q.placeholder_format.idx==shape.placeholder_format.idx),options[0])
+            ph=el.find('./*/'+tag(P,'nvPr')+'/'+tag(P,'ph'))
+            hit=matches.get(shape.shape_id) if ph is not None else None
             if hit is not None:
-                t=hit._element.find('./*/'+tag(P,'nvPr')+'/'+tag(P,'ph'));ph.attrib.clear();ph.attrib.update(t.attrib);used.add(hit.placeholder_format.idx)
+                t=hit._element.find('./*/'+tag(P,'nvPr')+'/'+tag(P,'ph'));ph.attrib.clear();ph.attrib.update(t.attrib)
                 tr=el.find('./'+tag(P,'spPr')+'/'+tag(A,'xfrm'))
                 if tr is not None:tr.getparent().remove(tr)
                 for rp in el.iter():
@@ -147,8 +143,10 @@ def adapt(p,root,out):
                             if child.tag in [tag(A,q) for q in ('latin','ea','cs','solidFill')]:rp.remove(child)
             else:
                 if ph is not None:ph.getparent().remove(ph)
-                geometry(shape,el,(donor.slide_width,donor.slide_height),(model.slide_width,model.slide_height),frame if not shape.is_placeholder else None)
-                if frame and not shape.is_placeholder and bbox(shape):fits[-1]["objects"].append({"id":shape.shape_id,"name":shape.name,"before_emu":bbox(shape)})
+                moving_frame=frame if not shape.is_placeholder or setting=='layout-safe' else None
+                geometry(shape,el,(donor.slide_width,donor.slide_height),(model.slide_width,model.slide_height),moving_frame)
+                if moving_frame and bbox(shape):
+                    fits[-1]["objects"].append({"id":shape.shape_id,"name":shape.name,"before_emu":bbox(shape)})
             page_map.append({'shape':shape.shape_id,'placeholder':hit.placeholder_format.idx if hit is not None else None})
         items[part]=dump(page);mapping.append({'slide':i,'source_part':part,'layout':layout.name,'target_part':lname,'objects':page_map})
     size=doc.find(tag(P,'sldSz'));size.set('cx',str(model.slide_width));size.set('cy',str(model.slide_height))

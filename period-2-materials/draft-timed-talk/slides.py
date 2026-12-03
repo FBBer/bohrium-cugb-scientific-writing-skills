@@ -116,7 +116,7 @@ def build(p,root,out,mode):
         if s.get('source_label'):add_text(slide,prs,[.07,.91,.86,.06],s['source_label'],s.get('source_font_pt',11),'Source and scope')
         sec=s.get('seconds',0)
         if type(sec) not in (int,float) or sec<0:raise ValueError('Use nonnegative slide seconds.')
-        timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa')});elapsed+=sec
+        timeline.append({'slide':n,'start_s':elapsed,'end_s':elapsed+sec,'role':s.get('role'),'audience':p.get('audience'),'transition':s.get('transition'),'question':s.get('qa'),'seconds_origin':s.get('seconds_origin')});elapsed+=sec
         notes.append('## '+str(n)+' · '+s['title']+'\n\n'+note+'\n')
         evidence.append({'slide':n,'title':s['title'],'layout':layout.name,'layout_part':str(layout.part.partname),
                          'sources':s.get('sources',[]),'comparison_source':comparison,'chart_source_rows':chart_map,'seconds':s.get('seconds'),'notes':note,'picture':s.get('picture')})

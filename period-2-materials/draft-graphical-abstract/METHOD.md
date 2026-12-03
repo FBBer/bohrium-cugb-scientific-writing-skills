@@ -34,3 +34,7 @@ python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
 ```sh
 python3 run.py draft --source temperature.csv --x time --y temperature --unit °C --x-unit min
 ```
+
+## 新一轮复核
+
+带原始数值序列的图形摘要让测量曲线作为主图。实测极值、原始行号和横坐标由原表计算。空值保留在 inset-data-map.json；两侧已有观测之间的缺测断开曲线。

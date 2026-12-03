@@ -58,3 +58,7 @@ from、to、relation 描述独立管线或信号。flow、transfer、feedback、
 ```sh
 python3 run.py draft --source flow.tsv --width-mm 170 --height-mm 105
 ```
+
+## 新一轮复核
+
+回流条件使用 feedback 或回流。新绘的装置图将不同端点间的回流布置在装置下方。物料输送和测量信号沿各自通道，保留实际物理画幅与操作步骤原行。

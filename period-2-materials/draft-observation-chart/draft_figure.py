@@ -97,7 +97,14 @@ def chart(root,opts,abstract=False):
         missing={'','na','n/a','nan','null','—','–','..'}
         numeric_x=all(numeric(row[x]) for _,row in t.rows if row[x] is not None and str(row[x]).strip().casefold() not in missing)
         data={**t.data_spec(),'x':x,'y':y,'x_type':'number' if numeric_x else 'category'}
+        if not abstract:data['layout_labels']=True
         if series:data['series']=series;used.append(series)
+    if opts.error or opts.error_definition:
+        if kind=='paired' or not opts.error or not opts.error_definition or not str(opts.error_definition).strip():
+            raise ValueError('For a raw series, give both --error and a description of the supplied uncertainty.')
+        if opts.error not in t.headers or opts.error in {x,y,series}:raise ValueError('Choose a distinct original uncertainty column.')
+        data.update(error=opts.error,error_definition=opts.error_definition.strip())
+        used.append(opts.error)
     ylabel=(opts.y_label or y)+(' ('+opts.unit+')' if opts.unit else '');xlabel=(opts.x_label or x or pair)+(' ('+opts.x_unit+')' if opts.x_unit else '')
     docs=unique_refs([t.header_ref(h) for h in used])
     plan={'title':infer_title(root,t.name.rsplit('.',1)[0]),'kind':kind,'data':data,'ylabel':ylabel,'xlabel':xlabel,'sources':docs}

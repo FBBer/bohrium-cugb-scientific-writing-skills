@@ -36,3 +36,7 @@ python3 run.py build --input "$D/input" --work "$D/work" --output "$D/output"
 ```sh
 python3 run.py draft --source measurements.csv --x time --y signal --unit mV --graph line
 ```
+
+## 新一轮复核
+
+生成散点、折线或分组柱图时可加 --error sd_g --error-definition "样本标准差（g）"。误差字段来自原表，零长度可保留，缺测范围留空。组选项只改变图上的文字换行，原值进入 data-map.json。
