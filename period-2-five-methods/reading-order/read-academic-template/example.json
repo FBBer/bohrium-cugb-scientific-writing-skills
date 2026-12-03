@@ -1,0 +1,43 @@
+{
+  "case": {
+    "case_id": "example-aspect-master",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "学术 PPT 模板与格式适配。公开使用示例，按给定材料交付可编辑成果、来源定位和实际渲染。\n复核可使用附带的定稿措辞表。在保留原有科学内容和允许修改的范围内，可提供一种便于读者复核或阅读的交付形式。",
+  "files": {
+    "observations.csv": "month,year,ppm,source_line\n1,2018,408.15,761\n2,2018,408.52,762\n3,2018,409.59,763\n4,2018,410.45,764\n1,2019,411.03,773\n2,2019,411.96,774\n3,2019,412.18,775\n4,2019,413.54,776\n",
+    "wide.csv": "month,2018,2019,difference_ppm\n1,408.15,411.03,2.88\n2,408.52,411.96,3.44\n3,409.59,412.18,2.59\n4,410.45,413.54,3.09\n",
+    "provenance.txt": "NOAA Global Monitoring Laboratory, Trends in Atmospheric Carbon Dioxide. Mauna Loa monthly mean CO2 (ppm).\nhttps://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt\nFull source SHA256 e6d6c73cd73eab0ccc27123035a0adeab1a34584b91a06a8e6b82ad4a6664ec6\nOriginal line numbers appear in observations.csv. The four contrasts compare calendar-matched months and are not annual growth rates.\n",
+    "source.md": "NOAA 毛纳罗亚月平均二氧化碳序列由逐日均值构成。\n\n这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。\n\n四组 2019 年月均值都高于 2018 年同月，差值范围 2.59 至 3.44 ppm。\n\n四个月的同月比较无法给出全年平均增长率或归因。\n",
+    "editorial-cards.tsv": "field\tapproved\n/title\t把图表和表格迁入目标内容区\n/layouts/0\t观测报告\n"
+  },
+  "plan": {
+    "title": "把图表和表格迁入目标内容区",
+    "starting_deck": "observations.pptx",
+    "template": "template.pptx",
+    "layouts": [
+      "观测报告",
+      "观测报告"
+    ],
+    "content_region": "layout-body",
+    "sources": [
+      {
+        "file": "source.md",
+        "loc": "L3-3",
+        "quote": "这里选取 2018 和 2019 年各自一至四月的月均值，按相同月份配对。"
+      }
+    ],
+    "reading_order": {
+      "primary": false
+    },
+    "deliver_reading": true
+  }
+}

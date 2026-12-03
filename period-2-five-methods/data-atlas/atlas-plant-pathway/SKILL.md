@@ -1,0 +1,22 @@
+---
+name: atlas-plant-pathway
+description: 生物机制图与通路图。用非对称关系矩阵区分 A 对 B 与 B 对 A，逐条保留结合、相关及抑制含义。
+---
+
+# 生物机制图与通路图
+
+用非对称关系矩阵区分 A 对 B 与 B 对 A，逐条保留结合、相关及抑制含义。
+
+完成主图或幻灯片后重新读取可编辑成品。关系图按有向端点整理，数据图按原表配对，PPT 按真实表格、系列和页序整理。atlas.pdf 供阅读，atlas.xlsx 可再计算，atlas.json 保留原始数值和字段映射。按案例要求设置 deliver_atlas。
+
+## 案例决策
+
+按给定文献区分直接作用、结合与仅相关的观察。将细胞部位和实验条件放在对应实体旁，并把线型、箭头或抑制端的含义列入图例。
+
+在真实案例中先运行 inspect，读取 /app/work/case-brief.json 及原材料。以结论、比较条件、数字或方向、原始坐标和产物路径组成交付说明。材料支持的范围写入结论，逐页或逐图复核实际渲染。
+
+1. 在技能目录执行 `python3 run.py inspect`。读取本案的任务、原始材料与 output_contract，记录目标语言、图幅或页数、允许变更的对象、必须交付的文件名。
+2. 以本案材料填写 work/plan.json，来源逐项写 file、loc、quote。按任务选择新建或在真实原稿上修改。需要单独的校样时才将相应 deliver 选项设为 true。example.json 给出了这一方法的可运行示例。
+3. 执行 `python3 run.py build`，打开可编辑文件和导出页，至少复核一个关键结论、一处来源和一个指定图面条件。修正后使用 `python3 run.py finish` 复查契约。按原任务说明列出结论、重要证据、交付文件及适用范围。
+
+[接口与运行示例](METHOD.md) · [独立复测记录](CHECKS.md) · [本题公开源码](https://github.com/FBBer/bohrium-cugb-scientific-writing-skills/tree/cugb-p2-five-methods-20261203/period-2-five-methods/data-atlas/atlas-plant-pathway)

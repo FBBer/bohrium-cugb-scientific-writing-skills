@@ -1,0 +1,176 @@
+{
+  "case": {
+    "case_id": "example-abstract-story",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "图形摘要。示例材料，仅用于演示接口。\n复核可使用附带的定稿措辞表。在保留原有科学内容和允许修改的范围内，可提供一种便于读者复核或阅读的交付形式。",
+  "files": {
+    "source.md": "教学记录含计划采样时刻和设备日志，其中一段没有读数。\n\n停机时段与读取空档重合。\n\n这份记录在缺测时段保留空档；其他测站需单独核对。\n",
+    "record.csv": "minute,level\n0,12\n1,13\n2,\n3,15\n4,16\n",
+    "editorial-cards.tsv": "field\tapproved\n/title\t测站曲线中的空档来自缺测\n/nodes/0/label\t计划采样时刻\n"
+  },
+  "plan": {
+    "title": "测站曲线中的空档来自缺测",
+    "groups": [
+      {
+        "id": "g0",
+        "label": "采集"
+      },
+      {
+        "id": "g1",
+        "label": "证据"
+      },
+      {
+        "id": "g2",
+        "label": "读图结论"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "tick",
+        "label": "计划采样时刻",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学记录含计划采样时刻和设备日志，其中一段没有读数。"
+          }
+        ],
+        "kind": "sample"
+      },
+      {
+        "id": "log",
+        "label": "设备日志",
+        "group": "g0",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学记录含计划采样时刻和设备日志，其中一段没有读数。"
+          }
+        ]
+      },
+      {
+        "id": "gap",
+        "label": "一段无读数",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学记录含计划采样时刻和设备日志，其中一段没有读数。"
+          }
+        ]
+      },
+      {
+        "id": "note",
+        "label": "日志记录停机",
+        "group": "g1",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "停机时段与读取空档重合。"
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "label": "曲线保留空档",
+        "group": "g2",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "这份记录在缺测时段保留空档；其他测站需单独核对。"
+          }
+        ],
+        "kind": "result"
+      }
+    ],
+    "edges": [
+      {
+        "from": "tick",
+        "to": "gap",
+        "type": "sequence",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学记录含计划采样时刻和设备日志，其中一段没有读数。"
+          }
+        ]
+      },
+      {
+        "from": "log",
+        "to": "note",
+        "type": "evidence",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L3-3",
+            "quote": "停机时段与读取空档重合。"
+          }
+        ]
+      },
+      {
+        "from": "gap",
+        "to": "out",
+        "type": "evidence",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "这份记录在缺测时段保留空档；其他测站需单独核对。"
+          }
+        ]
+      },
+      {
+        "from": "note",
+        "to": "out",
+        "type": "evidence",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "这份记录在缺测时段保留空档；其他测站需单独核对。"
+          }
+        ]
+      }
+    ],
+    "caption": "教学示例 · 结论限于本次测站记录。",
+    "width_mm": 180,
+    "dpi": 230,
+    "legend": {
+      "association": "相关观测",
+      "activates": "促进",
+      "signal": "测量信号",
+      "transfer": "物料流",
+      "sequence": "先后顺序",
+      "flow": "流向",
+      "binds": "结合",
+      "evidence": "提供证据"
+    },
+    "inset": {
+      "file": "record.csv",
+      "x": "minute",
+      "y": "level",
+      "xlabel": "时间（min）",
+      "ylabel": "cm",
+      "title": "原始记录中的断点"
+    },
+    "reading_order": {
+      "primary": false
+    },
+    "deliver_reading": true
+  }
+}

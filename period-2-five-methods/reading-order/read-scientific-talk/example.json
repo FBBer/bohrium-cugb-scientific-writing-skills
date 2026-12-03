@@ -1,0 +1,154 @@
+{
+  "case": {
+    "case_id": "example-talk-claim-timing",
+    "output_contract": {
+      "required": [
+        "case_id",
+        "status",
+        "artifacts",
+        "sources",
+        "uncertainty"
+      ]
+    }
+  },
+  "task": "学术汇报内容组织。示例材料，仅用于演示接口。\n复核可使用附带的定稿措辞表。在保留原有科学内容和允许修改的范围内，可提供一种便于读者复核或阅读的交付形式。",
+  "files": {
+    "source.md": "教学数据对两种标尺的示值作了三次成对记录。\n\n在 40、60、80 cm 三个设置下，标尺甲和乙各自读取同一液面。\n\n标尺甲的示值为 40、60、80 cm，标尺乙的示值为 41、61、81 cm。\n\n本次教学记录只有三个设置，不能把这个差值外推到全部量程。\n",
+    "pair.csv": "设置,标尺甲,标尺乙\n40,40,41\n60,60,61\n80,80,81\n",
+    "editorial-cards.tsv": "field\tapproved\n/title\t面向新生的观测报告\n/slides/0/title\t两把标尺是否读出同一高度？\n"
+  },
+  "plan": {
+    "title": "面向新生的观测报告",
+    "audience": "首次接触测量的本科生",
+    "template": "template.pptx",
+    "slides": [
+      {
+        "title": "两把标尺是否读出同一高度？",
+        "body": [
+          "同一液面分别读数",
+          "图中条长为乙尺减去甲尺"
+        ],
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学数据对两种标尺的示值作了三次成对记录。"
+          }
+        ],
+        "seconds": 15,
+        "notes": "请听众设想在同一桶水上平行放两把尺。",
+        "transition": "接下来只比较同一个液面下的数。",
+        "layout": "观测报告",
+        "source_label": "教学比对记录 · L1-1",
+        "body_box": [
+          0.07,
+          0.33,
+          0.3,
+          0.4
+        ],
+        "comparison": {
+          "file": "pair.csv",
+          "category": "设置",
+          "before": "标尺甲",
+          "after": "标尺乙",
+          "unit": "cm",
+          "category_unit": "cm",
+          "label": "乙尺减甲尺",
+          "box": [
+            0.41,
+            0.26,
+            0.5,
+            0.55
+          ]
+        }
+      },
+      {
+        "title": "同一液面，乙的读数高 1 cm",
+        "body": [],
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L5-5",
+            "quote": "标尺甲的示值为 40、60、80 cm，标尺乙的示值为 41、61、81 cm。"
+          }
+        ],
+        "seconds": 32,
+        "notes": "按设置逐行对读，留意差值方向。",
+        "table": {
+          "rows": [
+            [
+              "设置（cm）",
+              "标尺甲",
+              "标尺乙"
+            ],
+            [
+              "40",
+              "40",
+              "41"
+            ],
+            [
+              "60",
+              "60",
+              "61"
+            ],
+            [
+              "80",
+              "80",
+              "81"
+            ]
+          ],
+          "box": [
+            0.09,
+            0.33,
+            0.82,
+            0.49
+          ],
+          "font_pt": 21
+        },
+        "transition": "三个设置能支持多大的结论？",
+        "layout": "观测报告",
+        "source_label": "教学比对记录 · L5-5"
+      },
+      {
+        "title": "先限定范围，再回答外推问题",
+        "body": [
+          "这组数据只覆盖 40、60、80 cm。"
+        ],
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L7-7",
+            "quote": "本次教学记录只有三个设置，不能把这个差值外推到全部量程。"
+          }
+        ],
+        "seconds": 13,
+        "notes": "回顾采样范围。",
+        "qa": "问：全量程都差 1 cm 吗？答：现有记录只有三个设置，其他高度尚待观测。",
+        "layout": "观测报告",
+        "source_label": "教学比对记录 · L7-7"
+      }
+    ],
+    "duration_seconds": 60,
+    "slide_count": 3,
+    "title_align": "left",
+    "facts": [
+      {
+        "id": "f-slide",
+        "kind": "slide claim",
+        "object": "slide:1",
+        "text": "两把标尺是",
+        "sources": [
+          {
+            "file": "source.md",
+            "loc": "L1-1",
+            "quote": "教学数据对两种标尺的示值作了三次成对记录。"
+          }
+        ]
+      }
+    ],
+    "reading_order": {
+      "primary": false
+    },
+    "deliver_reading": true
+  }
+}

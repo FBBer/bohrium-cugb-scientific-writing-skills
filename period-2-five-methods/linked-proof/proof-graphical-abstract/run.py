@@ -1,0 +1,75 @@
+"""Index original inputs, realize a drawing or a deck, and validate genuine output."""
+import argparse,json,os,tempfile
+from pathlib import Path
+from casework import read,write
+from evidence import inspect,digest
+from exporting import export
+from proof import check_references,finalize
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage',choices=['inspect','build','finish'])
+    for option,default in [('input','/input'),('work','/app/work'),('output','/app/output')]:
+        parser.add_argument('--'+option,type=Path,default=Path(default))
+    parser.add_argument('--plan',type=Path);parser.add_argument('--fields',type=Path)
+    a=parser.parse_args();root,work,out=[p.resolve() for p in (a.input,a.work,a.output)]
+    if root in (work,out) or work==out or root in out.parents or root in work.parents:raise ValueError('Use separate input, workspace and output directories.')
+    if a.stage=='inspect':
+        operate(a,root,work,out)
+    else:
+        from build_state import operating
+        with operating(work,out,a.stage):
+            operate(a,root,work,out)
+def operate(a,root,work,out):
+    case=read(root/'case.json')
+    if a.stage=='inspect':
+        print(json.dumps(inspect(root,work),ensure_ascii=False));return
+    mode=read(Path(__file__).with_name('topic.json'))['mode'];work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+    if a.stage=='finish':
+        report=read(work/'build.json')
+        if case['case_id']!=report['case_id']:raise ValueError('Work and input case IDs differ.')
+        finalize(case,report,report['files'],work,out,a.fields);print('Verified',out/'result.json');return
+    plan=read(a.plan or work/'plan.json')
+    if plan.get('starting_svg') and mode in ('scheme','chart','pathway','apparatus','abstract'):from svg_edit import build
+    elif mode=='chart':from chart import build
+    elif mode in ('scheme','pathway','apparatus','abstract'):from diagram import build
+    else:from slides import build
+    inspect(root,work)
+    sources,issues=check_references(plan,root,work)
+    issues+=list(plan.get('uncertainty',[]))
+    with tempfile.TemporaryDirectory(prefix='.render-',dir=out) as tmp:
+        stage=Path(tmp);product=build(plan,root,stage,mode);rendered={}
+        try:rendered=export(stage,product['editable'],plan)
+        except Exception as error:
+            # Preserve the genuine editable draft and report the failing conversion.
+            issues.append('Preview export: '+str(error))
+            for invalid in stage.glob('*.pdf'):
+                try:
+                    import fitz
+                    with fitz.open(invalid) as doc:ok=len(doc)>0
+                except Exception:ok=False
+                if not ok:invalid.unlink()
+        if rendered:
+            from visual import inspect_pdf,compare
+            audit=inspect_pdf(stage/rendered['pdf']);comparisons=[]
+            if plan.get('visual_compare',True) and (plan.get('starting_deck') or plan.get('starting_svg')):
+                try:comparisons=compare(plan,root,stage,rendered)
+                except Exception as ex:issues.append('Original/revised visual comparison: '+str(ex))
+            for page in audit:
+                if page['missing_glyph_candidates'] or page['low_contrast_text']:issues.append('Inspect rendered page '+str(page['page'])+' in visual-check.json.')
+            write(stage/'visual-check.json',{'pages':audit,'comparisons':comparisons})
+        if 'pages' in product and rendered and product['pages']!=len(rendered['pages']):issues.append('Slide/PDF page count mismatch.')
+        from linked_evidence import make
+        issues.extend(make(root,work,stage,plan,product,rendered,sources))
+        changes=read(stage/'edit-log.json') if (stage/'edit-log.json').is_file() else []
+        write(stage/'evidence.json',{'sources':sources,'uncertainty':issues,'case_id':case['case_id']})
+        from filenames import relocate
+        product,rendered=relocate(stage,plan.get('filenames',{}),product,rendered)
+        files={p.relative_to(stage).as_posix():digest(p) for p in sorted(stage.rglob('*')) if p.is_file()}
+        for name in files:
+            target=out/name;target.parent.mkdir(parents=True,exist_ok=True);os.replace(stage/name,target)
+    report={'case_id':case['case_id'],'product':product,'rendered':rendered,'files':files,'sources':sources,'uncertainty':issues,'changes':changes}
+    write(work/'build.json',report)
+    finalize(case,report,files,work,out,a.fields)
+    print(json.dumps({'case_id':case['case_id'],'product':product,'rendered':rendered,'review':issues},ensure_ascii=False))
+if __name__=='__main__':main()
