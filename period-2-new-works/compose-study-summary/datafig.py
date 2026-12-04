@@ -6,6 +6,11 @@ import math,textwrap
 from sources import write
 from render import fonts
 
+def label_font(chinese):
+    if not chinese:
+        return 'DejaVu Sans',None
+    return fonts()
+
 MISSING={'','na','n/a','nan','null','none','—','–','..'}
 COLORS=['#23697f','#a2512d','#447454','#66549b','#875064','#576973']
 MARKERS=['o','s','D','^','v','P']
@@ -136,11 +141,11 @@ def build(profile,plan,ledger,out):
     from matplotlib.font_manager import fontManager
     from matplotlib.ticker import MaxNLocator
     cfg,points=evidence(plan,ledger)
-    family,file=fonts()
+    abstract=profile['builder']=='abstract';cn=plan.get('language')!='en'
+    family,file=label_font(cn)
     if file:
         try:fontManager.addfont(file)
         except (RuntimeError,OSError):family='sans-serif'
-    abstract=profile['builder']=='abstract';cn=plan.get('language')!='en'
     width,height=plan.get('dimensions_mm',[188,112] if abstract else [170,105])
     if min(width,height)<30:raise ValueError('Supply physical millimetre dimensions that allow a readable plot.')
     with plt.rc_context({'font.family':family,'svg.fonttype':'none','font.size':9.2,'axes.spines.top':False,'axes.spines.right':False,'axes.unicode_minus':False}):
