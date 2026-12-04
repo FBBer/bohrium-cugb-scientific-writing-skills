@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="88mm" viewBox="0 0 900 445" font-family="DejaVu Sans" fill="#1a3e49">
+<title>Cross section of a mapped contact</title><rect width="900" height="445" fill="#fbfaf4"/>
+<text x="42" y="52" font-weight="bold" font-size="28">A mapped contact along transect P</text>
+<g id="strata"><path fill="#e2cc9a" d="M69 187 Q220 115 344 164 T586 143 T835 141 L835 324 H69Z"/><path fill="#aac3ae" d="M69 251 Q205 201 369 216 T608 184 T835 180 V324 H69Z"/><path id="contact" d="M69 251 Q205 201 369 216 T608 184 T835 180" fill="none" stroke="#466e58" stroke-width="3" stroke-dasharray="none"/></g>
+<g id="station" font-size="19"><path d="M473 163 L498 89 H537" stroke="#284c52" stroke-width="2" fill="none"/><text id="label" x="545" y="95">P-<tspan font-weight="bold" fill="#903e2b">III</tspan></text></g>
+<g id="scale" font-size="16"><path d="M69 343 H835 M69 339V350 M324 339V350 M579 339V350 M835 339V350" fill="none" stroke="#365450" stroke-width="2"/><text x="69" y="371">0</text><text x="314" y="371">20</text><text x="568" y="371">40</text><text x="825" y="371">60</text><text x="452" y="407" text-anchor="middle">Distance along transect (m)</text></g></svg>

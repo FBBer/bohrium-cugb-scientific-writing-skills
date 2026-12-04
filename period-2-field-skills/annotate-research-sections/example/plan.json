@@ -1,0 +1,41 @@
+{
+  "mode": "repair",
+  "title": "Mapped contact",
+  "mm": [
+    182,
+    102
+  ],
+  "dpi": 220,
+  "original": "profile.svg",
+  "edits": [
+    {
+      "object": "label",
+      "property": "text",
+      "old": "II",
+      "new": "III",
+      "ref": {
+        "file": "review.txt",
+        "at": "L1"
+      }
+    },
+    {
+      "object": "contact",
+      "property": "stroke-dasharray",
+      "old": "4 5",
+      "new": "none",
+      "ref": {
+        "file": "review.txt",
+        "at": "L2"
+      }
+    }
+  ],
+  "changes": [
+    "Updated station identifier and contact stroke per review."
+  ],
+  "must_show": [
+    [
+      "P-III",
+      "Distance along transect"
+    ]
+  ]
+}

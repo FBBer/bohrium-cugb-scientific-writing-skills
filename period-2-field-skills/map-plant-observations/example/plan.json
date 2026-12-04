@@ -1,0 +1,252 @@
+{
+  "mode": "scene",
+  "title": "Young sunflowers reorient overnight",
+  "mm": [
+    184,
+    98
+  ],
+  "dpi": 220,
+  "objects": [
+    {
+      "id": "dawn",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L1"
+      },
+      "geometry": [
+        {
+          "type": "line",
+          "attrs": {
+            "x1": 101,
+            "y1": 334,
+            "x2": 255,
+            "y2": 334,
+            "stroke": "#b5c5b5"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "xy": [
+            178,
+            125
+          ],
+          "text": "Dawn",
+          "size": 24,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "xy": [
+            178,
+            377
+          ],
+          "text": "Facing east",
+          "size": 20,
+          "anchor": "middle"
+        }
+      ],
+      "glyph": {
+        "name": "bud-east",
+        "rect": [
+          96,
+          153,
+          164,
+          176
+        ]
+      },
+      "ports": {
+        "start": [
+          82,
+          239
+        ],
+        "end": [
+          274,
+          239
+        ]
+      }
+    },
+    {
+      "id": "dusk",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L1"
+      },
+      "geometry": [
+        {
+          "type": "line",
+          "attrs": {
+            "x1": 423,
+            "y1": 334,
+            "x2": 577,
+            "y2": 334,
+            "stroke": "#b5c5b5"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "xy": [
+            500,
+            125
+          ],
+          "text": "Dusk",
+          "size": 24,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "xy": [
+            500,
+            377
+          ],
+          "text": "Facing west",
+          "size": 20,
+          "anchor": "middle"
+        }
+      ],
+      "glyph": {
+        "name": "bud-west",
+        "rect": [
+          418,
+          153,
+          164,
+          176
+        ]
+      },
+      "ports": {
+        "start": [
+          404,
+          239
+        ],
+        "end": [
+          596,
+          239
+        ]
+      }
+    },
+    {
+      "id": "nextdawn",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L2"
+      },
+      "geometry": [
+        {
+          "type": "line",
+          "attrs": {
+            "x1": 745,
+            "y1": 334,
+            "x2": 899,
+            "y2": 334,
+            "stroke": "#b5c5b5"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "xy": [
+            822,
+            125
+          ],
+          "text": "Next dawn",
+          "size": 24,
+          "bold": true,
+          "anchor": "middle"
+        },
+        {
+          "xy": [
+            822,
+            377
+          ],
+          "text": "Facing east",
+          "size": 20,
+          "anchor": "middle"
+        }
+      ],
+      "glyph": {
+        "name": "bud-east",
+        "rect": [
+          740,
+          153,
+          164,
+          176
+        ]
+      },
+      "ports": {
+        "start": [
+          726,
+          239
+        ],
+        "end": [
+          918,
+          239
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "day",
+      "from": "dawn.end",
+      "to": "dusk.start",
+      "kind": "movement",
+      "legend": "Observed change in orientation",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L1"
+      }
+    },
+    {
+      "id": "night",
+      "from": "dusk.end",
+      "to": "nextdawn.start",
+      "kind": "movement",
+      "legend": "Observed change in orientation",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L2"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "xy": [
+        43,
+        84
+      ],
+      "text": "Viewed in one reference frame: west to the left, east to the right.",
+      "size": 16,
+      "ref": {
+        "file": "observations.txt",
+        "at": "L1"
+      }
+    },
+    {
+      "xy": [
+        45,
+        485
+      ],
+      "text": "Mature heads tend to face east. The sequence above follows growing plants.",
+      "size": 16,
+      "ref": {
+        "file": "observations.txt",
+        "at": "L3"
+      }
+    },
+    {
+      "xy": [
+        45,
+        510
+      ],
+      "text": "Atamian et al. (2016), Science.  doi:10.1126/science.aaf9793",
+      "size": 14,
+      "color": "#556b68",
+      "ref": {
+        "file": "observations.txt",
+        "at": "L4"
+      }
+    }
+  ],
+  "legend_y": 431
+}

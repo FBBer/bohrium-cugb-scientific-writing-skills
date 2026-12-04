@@ -1,0 +1,37 @@
+{
+  "mode": "series",
+  "title": "Loblolly pine height across six observed ages",
+  "mm": [
+    182,
+    102
+  ],
+  "dpi": 220,
+  "data": {
+    "file": "pine.csv",
+    "subject": "Seed",
+    "x": "age",
+    "y": "height",
+    "x_label": "Tree age (years)",
+    "y_label": "Height (ft)",
+    "unit": "ft",
+    "x_ticks": [
+      3,
+      5,
+      10,
+      15,
+      20,
+      25
+    ]
+  },
+  "caption": {
+    "text": "Each line connects six ages for one of 14 seed sources. Points mark individual records.",
+    "ref": {
+      "file": "source-note.txt",
+      "at": "L2"
+    }
+  },
+  "title_ref": {
+    "file": "source-note.txt",
+    "at": "L1"
+  }
+}

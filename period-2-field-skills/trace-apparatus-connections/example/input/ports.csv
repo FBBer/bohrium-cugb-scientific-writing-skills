@@ -1,0 +1,7 @@
+object,id,side,fraction
+catch,out,S,0.5
+tank,in,N,0.5
+tank,level,E,0.57
+probe,sense,W,0.5
+probe,out,E,0.5
+logger,in,W,0.5

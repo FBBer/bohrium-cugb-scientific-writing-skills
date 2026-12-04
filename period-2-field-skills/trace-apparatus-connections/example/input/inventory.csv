@@ -1,0 +1,5 @@
+id,label,column,row,glyph
+catch,Collector,1,1,funnel
+tank,Reservoir,1,2,reservoir
+probe,Level sensor,2,2,sensor
+logger,Recorder,3,2,reader

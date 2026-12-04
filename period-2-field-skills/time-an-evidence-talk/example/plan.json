@@ -1,0 +1,113 @@
+{
+  "mode": "talk",
+  "title": "Pine growth seminar",
+  "mm": [
+    182,
+    102
+  ],
+  "dpi": 144,
+  "template": "teaching-master.pptx",
+  "layout": "Field Seminar",
+  "audience": "Graduate methods seminar",
+  "seconds": 95,
+  "units_per_minute": 145,
+  "slide_count": 3,
+  "pages": [
+    {
+      "heading": "Measuring pine growth",
+      "claim": "The same 14 seed sources were observed at six ages.",
+      "speech": "The audience question is whether later readings can be compared with earlier readings for the same seed source. First, identify the repeated unit and the scale of one observation.",
+      "transition": "Follow one source across the study.",
+      "refs": [
+        {
+          "file": "source-note.txt",
+          "at": "L1-2"
+        }
+      ],
+      "observation": {
+        "text": "The series spans ages 3 to 25 years. Heights are recorded in feet.",
+        "ref": {
+          "file": "source-note.txt",
+          "at": "L1"
+        }
+      },
+      "qa": {
+        "q": "What does the identifier mean?",
+        "a": "It identifies the seed source.",
+        "ref": {
+          "file": "source-note.txt",
+          "at": "L2"
+        }
+      }
+    },
+    {
+      "heading": "One seed source across six ages",
+      "claim": "Source 301 grew from 4.51 to 60.92 feet across the observed ages.",
+      "speech": "Read the leftmost and rightmost points first. The endpoints describe one seed source, and the intervening points show its observed trajectory. The horizontal distances reflect the actual time between measurements.",
+      "transition": "Now decide what can be compared across sources.",
+      "refs": [
+        {
+          "file": "source-note.txt",
+          "at": "L4"
+        }
+      ],
+      "visual": {
+        "type": "chart",
+        "file": "pine.csv",
+        "fields": [
+          "age",
+          "height"
+        ],
+        "rows": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "kind": "xy",
+        "axis_title": "Height (ft) by age (yr)"
+      }
+    },
+    {
+      "heading": "Compare within each seed source",
+      "claim": "Pair the age-5 height with the age-25 height for each identifier.",
+      "speech": "For a descriptive comparison subtract the earlier height from the later height within one source. Report the number of complete pairs and keep the age range explicit.",
+      "refs": [
+        {
+          "file": "source-note.txt",
+          "at": "L3"
+        }
+      ],
+      "visual": {
+        "type": "table",
+        "file": "pine.csv",
+        "fields": [
+          "Seed",
+          "age",
+          "height"
+        ],
+        "labels": [
+          "Seed source",
+          "Age (yr)",
+          "Height (ft)"
+        ],
+        "rows": [
+          3,
+          7,
+          9,
+          13
+        ]
+      },
+      "qa": {
+        "q": "Can we infer an intervention effect?",
+        "a": "The documentation describes longitudinal observations by seed source. It supplies no randomized treatment contrast.",
+        "ref": {
+          "file": "source-note.txt",
+          "at": "L2-3"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Tree height is recorded in feet at ages 3, 5, 10, 15, 20 and 25 years.
+The 84 observations cover 14 seed sources measured at six ages. Seed is the seed-source identifier.
+Within each seed source compare age 25 with age 5. The comparison describes these records only.
+Source 301 measures 4.51 ft at 3 years and 60.92 ft at 25 years.
+R datasets, Loblolly. https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Loblolly.html
+Numeric source: https://svn.r-project.org/R/trunk/src/library/datasets/data/Loblolly.R

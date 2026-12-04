@@ -1,0 +1,41 @@
+{
+  "case_id": "4-primary",
+  "purpose": "Open teaching material for repeatable testing",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "main_result",
+        "artifacts",
+        "sources"
+      ],
+      "properties": {
+        "case_id": {
+          "const": "4-primary"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "main_result": {
+          "type": "object",
+          "required": [
+            "file"
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 3
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

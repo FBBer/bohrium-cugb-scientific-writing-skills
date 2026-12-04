@@ -1,0 +1,1 @@
+Teaching apparatus. The sensor reads reservoir level; the electrical line carries the readout.

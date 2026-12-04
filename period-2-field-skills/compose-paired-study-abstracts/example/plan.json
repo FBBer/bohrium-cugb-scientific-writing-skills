@@ -1,0 +1,45 @@
+{
+  "mode": "pairs",
+  "title": "How much height is gained from age 5 to 25?",
+  "mm": [
+    190,
+    105
+  ],
+  "dpi": 220,
+  "abstract": true,
+  "design": {
+    "text": "Match heights at 5 and 25 years within each pine seed source.",
+    "ref": {
+      "file": "source-note.txt",
+      "at": "L3"
+    }
+  },
+  "scope": {
+    "text": "The median describes the observed seed sources over this 20-year interval.",
+    "ref": {
+      "file": "source-note.txt",
+      "at": "L3"
+    }
+  },
+  "data": {
+    "file": "pine.csv",
+    "subject": "Seed",
+    "x": "age",
+    "y": "height",
+    "levels": [
+      "5",
+      "25"
+    ],
+    "level_labels": [
+      "5 yr",
+      "25 yr"
+    ],
+    "unit": "ft",
+    "y_label": "Tree height (ft)",
+    "change_label": "Height gain"
+  },
+  "title_ref": {
+    "file": "source-note.txt",
+    "at": "L3"
+  }
+}

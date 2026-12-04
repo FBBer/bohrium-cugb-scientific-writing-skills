@@ -1,0 +1,2 @@
+Update station P-II to P-III. The character style and leader line belong to the current map.
+Use the documented continuous contact instead of the provisional 4 5 dash. All other strata and scale geometry stay fixed.

@@ -1,0 +1,53 @@
+{
+  "mode": "circuit",
+  "title": "Rainfall collection and level readout",
+  "mm": [
+    186,
+    109
+  ],
+  "dpi": 220,
+  "caption": {
+    "text": "Teaching apparatus. The sensor reads reservoir level; the electrical line carries the readout.",
+    "ref": {
+      "file": "record.txt",
+      "at": "L1"
+    }
+  },
+  "inventory": {
+    "file": "inventory.csv",
+    "fields": {
+      "id": "id",
+      "label": "label",
+      "column": "column",
+      "row": "row",
+      "glyph": "glyph"
+    }
+  },
+  "ports": {
+    "file": "ports.csv",
+    "fields": {
+      "object": "object",
+      "id": "id",
+      "side": "side",
+      "fraction": "fraction"
+    }
+  },
+  "links": {
+    "file": "links.csv",
+    "fields": {
+      "id": "id",
+      "from": "from",
+      "to": "to",
+      "kind": "kind",
+      "legend": "legend"
+    }
+  },
+  "procedure": {
+    "file": "procedure.csv",
+    "fields": {
+      "order": "order",
+      "label": "label",
+      "objects": "objects"
+    }
+  }
+}

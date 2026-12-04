@@ -1,0 +1,4 @@
+order,label,objects
+1,Check the empty reservoir,"tank,probe"
+2,Collect rainfall,"catch,tank"
+3,Record the level,"probe,logger"

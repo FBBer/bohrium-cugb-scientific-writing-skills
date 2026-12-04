@@ -1,0 +1,4 @@
+id,from,to,kind,legend
+transfer,catch.out,tank.in,flow,Collected water
+measure,tank.level,probe.sense,association,Level measurement
+record,probe.out,logger.in,signal,Electrical readout

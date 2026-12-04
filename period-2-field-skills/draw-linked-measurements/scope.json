@@ -1,0 +1,10 @@
+{
+  "modes": [
+    "series",
+    "scatter",
+    "interval",
+    "heat",
+    "pairs",
+    "repair"
+  ]
+}
