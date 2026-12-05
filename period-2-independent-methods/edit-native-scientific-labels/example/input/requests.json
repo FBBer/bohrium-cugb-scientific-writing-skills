@@ -1,0 +1,14 @@
+[
+  {
+    "id": "moisture",
+    "field": "text",
+    "from": "0.20",
+    "to": "0.30"
+  },
+  {
+    "id": "level",
+    "field": "stroke-dasharray",
+    "from": "8 4",
+    "to": "4 4"
+  }
+]

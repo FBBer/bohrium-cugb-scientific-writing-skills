@@ -1,0 +1,17 @@
+{
+  "title": "质子回流如何驱动叶绿体产生 ATP",
+  "subtitle": "空间位置见三行区室，空心箭头标出跨膜方向",
+  "caption": "来源　OpenStax Biology 2e §8.2，按文字材料重新绘制。",
+  "evidence": {
+    "file": "pathway.json",
+    "pointer": ""
+  },
+  "relation_labels": {
+    "activation": "促进或驱动",
+    "transport": "质子跨膜回流",
+    "association": "腔侧质子"
+  },
+  "quality_labels": {
+    "observed": "教材所述关系"
+  }
+}

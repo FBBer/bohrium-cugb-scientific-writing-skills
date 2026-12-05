@@ -1,0 +1,37 @@
+{
+  "title": "同样的视野数，光照与遮光的观察不同",
+  "subtitle": "从记录条件读到显微状态，再区分机制解释",
+  "caption": "模拟教学数据　数字指视野数，记录层级以原表为准。",
+  "observations": {
+    "file": "records.csv",
+    "fields": {
+      "condition": "条件",
+      "checkpoint": "检查点",
+      "observed": "报告",
+      "level": "级别"
+    }
+  },
+  "compared_conditions": [
+    "均匀光照",
+    "遮光"
+  ],
+  "checks": [
+    "末次观察",
+    "可见开口",
+    "机制解释",
+    "分子指标"
+  ],
+  "legend": {
+    "described": "观察描述",
+    "measured": "原始计数",
+    "interpreted": "解释或待测",
+    "unmeasured": "未做测量"
+  },
+  "scope": {
+    "text": "每组 10 个视野。材料未测量分子指标与单气孔反应。",
+    "source": {
+      "file": "notes.md",
+      "line": 2
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "title": "三段岩芯的判读复核",
+  "size_inches": [
+    13.333,
+    7.5
+  ],
+  "briefing": {
+    "audience": "实验室交接会议",
+    "goal": "定下下一轮复核对象",
+    "seconds": 90,
+    "require_exact_time": true,
+    "pages": [
+      {
+        "id": "result",
+        "claim": "前两段的判读一致数较高",
+        "detail": "两轮均有 12 个观测片段。C 段的一致数低于 A 和 B 段。",
+        "seconds": 33,
+        "remarks": "图中各杆使用相同分母，按岩芯识别出处。",
+        "question": "C 段为何偏低？",
+        "answer": "原表支持数目差异，原因需回查原始资料。",
+        "evidence": [
+          {
+            "file": "core.md",
+            "line": 1
+          },
+          {
+            "file": "core.md",
+            "line": 3
+          }
+        ],
+        "credit": "来源　records.csv，数据行 2–4。",
+        "visual": {
+          "kind": "chart",
+          "source_table": {
+            "file": "records.csv"
+          },
+          "category": "段",
+          "series": [
+            {
+              "field": "初查一致数",
+              "name": "初查"
+            },
+            {
+              "field": "复查一致数",
+              "name": "复查"
+            }
+          ],
+          "unit_label": "每轮一致的片段数（片段）"
+        }
+      },
+      {
+        "id": "sources",
+        "claim": "两轮使用同一分母",
+        "detail": "每段都分成 12 片。开放原始表格就可逐段核查一致数。",
+        "seconds": 28,
+        "remarks": "让听众逐一对比每个分组的计数，说明表格中 12 的意义。",
+        "credit": "来源　core.md 第 2 行，records.csv。",
+        "evidence": {
+          "file": "core.md",
+          "line": 2
+        },
+        "visual": {
+          "kind": "table",
+          "source_table": {
+            "file": "records.csv"
+          },
+          "columns": [
+            {
+              "field": "段",
+              "label": "段"
+            },
+            {
+              "field": "片段数",
+              "label": "片段数"
+            },
+            {
+              "field": "初查一致数",
+              "label": "初查一致数"
+            },
+            {
+              "field": "复查一致数",
+              "label": "复查一致数"
+            }
+          ],
+          "unit_label": "原表片段计数"
+        }
+      },
+      {
+        "id": "next",
+        "claim": "下一轮优先回查 C 段",
+        "detail": "先核对原始判读及阈值记录，再解释 C 段的差异。",
+        "credit": "来源　core.md 第 3 行。",
+        "seconds": 29,
+        "remarks": "请把原因留作待查，明确复核的首要对象。",
+        "evidence": {
+          "file": "core.md",
+          "line": 3
+        },
+        "boundary": "这些记录用于教学示范，依据限于三个已记录段。"
+      }
+    ]
+  }
+}

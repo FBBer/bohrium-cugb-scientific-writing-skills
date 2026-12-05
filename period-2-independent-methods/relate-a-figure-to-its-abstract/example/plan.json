@@ -1,0 +1,79 @@
+{
+  "title": "30 分钟时两种样片的温降不同",
+  "subtitle": "从报告图 2 读取同一时刻的两组读数",
+  "caption": "合成报告的图形摘要，单位为 °C。",
+  "figure": {
+    "region": {
+      "file": "report.pdf",
+      "page": 1,
+      "box": [
+        56,
+        82,
+        524,
+        325
+      ]
+    },
+    "caption_source": {
+      "file": "report.pdf",
+      "page": 1,
+      "box": [
+        52,
+        353,
+        550,
+        396
+      ],
+      "quote": "Figure 2."
+    },
+    "visible_label": "图 2　外表面温度下降幅度",
+    "credit": "原报告第 1 页，保留统一纵轴、图例与时间点。"
+  },
+  "interpretations": [
+    {
+      "heading": "读哪两个系列",
+      "text": "薄隔热层、厚隔热层分别在同一温槽记录。",
+      "source": {
+        "file": "report-context.md",
+        "line": 1
+      }
+    },
+    {
+      "heading": "看同一时刻",
+      "text": "30 分钟时，薄层温降 7 °C，厚层为 2.5 °C。",
+      "source": [
+        {
+          "file": "report-context.md",
+          "line": 2
+        },
+        {
+          "file": "panel-data.csv",
+          "where": {
+            "min": 30
+          },
+          "field": "thin"
+        },
+        {
+          "file": "panel-data.csv",
+          "where": {
+            "min": 30
+          },
+          "field": "thick"
+        }
+      ]
+    },
+    {
+      "heading": "可比较的量",
+      "text": "纵轴为表面温度降幅，原图共用同一量程。",
+      "source": {
+        "file": "report-context.md",
+        "line": 2
+      }
+    }
+  ],
+  "claim_scope": {
+    "text": "材料只记录单次示范过程。原图没有误差线或其他重复观测。",
+    "source": {
+      "file": "report-context.md",
+      "line": 3
+    }
+  }
+}

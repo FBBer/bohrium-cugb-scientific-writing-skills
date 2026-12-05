@@ -1,0 +1,33 @@
+{
+  "title": "同温台架测量何时可以开始",
+  "subtitle": "按原日志的同一时钟对齐步骤、测量与检查点",
+  "caption": "合成台架日志　原日志列出的先决步骤全部保留。",
+  "log": {
+    "file": "clock.csv",
+    "fields": {
+      "id": "事件",
+      "role": "通道",
+      "kind": "类型",
+      "label": "操作",
+      "start": "开始_s",
+      "end": "结束_s",
+      "after": "先决条件"
+    }
+  },
+  "roles": [
+    "样品处理",
+    "温度记录",
+    "采集端",
+    "复核"
+  ],
+  "clock": {
+    "file": "notes.md",
+    "line": 1
+  },
+  "clock_label": "从开始计时（秒）",
+  "legend": {
+    "action": "操作",
+    "measurement": "采集区间",
+    "gate": "复核点"
+  }
+}

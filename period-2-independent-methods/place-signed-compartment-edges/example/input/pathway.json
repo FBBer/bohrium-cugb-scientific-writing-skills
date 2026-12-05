@@ -1,0 +1,120 @@
+{
+  "compartments": [
+    {
+      "id": "stroma",
+      "label": "叶绿体基质"
+    },
+    {
+      "id": "membrane",
+      "label": "类囊体膜"
+    },
+    {
+      "id": "lumen",
+      "label": "类囊体腔"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "energy",
+      "label": "ATP 形成",
+      "class": "process",
+      "zone": "stroma",
+      "slot": 3,
+      "source": {
+        "file": "photo.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "etc",
+      "label": "电子传递",
+      "class": "process",
+      "zone": "membrane",
+      "slot": 0,
+      "source": {
+        "file": "photo.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "enzyme",
+      "label": "ATP 合酶",
+      "class": "protein",
+      "zone": "membrane",
+      "slot": 3,
+      "source": {
+        "file": "photo.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "gradient",
+      "label": "H⁺ 在腔侧积累",
+      "class": "metabolite",
+      "zone": "lumen",
+      "slot": 0,
+      "source": {
+        "file": "photo.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "lumen-ion",
+      "label": "腔侧 H⁺",
+      "class": "metabolite",
+      "zone": "lumen",
+      "slot": 3,
+      "source": {
+        "file": "photo.md",
+        "line": 3
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "accumulation",
+      "from": "etc",
+      "to": "gradient",
+      "relation": "activation",
+      "quality": "observed",
+      "source": {
+        "file": "photo.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "available",
+      "from": "gradient",
+      "to": "lumen-ion",
+      "relation": "association",
+      "quality": "observed",
+      "source": {
+        "file": "photo.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "back-flow",
+      "from": "lumen-ion",
+      "to": "enzyme",
+      "relation": "transport",
+      "quality": "observed",
+      "source": {
+        "file": "photo.md",
+        "line": 3
+      },
+      "across_compartment": true
+    },
+    {
+      "id": "chemical-energy",
+      "from": "enzyme",
+      "to": "energy",
+      "relation": "activation",
+      "quality": "observed",
+      "source": {
+        "file": "photo.md",
+        "line": 3
+      }
+    }
+  ]
+}

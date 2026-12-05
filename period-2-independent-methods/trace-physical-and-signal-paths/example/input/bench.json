@@ -1,0 +1,134 @@
+{
+  "devices": [
+    {
+      "id": "tank",
+      "label": "水槽",
+      "form": "reservoir",
+      "ports": {
+        "tap": {
+          "side": "right",
+          "medium": "flow",
+          "direction": "out",
+          "fraction": 0.75
+        },
+        "return": {
+          "side": "bottom",
+          "medium": "flow",
+          "direction": "in",
+          "fraction": 0.5
+        }
+      }
+    },
+    {
+      "id": "pump",
+      "label": "循环泵",
+      "form": "device",
+      "ports": {
+        "in": {
+          "side": "left",
+          "medium": "flow",
+          "direction": "in",
+          "fraction": 0.65
+        },
+        "out": {
+          "side": "right",
+          "medium": "flow",
+          "direction": "out",
+          "fraction": 0.65
+        }
+      }
+    },
+    {
+      "id": "probe",
+      "label": "流量传感器",
+      "form": "sensor",
+      "ports": {
+        "wet": {
+          "side": "left",
+          "medium": "flow",
+          "direction": "in",
+          "fraction": 0.65
+        },
+        "exit": {
+          "side": "bottom",
+          "medium": "flow",
+          "direction": "out",
+          "fraction": 0.58
+        },
+        "read": {
+          "side": "right",
+          "medium": "signal",
+          "direction": "out",
+          "fraction": 0.55
+        }
+      }
+    },
+    {
+      "id": "log",
+      "label": "显示记录器",
+      "form": "device",
+      "ports": {
+        "in": {
+          "side": "left",
+          "medium": "signal",
+          "direction": "in",
+          "fraction": 0.55
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "feed",
+      "from": [
+        "tank",
+        "tap"
+      ],
+      "to": [
+        "pump",
+        "in"
+      ],
+      "medium": "flow",
+      "label": "进水"
+    },
+    {
+      "id": "feed2",
+      "from": [
+        "pump",
+        "out"
+      ],
+      "to": [
+        "probe",
+        "wet"
+      ],
+      "medium": "flow",
+      "label": "流经检测段"
+    },
+    {
+      "id": "return",
+      "from": [
+        "probe",
+        "exit"
+      ],
+      "to": [
+        "tank",
+        "return"
+      ],
+      "medium": "flow",
+      "label": "回到水槽"
+    },
+    {
+      "id": "electrical",
+      "from": [
+        "probe",
+        "read"
+      ],
+      "to": [
+        "log",
+        "in"
+      ],
+      "medium": "signal",
+      "label": "流量信号"
+    }
+  ]
+}

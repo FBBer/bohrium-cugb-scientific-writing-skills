@@ -1,0 +1,14 @@
+{
+  "title": "岩芯从哪个层位取样，去了哪道工序",
+  "subtitle": "沿同一列读取原位层、编号和实验室处理",
+  "caption": "教学示意　连线由原层位与样袋登记派生。",
+  "model": {
+    "file": "sites.json",
+    "pointer": ""
+  },
+  "legend": {
+    "samples": "原层位取样",
+    "transfers": "样品送至处理",
+    "corresponds": "质量控制对应"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "同一批历史记录中的两组停车距离",
+  "subtitle": "原数据按实际车速分组，保留中位数和每组样本数",
+  "caption": "资料　R datasets::cars。",
+  "question": {
+    "heading": "比较对象",
+    "text": "对比≤12 mph 与 ≥18 mph 的停车距离记录。",
+    "source": {
+      "file": "source.md",
+      "line": 2
+    }
+  },
+  "method": {
+    "heading": "读数方法",
+    "text": "对匹配组分别计算中位数。两组样本数为 15 与 19。",
+    "source": {
+      "file": "source.md",
+      "line": 3
+    }
+  },
+  "comparison": {
+    "name": "各组实际停距中位数",
+    "values": [
+      {
+        "label": "≤12 mph",
+        "source": {
+          "file": "values.csv",
+          "where": {
+            "车速": "≤12 mph"
+          },
+          "field": "停距中位数_ft"
+        },
+        "label_source": {
+          "file": "values.csv",
+          "where": {
+            "车速": "≤12 mph"
+          },
+          "field": "车速"
+        }
+      },
+      {
+        "label": "≥18 mph",
+        "source": {
+          "file": "values.csv",
+          "where": {
+            "车速": "≥18 mph"
+          },
+          "field": "停距中位数_ft"
+        },
+        "label_source": {
+          "file": "values.csv",
+          "where": {
+            "车速": "≥18 mph"
+          },
+          "field": "车速"
+        }
+      }
+    ],
+    "definition": {
+      "file": "source.md",
+      "line": 2
+    },
+    "unit": "英尺",
+    "axis_label": "停车距离（英尺）",
+    "difference_caption": "≥18 mph 组减去 ≤12 mph 组",
+    "display_digits": 2
+  },
+  "boundary": {
+    "text": "这是历史样本中的描述性对比，适用范围限于两组原始路试观测。",
+    "source": {
+      "file": "source.md",
+      "line": 3
+    }
+  }
+}

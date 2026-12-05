@@ -1,0 +1,143 @@
+{
+  "sections": [
+    {
+      "id": "origin",
+      "label": "钻孔层位"
+    },
+    {
+      "id": "field",
+      "label": "按层位登记样袋"
+    },
+    {
+      "id": "lab",
+      "label": "实验室处理"
+    }
+  ],
+  "objects": [
+    {
+      "id": "a",
+      "label": "浅层砂",
+      "kind": "object",
+      "section": "origin",
+      "column": 0
+    },
+    {
+      "id": "b",
+      "label": "粉砂夹层",
+      "kind": "object",
+      "section": "origin",
+      "column": 2
+    },
+    {
+      "id": "c",
+      "label": "深层黏土",
+      "kind": "object",
+      "section": "origin",
+      "column": 4
+    },
+    {
+      "id": "va",
+      "label": "S1 样袋",
+      "kind": "sample",
+      "section": "field",
+      "column": 0
+    },
+    {
+      "id": "vb",
+      "label": "S2 样袋",
+      "kind": "sample",
+      "section": "field",
+      "column": 2
+    },
+    {
+      "id": "vc",
+      "label": "S3 样袋",
+      "kind": "sample",
+      "section": "field",
+      "column": 4
+    },
+    {
+      "id": "dry",
+      "label": "粒径分析",
+      "kind": "object",
+      "section": "lab",
+      "column": 0
+    },
+    {
+      "id": "proc",
+      "label": "筛网质控",
+      "kind": "control",
+      "section": "lab",
+      "column": 2
+    },
+    {
+      "id": "slice",
+      "label": "显微薄片",
+      "kind": "object",
+      "section": "lab",
+      "column": 4
+    }
+  ],
+  "relations": [
+    {
+      "id": "a-va",
+      "from": "a",
+      "to": "va",
+      "relation": "samples",
+      "source": {
+        "file": "notes.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "b-vb",
+      "from": "b",
+      "to": "vb",
+      "relation": "samples",
+      "source": {
+        "file": "notes.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "c-vc",
+      "from": "c",
+      "to": "vc",
+      "relation": "samples",
+      "source": {
+        "file": "notes.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "va-dry",
+      "from": "va",
+      "to": "dry",
+      "relation": "transfers",
+      "source": {
+        "file": "notes.md",
+        "line": 1
+      }
+    },
+    {
+      "id": "vb-proc",
+      "from": "vb",
+      "to": "proc",
+      "relation": "corresponds",
+      "source": {
+        "file": "notes.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "vc-slice",
+      "from": "vc",
+      "to": "slice",
+      "relation": "transfers",
+      "source": {
+        "file": "notes.md",
+        "line": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+事件,通道,类型,操作,开始_s,结束_s,先决条件
+prep,样品处理,action,调温,0,8,
+hold,温度记录,measurement,记录稳定读数,8,16,prep
+stable,温度记录,gate,温度复核,23,23,hold
+measure,采集端,measurement,记录有效测点,27,43,stable
+check,复核,action,计算并回检,48,56,measure

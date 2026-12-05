@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="153mm" height="84mm" viewBox="0 0 765 420">
+<title>Soil cross section</title>
+<rect width="765" height="420" fill="#FAFCF8"/>
+<text x="49" y="60" font-size="28" font-family="sans-serif" fill="#203c3b" font-weight="700">Moisture sampling across a soil profile</text>
+<g id="profile" transform="translate(52 105)">
+<path id="surface" d="M0 23 Q86 1 205 19 T486 22 L486 133 0 133 Z" fill="#e0e9ce" stroke="#638c66" stroke-width="2"/>
+<path id="lower" d="M0 133 H486 V225 H0 Z" fill="#efe2d3" stroke="#a37a53" stroke-width="2"/>
+<path id="level" d="M12 91 H471" fill="none" stroke="#23866b" stroke-width="2" stroke-dasharray="4 4"/>
+<circle id="location" cx="214" cy="91" r="7" fill="#fff" stroke="#25735d" stroke-width="2"/>
+</g>
+<text id="moisture" x="551" y="200" font-family="sans-serif" fill="#23453d" font-size="22"><tspan>θ = 0.</tspan><tspan font-weight="700">30</tspan></text>
+<g id="scale" transform="translate(52 367)" fill="#203c3b"><path d="M0 0 H114" stroke="#203c3b" stroke-width="3"/><text x="131" y="6" font-size="16" font-family="sans-serif">10 cm</text></g>
+</svg>

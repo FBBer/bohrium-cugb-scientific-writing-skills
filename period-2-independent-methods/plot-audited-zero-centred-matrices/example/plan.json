@@ -1,0 +1,51 @@
+{
+  "title": "每月前六日的臭氧偏差与缺测",
+  "subtitle": "纽约 Roosevelt Island · 1973 年 5–8 月 · 比较基准 41 ppb",
+  "caption": "数据　R datasets::airquality　每格为原 Ozone 读数减去 41 ppb。",
+  "table": {
+    "file": "deviations.csv",
+    "fields": {
+      "row": "月份",
+      "column": "日期",
+      "value": "偏差_ppb"
+    }
+  },
+  "rows": [
+    "5 月",
+    "6 月",
+    "7 月",
+    "8 月"
+  ],
+  "columns": [
+    "1 日",
+    "2 日",
+    "3 日",
+    "4 日",
+    "5 日",
+    "6 日"
+  ],
+  "complete": true,
+  "legend_unit": "读数减 41（ppb）",
+  "source_units": [
+    {
+      "file": "basis.md",
+      "line": 1
+    },
+    {
+      "file": "basis.md",
+      "line": 2
+    },
+    {
+      "file": "original-airquality.csv",
+      "where": {
+        "Month": 5,
+        "Day": 1
+      },
+      "field": "Ozone",
+      "expect": "41"
+    }
+  ],
+  "axis_name": "月初的观测日",
+  "missing_label": "缺测",
+  "decimals": 0
+}

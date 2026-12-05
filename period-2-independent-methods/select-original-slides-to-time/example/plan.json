@@ -1,0 +1,131 @@
+{
+  "title": "河道试验的两类听众路线",
+  "original": "original.pptx",
+  "route": "flash",
+  "routes": {
+    "flash": {
+      "audience": "跨学科交流",
+      "goal": "说明三段试验中能核实的差异",
+      "max_seconds": 70,
+      "min_pages": 3,
+      "max_pages": 3,
+      "required_roles": [
+        "question",
+        "result",
+        "scope"
+      ]
+    },
+    "methods": {
+      "audience": "方法组会",
+      "goal": "复核数据和交接条件",
+      "max_seconds": 130,
+      "min_pages": 5,
+      "max_pages": 5,
+      "required_roles": [
+        "question",
+        "result",
+        "scope",
+        "method",
+        "action"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "id": "slide-1",
+      "slide": 1,
+      "role": "question",
+      "order": 0,
+      "seconds": 13,
+      "value": 15,
+      "original_title": "河道试验要比较什么",
+      "claim": "河道试验要比较什么",
+      "evidence": {
+        "file": "study.md",
+        "line": 1
+      },
+      "remarks": "先说明对比的是同一量程下的水位读数。"
+    },
+    {
+      "id": "slide-2",
+      "slide": 2,
+      "role": "result",
+      "order": 2,
+      "seconds": 33,
+      "value": 14,
+      "original_title": "重复槽段原始读数",
+      "claim": "重复槽段原始读数",
+      "evidence": {
+        "file": "study.md",
+        "line": 2
+      },
+      "remarks": "三段各显示两次读数，先讲相同分母。",
+      "needs": [
+        "slide-1"
+      ],
+      "transition": "看完原始读数再解释样本范围。",
+      "question": "三个槽段可以推广到整条河吗？",
+      "answer": "只涉及这三段示范。"
+    },
+    {
+      "id": "slide-3",
+      "slide": 3,
+      "role": "method",
+      "order": 1,
+      "seconds": 35,
+      "value": 7,
+      "original_title": "读数来自同一水位规则",
+      "claim": "读数来自同一水位规则",
+      "evidence": {
+        "file": "study.md",
+        "line": 3
+      },
+      "remarks": "解释读取同一基准面的原因和记录时点。"
+    },
+    {
+      "id": "slide-4",
+      "slide": 4,
+      "role": "scope",
+      "order": 3,
+      "seconds": 21,
+      "value": 8,
+      "original_title": "本次读数只说明三段河槽",
+      "claim": "本次读数只说明三段河槽",
+      "evidence": {
+        "file": "study.md",
+        "line": 4
+      },
+      "remarks": "声明材料缺少重复水文条件，列出值仅用于本次示范。"
+    },
+    {
+      "id": "slide-5",
+      "slide": 5,
+      "role": "action",
+      "order": 4,
+      "seconds": 25,
+      "value": 5,
+      "original_title": "现场结果如何交接",
+      "claim": "现场结果如何交接",
+      "evidence": {
+        "file": "study.md",
+        "line": 5
+      },
+      "remarks": "用场内原登记表核实差异后再安排重复测量。"
+    },
+    {
+      "id": "slide-6",
+      "slide": 6,
+      "role": "backup",
+      "order": 5,
+      "seconds": 60,
+      "value": 1,
+      "original_title": "保留的整备记录",
+      "claim": "保留的整备记录",
+      "evidence": {
+        "file": "study.md",
+        "line": 6
+      },
+      "remarks": "被问到准备时再展开，记录只作检查依据。"
+    }
+  ]
+}

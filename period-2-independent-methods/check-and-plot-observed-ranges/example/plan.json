@@ -1,0 +1,44 @@
+{
+  "title": "树高分组后的材积均值与实际范围",
+  "subtitle": "31 株黑樱桃树，按树高分为三组",
+  "caption": "来源　R datasets::trees　每个空心点表示一株树。",
+  "intervals": {
+    "file": "summary.csv",
+    "fields": {
+      "key": "组",
+      "low": "范围下界",
+      "value": "均值",
+      "high": "范围上界",
+      "n": "样本数"
+    }
+  },
+  "raw": {
+    "file": "observations.csv",
+    "fields": {
+      "key": "组",
+      "value": "材积_ft3",
+      "id": "株号"
+    },
+    "verify_mean": true,
+    "verify_range": true
+  },
+  "definition": [
+    {
+      "file": "note.md",
+      "line": 1
+    },
+    {
+      "file": "note.md",
+      "line": 2
+    }
+  ],
+  "row_label": "按树高分组",
+  "axis_label": "材积（立方英尺）",
+  "interval_label": "圆点为均值，横线为实际最小值至最大值",
+  "raw_label": "单株原始测量",
+  "order": [
+    "≤ 74 英尺",
+    "75–80 英尺",
+    "> 80 英尺"
+  ]
+}

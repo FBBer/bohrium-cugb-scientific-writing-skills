@@ -1,0 +1,37 @@
+{
+  "title": "修订土层采样图的含水率和线型",
+  "original": "profile.svg",
+  "entries": [
+    {
+      "id": "moisture",
+      "field": "text",
+      "from": "0.20",
+      "to": "0.30",
+      "source": {
+        "file": "requests.json",
+        "pointer": "/0"
+      }
+    },
+    {
+      "id": "level",
+      "field": "stroke-dasharray",
+      "from": "8 4",
+      "to": "4 4",
+      "source": {
+        "file": "requests.json",
+        "pointer": "/1"
+      }
+    }
+  ],
+  "retain_ids": [
+    "scale",
+    "surface",
+    "lower",
+    "location"
+  ],
+  "delivery": {
+    "dpi": 210,
+    "eps": true,
+    "tiff": true
+  }
+}
