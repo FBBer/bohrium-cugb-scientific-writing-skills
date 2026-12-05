@@ -1,0 +1,188 @@
+{
+  "title": "A transducer converts water head to a display reading",
+  "subtitle": "Open teaching apparatus · solid green carries water, dotted blue carries a signal",
+  "components": [
+    {
+      "id": "tank",
+      "label": "Open reservoir",
+      "kind": "reservoir",
+      "rect": [
+        83,
+        196,
+        122,
+        92
+      ],
+      "ports": {
+        "out": {
+          "side": "E",
+          "type": "fluid",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      },
+      "display": "p"
+    },
+    {
+      "id": "valve",
+      "label": "Shutoff valve",
+      "kind": "valve",
+      "rect": [
+        320,
+        216,
+        72,
+        48
+      ],
+      "ports": {
+        "in": {
+          "side": "W",
+          "type": "fluid",
+          "direction": "in"
+        },
+        "out": {
+          "side": "E",
+          "type": "fluid",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      },
+      "display": "p"
+    },
+    {
+      "id": "sensor",
+      "label": "Transducer",
+      "kind": "gauge",
+      "rect": [
+        516,
+        198,
+        96,
+        85
+      ],
+      "ports": {
+        "in": {
+          "side": "W",
+          "type": "fluid",
+          "direction": "in"
+        },
+        "signal": {
+          "side": "E",
+          "type": "signal",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "observations.md",
+        "line": 3
+      },
+      "display": "p"
+    },
+    {
+      "id": "meter",
+      "label": "Readout",
+      "kind": "readout",
+      "rect": [
+        780,
+        201,
+        120,
+        78
+      ],
+      "ports": {
+        "signal": {
+          "side": "W",
+          "type": "signal",
+          "direction": "in"
+        }
+      },
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      },
+      "display": "p"
+    }
+  ],
+  "channels": [
+    {
+      "id": "supply",
+      "type": "fluid",
+      "from": [
+        "tank",
+        "out"
+      ],
+      "to": [
+        "valve",
+        "in"
+      ],
+      "label": "water",
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "pressure",
+      "type": "fluid",
+      "from": [
+        "valve",
+        "out"
+      ],
+      "to": [
+        "sensor",
+        "in"
+      ],
+      "label": "water",
+      "source": {
+        "file": "observations.md",
+        "line": 3
+      }
+    },
+    {
+      "id": "wire",
+      "type": "signal",
+      "from": [
+        "sensor",
+        "signal"
+      ],
+      "to": [
+        "meter",
+        "signal"
+      ],
+      "label": "signal",
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      }
+    }
+  ],
+  "steps": [
+    {
+      "label": "Set water level",
+      "detail": "Read the marked vessel scale.",
+      "source": {
+        "file": "observations.md",
+        "line": 5
+      }
+    },
+    {
+      "label": "Open the valve",
+      "detail": "Allow the pressure to settle.",
+      "source": {
+        "file": "observations.md",
+        "line": 5
+      }
+    },
+    {
+      "label": "Record the display",
+      "detail": "Record the indicated value.",
+      "source": {
+        "file": "observations.md",
+        "line": 5
+      }
+    }
+  ],
+  "caption": "Teaching rig · arrows indicate the source-declared direction of each connection."
+}

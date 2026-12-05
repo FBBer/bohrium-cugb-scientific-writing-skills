@@ -1,0 +1,40 @@
+{
+  "title": "Gloss specimens have the higher median reflectance",
+  "subtitle": "Ten teaching specimens · individual observations and median marks",
+  "data": {
+    "file": "coupons.csv",
+    "group": "finish",
+    "y": "reflectance_pct"
+  },
+  "comparison": [
+    "Matte",
+    "Gloss"
+  ],
+  "groups": [
+    "Matte",
+    "Gloss"
+  ],
+  "statistic": "median",
+  "decimals": 1,
+  "design": {
+    "title": "Matched measurement protocol",
+    "summary": "Five separate specimens per finish were read on the same instrument.",
+    "unit": "Reflectance (%)",
+    "source": {
+      "file": "observations.md",
+      "line": 2
+    }
+  },
+  "axis_label": "Measured reflectance (%)",
+  "comparison_title": "Median difference",
+  "comparison_label": "Gloss minus Matte",
+  "stat_label": "percentage points",
+  "limit": {
+    "text": "Scope: the comparison describes these ten specimens.",
+    "source": {
+      "file": "observations.md",
+      "line": 3
+    }
+  },
+  "caption": "Teaching data · each point represents one coupon; black lines locate the group medians."
+}

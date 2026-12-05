@@ -1,0 +1,111 @@
+{
+  "template": "target.pptx",
+  "page_count": 2,
+  "pages": [
+    {
+      "layout": [
+        0,
+        5
+      ],
+      "claim": "Two reference marks test the ruler scale",
+      "body": "Compare the reading at the zero mark with the reading at the 100 mm mark.",
+      "notes": "Introduce the two reference marks and define the error in millimetres.",
+      "source": [
+        {
+          "file": "report.pdf",
+          "page": 1,
+          "block": 2,
+          "quote": "Question"
+        },
+        {
+          "file": "report.pdf",
+          "page": 1,
+          "block": 3,
+          "quote": "Method"
+        }
+      ],
+      "title_size": 28,
+      "credit": "Teaching report · p. 1 · question and method",
+      "details": [
+        {
+          "value": "0 mm",
+          "label": "First reference mark",
+          "rect": [
+            0.09,
+            0.48,
+            0.33,
+            0.18
+          ],
+          "source": {
+            "file": "report.pdf",
+            "page": 1,
+            "block": 3,
+            "quote": "Method"
+          }
+        },
+        {
+          "value": "100 mm",
+          "label": "Second reference mark",
+          "rect": [
+            0.52,
+            0.48,
+            0.34,
+            0.18
+          ],
+          "source": {
+            "file": "report.pdf",
+            "page": 1,
+            "block": 3,
+            "quote": "Method"
+          }
+        }
+      ]
+    },
+    {
+      "layout": [
+        0,
+        5
+      ],
+      "claim": "The offset is larger at the 100 mm mark",
+      "body": "+0.2 mm at zero\n+0.6 mm at 100 mm",
+      "notes": "Read the two labels directly from Figure 1. The line links the two observations.",
+      "source": [
+        {
+          "file": "report.pdf",
+          "page": 1,
+          "block": 4,
+          "quote": "Readings"
+        },
+        {
+          "file": "report.pdf",
+          "page": 1,
+          "block": 10,
+          "quote": "Figure 1"
+        }
+      ],
+      "title_size": 28,
+      "visual": {
+        "kind": "paper-figure",
+        "source": {
+          "file": "report.pdf",
+          "page": 1,
+          "box": [
+            68,
+            259,
+            424,
+            403
+          ]
+        },
+        "caption_source": {
+          "file": "report.pdf",
+          "page": 1,
+          "block": 10,
+          "quote": "Figure 1"
+        },
+        "label": "Original Figure 1 · Ruler error at two marks"
+      },
+      "boundary": "Only two marks were examined.",
+      "credit": "Teaching report · p. 1 · Figure 1 and results"
+    }
+  ]
+}

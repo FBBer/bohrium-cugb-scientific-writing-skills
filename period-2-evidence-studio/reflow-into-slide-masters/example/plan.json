@@ -1,0 +1,43 @@
+{
+  "original": "original.pptx",
+  "template": "target.pptx",
+  "pages": [
+    {
+      "source_slide": 1,
+      "layout": [
+        0,
+        5
+      ],
+      "map": {
+        "Station offsets": {
+          "rect": [
+            0.065,
+            0.23,
+            0.54,
+            0.55
+          ]
+        },
+        "Reading table": {
+          "rect": [
+            0.64,
+            0.31,
+            0.3,
+            0.35
+          ]
+        }
+      }
+    },
+    {
+      "source_slide": 2,
+      "layout": [
+        0,
+        1
+      ],
+      "map": {
+        "Content Placeholder 2": {
+          "slot": 1
+        }
+      }
+    }
+  ]
+}

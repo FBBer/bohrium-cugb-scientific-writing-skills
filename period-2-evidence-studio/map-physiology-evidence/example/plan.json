@@ -1,0 +1,136 @@
+{
+  "title": "Two visits distinguish movement from a fixed orientation",
+  "subtitle": "Illustrative field observations · sunflower heads at dawn and dusk",
+  "height": 570,
+  "regions": [
+    {
+      "id": "young",
+      "label": "Young shoot",
+      "rect": [
+        55,
+        134,
+        889,
+        139
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "mature",
+      "label": "Mature head",
+      "rect": [
+        55,
+        291,
+        889,
+        130
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      },
+      "fill": "#faf4e9"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dawn",
+      "label": "East at dawn",
+      "rect": [
+        130,
+        185,
+        200,
+        62
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      },
+      "glyph": "state"
+    },
+    {
+      "id": "dusk",
+      "label": "West at dusk",
+      "rect": [
+        650,
+        185,
+        200,
+        62
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 3
+      },
+      "glyph": "state"
+    },
+    {
+      "id": "adult-am",
+      "label": "East at dawn",
+      "rect": [
+        130,
+        341,
+        200,
+        58
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      },
+      "glyph": "state"
+    },
+    {
+      "id": "adult-pm",
+      "label": "East at dusk",
+      "rect": [
+        650,
+        341,
+        200,
+        58
+      ],
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      },
+      "glyph": "state"
+    }
+  ],
+  "relations": [
+    {
+      "id": "young-sequence",
+      "from": "dawn",
+      "to": "dusk",
+      "kind": "observed-next",
+      "label": "observed later",
+      "source": [
+        {
+          "file": "observations.md",
+          "line": 2
+        },
+        {
+          "file": "observations.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "mature-sequence",
+      "from": "adult-am",
+      "to": "adult-pm",
+      "kind": "observed-next",
+      "label": "observed later",
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      }
+    }
+  ],
+  "limit": {
+    "text": "The two visits document orientation. They do not establish a molecular mechanism.",
+    "source": {
+      "file": "observations.md",
+      "line": 5
+    }
+  },
+  "caption": "Teaching observations · arrows link successive readings for the same developmental state."
+}

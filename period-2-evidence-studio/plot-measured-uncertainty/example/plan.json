@@ -1,0 +1,37 @@
+{
+  "title": "Both channels show a signed offset",
+  "subtitle": "Eight planned readings · source-supplied repeatability bounds",
+  "data": {
+    "file": "bench.tsv",
+    "x": "Setting",
+    "y": "Offset",
+    "lo": "Lower",
+    "hi": "Upper",
+    "group": "Channel"
+  },
+  "x_range": [
+    -0.15,
+    3.15
+  ],
+  "x_ticks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "y_range": [
+    -0.25,
+    0.45
+  ],
+  "y_ticks": [
+    -0.2,
+    0,
+    0.2,
+    0.4
+  ],
+  "x_title": "Calibration setting",
+  "y_title": "Offset (mV)",
+  "connect": true,
+  "missing_note": "Missing B reading",
+  "caption": "Teaching calibration record. Error bars show supplied lower and upper repeatability bounds."
+}

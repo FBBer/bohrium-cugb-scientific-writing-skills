@@ -1,0 +1,7 @@
+PyMuPDF
+lxml
+Pillow
+jsonschema
+python-pptx
+openpyxl
+CairoSVG

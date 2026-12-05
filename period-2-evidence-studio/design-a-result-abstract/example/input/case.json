@@ -1,0 +1,15 @@
+{
+  "case_id": "teaching-5",
+  "output_contract": {
+    "type": "object",
+    "required": [
+      "case_id",
+      "status",
+      "main_result",
+      "sources",
+      "artifacts",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

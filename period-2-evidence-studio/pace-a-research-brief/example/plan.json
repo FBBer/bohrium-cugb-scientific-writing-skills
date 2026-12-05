@@ -1,0 +1,124 @@
+{
+  "template": "target.pptx",
+  "audience": "New field technicians",
+  "budget_seconds": 120,
+  "exact_time": true,
+  "page_count": 3,
+  "pages": [
+    {
+      "layout": [
+        0,
+        5
+      ],
+      "claim": "Start and end at the same field gauge",
+      "body": "Read the west gauge before and after the reference check.",
+      "notes": "Ask the team to identify the gauge before starting. Returning to the same gauge keeps the comparison interpretable.",
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      },
+      "title_size": 28,
+      "seconds": 32,
+      "transition": "Now check the two reference marks.",
+      "credit": "Field note · reading protocol",
+      "details": [
+        {
+          "value": "Before",
+          "label": "First gauge reading",
+          "rect": [
+            0.09,
+            0.46,
+            0.35,
+            0.18
+          ],
+          "source": {
+            "file": "observations.md",
+            "line": 2
+          }
+        },
+        {
+          "value": "After",
+          "label": "Return to the west gauge",
+          "rect": [
+            0.52,
+            0.46,
+            0.35,
+            0.18
+          ],
+          "source": {
+            "file": "observations.md",
+            "line": 2
+          }
+        }
+      ]
+    },
+    {
+      "layout": [
+        0,
+        5
+      ],
+      "claim": "Record the zero and the range end separately",
+      "body": "At zero, record the indicated offset.\nAt the range end, record a second value.",
+      "notes": "One reading only checks one part of the range. Name the two records so that the next shift can trace them.",
+      "source": {
+        "file": "observations.md",
+        "line": 3
+      },
+      "title_size": 28,
+      "seconds": 51,
+      "transition": "Close by stating the limit of these checks.",
+      "credit": "Field note · reference check",
+      "visual": {
+        "kind": "table",
+        "headers": [
+          "Reference",
+          "Record"
+        ],
+        "rows": [
+          [
+            "Zero",
+            "Indicated offset"
+          ],
+          [
+            "Range end",
+            "Second reading"
+          ]
+        ],
+        "label": "Field note · two separate entries"
+      }
+    },
+    {
+      "layout": [
+        0,
+        5
+      ],
+      "claim": "State what the two marks leave unresolved",
+      "body": "The interval between the marks was unobserved.",
+      "notes": "Give one concrete example of a mid-range value that was never tested and invite a question about the next field visit.",
+      "source": {
+        "file": "observations.md",
+        "line": 4
+      },
+      "title_size": 28,
+      "seconds": 37,
+      "question": "Which additional reading would cover the mid-range?",
+      "credit": "Field note · interpretation boundary",
+      "details": [
+        {
+          "value": "Next visit",
+          "label": "A mid-range reading would fill the gap.",
+          "rect": [
+            0.09,
+            0.48,
+            0.78,
+            0.18
+          ],
+          "source": {
+            "file": "observations.md",
+            "line": 4
+          }
+        }
+      ]
+    }
+  ]
+}

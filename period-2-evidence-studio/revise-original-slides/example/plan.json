@@ -1,0 +1,43 @@
+{
+  "original": "original.pptx",
+  "edits": [
+    {
+      "kind": "cell",
+      "slide": 1,
+      "shape": "Reading table",
+      "cell": [
+        2,
+        2
+      ],
+      "old": "1.4",
+      "new": "1.7",
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      }
+    },
+    {
+      "kind": "chart",
+      "slide": 1,
+      "shape": "Station offsets",
+      "series": "Offset (mm)",
+      "category": "South",
+      "old": 1.4,
+      "new": 1.7,
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      }
+    },
+    {
+      "kind": "notes",
+      "slide": 1,
+      "old": "1.4 mm",
+      "new": "1.7 mm",
+      "source": {
+        "file": "observations.md",
+        "line": 2
+      }
+    }
+  ]
+}
