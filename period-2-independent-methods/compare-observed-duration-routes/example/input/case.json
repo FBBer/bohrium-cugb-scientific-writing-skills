@@ -1,0 +1,30 @@
+{
+  "case_id": "teaching-5c",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "main_result",
+        "findings",
+        "sources",
+        "artifacts",
+        "uncertainty"
+      ],
+      "properties": {
+        "case_id": {
+          "const": "teaching-5c"
+        },
+        "main_result": {
+          "required": [
+            "editable",
+            "pdf",
+            "previews"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  }
+}

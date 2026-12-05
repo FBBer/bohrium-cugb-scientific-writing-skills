@@ -1,0 +1,51 @@
+{
+  "title": "喷发时间不同，随后等待的分布也不同",
+  "subtitle": "黄石老忠实泉 · R 公开记录 · 272 对观测",
+  "caption": "资料　R datasets::faithful　图中区间为组内第 1 至第 3 四分位数。",
+  "cohorts": {
+    "threshold": 3,
+    "labels": [
+      "喷发 < 3 分钟",
+      "喷发 ≥ 3 分钟"
+    ],
+    "definition": {
+      "file": "source.md",
+      "line": 2
+    }
+  },
+  "data": {
+    "file": "faithful.csv",
+    "fields": {
+      "first": "eruptions",
+      "next": "waiting"
+    }
+  },
+  "timing": {
+    "first_header": "本次喷发持续时间（中位数）",
+    "next_header": "随后等待时间（中位数和中间 50%）",
+    "next_axis": "等待下一次喷发",
+    "unit": "分钟"
+  },
+  "hypothesis": {
+    "title": "从一条原记录读两个时间量",
+    "text": "先记录本次喷发持续多久，再记录到下一次喷发等了多久。",
+    "source": {
+      "file": "source.md",
+      "line": 1
+    }
+  },
+  "recording": {
+    "text": "表示等待的方框为各组中间 50%，竖线为该组中位数。",
+    "source": {
+      "file": "source.md",
+      "line": 2
+    }
+  },
+  "boundary": {
+    "text": "这些记录有舍入。比较适用于原表中的样本与本图的分组阈值。",
+    "source": {
+      "file": "source.md",
+      "line": 3
+    }
+  }
+}

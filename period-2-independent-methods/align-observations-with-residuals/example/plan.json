@@ -1,0 +1,40 @@
+{
+  "title": "19 组温压读数与拟合残差",
+  "subtitle": "上图为对数压力轴，下图显示实测值相对参考曲线的偏差",
+  "caption": "原始观察　R datasets::pressure　参考曲线仅在该样本内拟合。",
+  "data": {
+    "file": "values.csv",
+    "fields": {
+      "id": "记录",
+      "x": "温度_C",
+      "observed": "原压力_mmHg",
+      "reference": "拟合压力_mmHg"
+    }
+  },
+  "definition": [
+    {
+      "file": "basis.md",
+      "line": 1
+    },
+    {
+      "file": "basis.md",
+      "line": 2
+    },
+    {
+      "file": "basis.md",
+      "line": 3
+    },
+    {
+      "file": "basis.md",
+      "line": 4
+    }
+  ],
+  "yscale": "log",
+  "residual": "log_ratio",
+  "join_reference": true,
+  "observed_label": "原始压力读数",
+  "reference_label": "样本内参考曲线",
+  "value_label": "压力（mmHg，对数轴）",
+  "residual_label": "残差 log₁₀（实测 / 拟合）",
+  "x_label": "摄氏温度（°C）"
+}
