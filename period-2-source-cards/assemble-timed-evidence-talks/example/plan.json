@@ -1,0 +1,171 @@
+{
+  "title": "监测记录的夜班交接",
+  "track": "field",
+  "template": "seminar.pptx",
+  "tracks": {
+    "field": {
+      "audience": "现场协调员",
+      "goal": "定位待核查的原始登记表并安排交接",
+      "seconds": 90,
+      "sequence": [
+        "question",
+        "counts",
+        "action"
+      ],
+      "required": [
+        "counts",
+        "action"
+      ],
+      "page_count": 3,
+      "exact": true
+    },
+    "lead": {
+      "audience": "项目负责人",
+      "goal": "决定下一班优先核查的站点",
+      "omission_reasons": {
+        "counts": "首页已给中站原数，保留行动与限制以满足 55 秒。"
+      },
+      "seconds": 55,
+      "sequence": [
+        "question",
+        "action"
+      ],
+      "required": [
+        "action"
+      ],
+      "page_count": 2,
+      "exact": true
+    }
+  },
+  "pages": [
+    {
+      "id": "question",
+      "claim": "中站的记录缺口最大",
+      "body": "三个站点计划相同，可以按相同分母比较。",
+      "notes": "先说结论，再请现场协调员定位中站记录本。",
+      "source": {
+        "file": "source.md",
+        "line": 2
+      },
+      "seconds": 24,
+      "layout": [
+        0,
+        5
+      ],
+      "credit": "现场简报 · 原始说明第 2 行",
+      "title_size": 26,
+      "visual": {
+        "kind": "reading",
+        "values": [
+          {
+            "file": "stations.csv",
+            "where": {
+              "站点": "中站"
+            },
+            "column": "实收"
+          },
+          {
+            "file": "stations.csv",
+            "where": {
+              "站点": "中站"
+            },
+            "column": "计划"
+          }
+        ],
+        "caption": "中站实收份数 / 本班计划份数"
+      },
+      "notes_by_track": {
+        "field": "先看九份对十二份的差额，定位中站原始记录。",
+        "lead": "中站只收到九份，三个站的计划相同。请批准下一班优先复核中站。"
+      },
+      "transition": "逐站比较实收与相同分母，确认复核顺序。"
+    },
+    {
+      "id": "counts",
+      "claim": "逐站核对计划与实收",
+      "body": "中站实收 9 份，南站实收 11 份。",
+      "notes": "请对照原表逐个阅读柱形，三个站点的计划数都为 12。",
+      "source": {
+        "file": "source.md",
+        "line": 2
+      },
+      "seconds": 35,
+      "layout": [
+        0,
+        5
+      ],
+      "credit": "现场简报 · 原始说明第 2 行",
+      "title_size": 26,
+      "visual": {
+        "kind": "chart",
+        "data": {
+          "file": "stations.csv"
+        },
+        "category": "站点",
+        "series": [
+          {
+            "column": "计划"
+          },
+          {
+            "column": "实收"
+          }
+        ]
+      },
+      "transition": "接下来确定核查顺序。",
+      "question": "能直接从登记表证明漏采吗？",
+      "answer": "本表只记录实收份数，缺口的原因需要查原始登记和交接时间。"
+    },
+    {
+      "id": "action",
+      "claim": "下一班先核对中站登记表",
+      "body": "中站相差 3 份。保留原始登记信息，再判断缺失原因。",
+      "notes": "把中站列为第一项。确认记录是否落在交接时段；现有数据不足以说明仪器故障。",
+      "source": {
+        "file": "source.md",
+        "line": 3
+      },
+      "seconds": 31,
+      "layout": [
+        0,
+        5
+      ],
+      "credit": "现场简报 · 原始说明第 3 行",
+      "title_size": 26,
+      "boundary": "登记缺口的具体原因仍待核查。",
+      "question": "下一班可以用哪份原始记录甄别缺失原因？",
+      "visual": {
+        "kind": "table",
+        "data": {
+          "file": "stations.csv"
+        },
+        "columns": [
+          {
+            "name": "站点"
+          },
+          {
+            "name": "实收"
+          },
+          {
+            "name": "计划"
+          }
+        ],
+        "rows": [
+          3,
+          4
+        ],
+        "rect": [
+          0.065,
+          0.29,
+          0.48,
+          0.34
+        ],
+        "size": 18
+      },
+      "answer": "先调取中站的原始登记表，按交接时刻逐项对照；核实前只报告记录缺口。",
+      "notes_by_track": {
+        "field": "请下一班给每一份补到的记录标出原登记时刻。把仍缺的条目标记待查。",
+        "lead": "中站缺三份，南站缺一份。先复核中站能覆盖较大的缺口，随后汇总两站的核查结果。"
+      }
+    }
+  ]
+}

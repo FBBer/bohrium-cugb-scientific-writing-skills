@@ -1,0 +1,35 @@
+[
+  {
+    "start": [
+      "led",
+      "beam"
+    ],
+    "end": [
+      "polar",
+      "in"
+    ],
+    "medium": "light"
+  },
+  {
+    "start": [
+      "polar",
+      "out"
+    ],
+    "end": [
+      "sensor",
+      "beam"
+    ],
+    "medium": "light"
+  },
+  {
+    "start": [
+      "sensor",
+      "volts"
+    ],
+    "end": [
+      "display",
+      "read"
+    ],
+    "medium": "signal"
+  }
+]

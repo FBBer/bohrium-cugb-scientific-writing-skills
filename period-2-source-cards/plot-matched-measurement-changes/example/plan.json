@@ -1,0 +1,21 @@
+{
+  "title": "量规复测保留了变化方向与缺测工件",
+  "subtitle": "按工件编号配对 · 差值按复测减初测计算",
+  "data": {
+    "file": "readings.csv",
+    "unit_id": "工件",
+    "condition": "轮次",
+    "value": "偏差"
+  },
+  "levels": [
+    "初测",
+    "复测"
+  ],
+  "order": "delta",
+  "unit_label": "工件编号",
+  "measure_label": "原始偏差（µm）",
+  "delta_label": "复测 − 初测（µm）",
+  "no_pair": "复测缺失",
+  "n_label": "完整配对",
+  "caption": "合成教学记录 · 空心圆为初测，实心菱形为复测。"
+}

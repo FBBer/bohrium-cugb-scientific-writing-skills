@@ -1,0 +1,12 @@
+[
+  {
+    "from": "l1-am",
+    "to": "l1-pm",
+    "kind": "observed-later"
+  },
+  {
+    "from": "l2-am",
+    "to": "l2-pm",
+    "kind": "observed-later"
+  }
+]

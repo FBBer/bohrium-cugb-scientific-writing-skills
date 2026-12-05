@@ -1,0 +1,70 @@
+{
+  "title": "同批标定点揭示两条不同的响应曲线",
+  "subtitle": "两个传感通道 · 横纵轴使用相同量程",
+  "data": {
+    "file": "two-channels.csv"
+  },
+  "panels": [
+    {
+      "label": "通道 P",
+      "x": "位置",
+      "y": "P"
+    },
+    {
+      "label": "通道 Q",
+      "x": "位置",
+      "y": "Q"
+    }
+  ],
+  "x_ticks": [
+    1,
+    3,
+    5
+  ],
+  "y_ticks": [
+    3,
+    8,
+    13
+  ],
+  "show_fit": true,
+  "axes": "横轴：位置刻度　　纵轴：输出（mV）",
+  "story": [
+    {
+      "heading": "研究问题",
+      "body": "同一套位置刻度下，两通道是否呈现相同的响应形态？",
+      "source": {
+        "file": "source.md",
+        "line": 1
+      }
+    },
+    {
+      "heading": "本轮结果",
+      "body": "通道 P 的拟合斜率为 {value} mV/刻度。",
+      "metric": {
+        "panel": "通道 P",
+        "field": "slope",
+        "digits": 2
+      },
+      "source": {
+        "file": "source.md",
+        "line": 2
+      }
+    },
+    {
+      "heading": "证据范围",
+      "body": "原始点和拟合线覆盖六个实际位置。",
+      "source": {
+        "file": "source.md",
+        "line": 2
+      }
+    }
+  ],
+  "limit": {
+    "text": "本次标定的时间跨度不足以判断长期漂移。",
+    "source": {
+      "file": "source.md",
+      "line": 3
+    }
+  },
+  "caption": "合成教学数据 · 虚线为普通最小二乘拟合，散点来自原表。"
+}

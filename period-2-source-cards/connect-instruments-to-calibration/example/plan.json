@@ -1,0 +1,201 @@
+{
+  "title": "把光路与七个电压读数对应起来",
+  "subtitle": "橙色虚线为光路 · 蓝色点线为电信号",
+  "components": [
+    {
+      "id": "led",
+      "label": "光源",
+      "symbol": "light",
+      "rect": [
+        64,
+        205,
+        78,
+        59
+      ],
+      "ports": {
+        "beam": {
+          "side": "right",
+          "medium": "light",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "source.md",
+        "line": 1
+      },
+      "display": "V"
+    },
+    {
+      "id": "polar",
+      "label": "偏振片",
+      "symbol": "filter",
+      "rect": [
+        213,
+        205,
+        81,
+        59
+      ],
+      "ports": {
+        "in": {
+          "side": "left",
+          "medium": "light",
+          "direction": "in"
+        },
+        "out": {
+          "side": "right",
+          "medium": "light",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "source.md",
+        "line": 1
+      },
+      "display": "V"
+    },
+    {
+      "id": "sensor",
+      "label": "光电探头",
+      "symbol": "sensor",
+      "rect": [
+        362,
+        205,
+        83,
+        59
+      ],
+      "ports": {
+        "beam": {
+          "side": "left",
+          "medium": "light",
+          "direction": "in"
+        },
+        "volts": {
+          "side": "right",
+          "medium": "signal",
+          "direction": "out"
+        }
+      },
+      "source": {
+        "file": "source.md",
+        "line": 1
+      },
+      "display": "V"
+    },
+    {
+      "id": "display",
+      "label": "电压读数",
+      "symbol": "display",
+      "rect": [
+        511,
+        205,
+        87,
+        59
+      ],
+      "ports": {
+        "read": {
+          "side": "left",
+          "medium": "signal",
+          "direction": "in"
+        }
+      },
+      "source": {
+        "file": "source.md",
+        "line": 1
+      },
+      "display": "V"
+    }
+  ],
+  "channels": [
+    {
+      "id": "link-1",
+      "start": [
+        "led",
+        "beam"
+      ],
+      "end": [
+        "polar",
+        "in"
+      ],
+      "medium": "light",
+      "source": {
+        "file": "wiring.json",
+        "pointer": "/0"
+      }
+    },
+    {
+      "id": "link-2",
+      "start": [
+        "polar",
+        "out"
+      ],
+      "end": [
+        "sensor",
+        "beam"
+      ],
+      "medium": "light",
+      "source": {
+        "file": "wiring.json",
+        "pointer": "/1"
+      }
+    },
+    {
+      "id": "link-3",
+      "start": [
+        "sensor",
+        "volts"
+      ],
+      "end": [
+        "display",
+        "read"
+      ],
+      "medium": "signal",
+      "source": {
+        "file": "wiring.json",
+        "pointer": "/2"
+      }
+    }
+  ],
+  "readings": {
+    "instrument": "display",
+    "mapping_source": {
+      "file": "source.md",
+      "line": 2
+    },
+    "data": {
+      "file": "calibration.csv",
+      "x": "角度",
+      "y": "电压"
+    },
+    "title": "显示器读数",
+    "y_title": "电压（V）",
+    "x_title": "偏振片角度（°）",
+    "connect": true
+  },
+  "sequence": [
+    {
+      "title": "固定光源",
+      "body": "保持照明位置一致",
+      "source": {
+        "file": "source.md",
+        "line": 3
+      }
+    },
+    {
+      "title": "调节角度",
+      "body": "读出偏振片刻度",
+      "source": {
+        "file": "source.md",
+        "line": 3
+      }
+    },
+    {
+      "title": "读取电压",
+      "body": "抄录显示器读数",
+      "source": {
+        "file": "source.md",
+        "line": 3
+      }
+    }
+  ],
+  "caption": "合成教学标定 · 数据点代表逐次记录的读数。"
+}

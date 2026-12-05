@@ -1,0 +1,55 @@
+{
+  "title": "同一张薄片底图上的轮廓、交点与边界",
+  "subtitle": "合成教学底图 · 标注位置按原图像素配准",
+  "image": {
+    "source": {
+      "file": "field.png",
+      "pixels": [
+        28,
+        18,
+        585,
+        360
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "grain-contour",
+      "source": {
+        "file": "features.json",
+        "pointer": "/boundary"
+      },
+      "anchor": 1
+    },
+    {
+      "id": "triple-junction",
+      "source": {
+        "file": "features.json",
+        "pointer": "/contact"
+      }
+    },
+    {
+      "id": "lower-contact",
+      "source": {
+        "file": "features.json",
+        "pointer": "/trace"
+      },
+      "anchor": 1
+    }
+  ],
+  "calibration": {
+    "source": {
+      "file": "features.json",
+      "pointer": "/cal"
+    },
+    "bar": 1
+  },
+  "orientation": {
+    "label": "图像上方对应原图顶边",
+    "source": {
+      "file": "source.md",
+      "line": 2
+    }
+  },
+  "caption": "教学示意 · 原底图的轮廓与可编辑标注分别保存。"
+}

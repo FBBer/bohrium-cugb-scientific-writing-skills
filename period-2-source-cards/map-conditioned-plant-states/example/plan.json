@@ -1,0 +1,152 @@
+{
+  "title": "两次叶片方向读数的变化与观察边界",
+  "subtitle": "合成教学记录 · 连线表示先后顺序",
+  "regions": [
+    {
+      "id": "sun",
+      "rect": [
+        49,
+        129,
+        552,
+        165
+      ],
+      "label": "日照组",
+      "source": {
+        "file": "source.md",
+        "line": 2
+      }
+    },
+    {
+      "id": "shade",
+      "rect": [
+        49,
+        313,
+        552,
+        168
+      ],
+      "label": "遮阴组",
+      "source": {
+        "file": "source.md",
+        "line": 3
+      },
+      "fill": "#f6f0e7"
+    }
+  ],
+  "entities": [
+    {
+      "id": "l1-am",
+      "label": "L1 · 朝东",
+      "rect": [
+        77,
+        190,
+        163,
+        61
+      ],
+      "source": {
+        "file": "source.md",
+        "line": 2
+      },
+      "kind": "state"
+    },
+    {
+      "id": "l1-pm",
+      "label": "L1 · 朝西",
+      "rect": [
+        411,
+        190,
+        164,
+        61
+      ],
+      "source": {
+        "file": "source.md",
+        "line": 2
+      },
+      "kind": "state"
+    },
+    {
+      "id": "l2-am",
+      "label": "L2 · 朝东",
+      "rect": [
+        77,
+        374,
+        163,
+        61
+      ],
+      "source": {
+        "file": "source.md",
+        "line": 3
+      },
+      "kind": "state"
+    },
+    {
+      "id": "l2-pm",
+      "label": "L2 · 朝东",
+      "rect": [
+        411,
+        374,
+        164,
+        61
+      ],
+      "source": {
+        "file": "source.md",
+        "line": 3
+      },
+      "kind": "state"
+    }
+  ],
+  "links": [
+    {
+      "id": "sequence-1",
+      "from": "l1-am",
+      "to": "l1-pm",
+      "kind": "observed-later",
+      "label": "第二次观测",
+      "evidence": "observed",
+      "source": {
+        "file": "edges.json",
+        "pointer": "/0"
+      }
+    },
+    {
+      "id": "sequence-2",
+      "from": "l2-am",
+      "to": "l2-pm",
+      "kind": "observed-later",
+      "label": "第二次观测",
+      "evidence": "observed",
+      "source": {
+        "file": "edges.json",
+        "pointer": "/1"
+      }
+    }
+  ],
+  "observations": {
+    "file": "states.tsv",
+    "condition": "处理",
+    "outcome": "记录",
+    "status": "分类"
+  },
+  "panel_title": "原始记录",
+  "legend": {
+    "changed": {
+      "label": "方向改变",
+      "color": "#267a64"
+    },
+    "stable": {
+      "label": "方向一致",
+      "color": "#366b90"
+    },
+    "unmeasured": {
+      "label": "未测",
+      "color": "#a57244"
+    }
+  },
+  "limit": {
+    "text": "没有分子测量，这张图只解释 L1、L2 的两次观察。",
+    "source": {
+      "file": "source.md",
+      "line": 4
+    }
+  },
+  "caption": "合成教学数据 · 两个处理各保留一个被观察的叶片编号。"
+}

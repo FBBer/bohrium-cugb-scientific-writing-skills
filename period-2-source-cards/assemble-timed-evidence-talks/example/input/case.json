@@ -1,0 +1,36 @@
+{
+  "case_id": "teaching-source-8",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "main_result",
+        "sources",
+        "uncertainty",
+        "artifacts",
+        "change_records"
+      ],
+      "properties": {
+        "case_id": {
+          "const": "teaching-source-8"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "main_result": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "previews"
+          ]
+        }
+      }
+    }
+  }
+}
