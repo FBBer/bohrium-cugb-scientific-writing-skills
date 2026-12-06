@@ -1,0 +1,51 @@
+{
+  "title": "两种遮盖条件下的水温序列",
+  "subtitle": "保留原表观测范围与 30 分钟的未记录区段",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "data": {
+    "file": "series.csv",
+    "fields": {
+      "x": "minute",
+      "series": "condition",
+      "value": "center_C",
+      "low": "low_C",
+      "high": "high_C"
+    }
+  },
+  "series": [
+    "开放水面",
+    "遮盖水面"
+  ],
+  "definitions": [
+    {
+      "file": "symbols.md",
+      "line": 1
+    },
+    {
+      "file": "symbols.md",
+      "line": 2
+    }
+  ],
+  "y_label": "水温 / °C",
+  "x_label": "实际记录时间 / min",
+  "interval_label": "阴影为三次实测读数的最小值至最大值。开放水面 30 min 缺测。"
+}

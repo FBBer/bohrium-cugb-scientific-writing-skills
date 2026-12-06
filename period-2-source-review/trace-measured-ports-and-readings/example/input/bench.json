@@ -1,0 +1,119 @@
+{
+  "devices": [
+    {
+      "id": "tank",
+      "label": "供水容器",
+      "type": "reservoir",
+      "ports": {
+        "feed": {
+          "side": "right",
+          "type": "fluid",
+          "sense": "out"
+        }
+      }
+    },
+    {
+      "id": "tube",
+      "label": "立管与测点",
+      "type": "vessel",
+      "ports": {
+        "entry": {
+          "side": "left",
+          "type": "fluid",
+          "sense": "in"
+        },
+        "tap": {
+          "side": "bottom",
+          "type": "fluid",
+          "sense": "out"
+        }
+      }
+    },
+    {
+      "id": "sensor",
+      "label": "水位传感器",
+      "type": "meter",
+      "ports": {
+        "wet": {
+          "side": "top",
+          "type": "fluid",
+          "sense": "in"
+        },
+        "signal": {
+          "side": "left",
+          "type": "voltage",
+          "sense": "out"
+        }
+      }
+    },
+    {
+      "id": "logger",
+      "label": "数据采集器",
+      "type": "meter",
+      "ports": {
+        "ai0": {
+          "side": "right",
+          "type": "voltage",
+          "sense": "in"
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "feed",
+      "out": [
+        "tank",
+        "feed"
+      ],
+      "in": [
+        "tube",
+        "entry"
+      ],
+      "material": "fluid"
+    },
+    {
+      "id": "tap",
+      "out": [
+        "tube",
+        "tap"
+      ],
+      "in": [
+        "sensor",
+        "wet"
+      ],
+      "material": "fluid"
+    },
+    {
+      "id": "level_V",
+      "out": [
+        "sensor",
+        "signal"
+      ],
+      "in": [
+        "logger",
+        "ai0"
+      ],
+      "material": "voltage"
+    }
+  ],
+  "measurement": {
+    "channel": "level_V",
+    "recording_port": [
+      "logger",
+      "ai0"
+    ],
+    "title": "AI0 读数与水位",
+    "x_label": "参考水位 / mm",
+    "y_label": "AI0 模拟电压 / V",
+    "table": {
+      "file": "readings.csv",
+      "id": "id",
+      "x": "height_mm",
+      "y": "voltage_V",
+      "where": {
+        "channel": "level_V"
+      }
+    }
+  }
+}

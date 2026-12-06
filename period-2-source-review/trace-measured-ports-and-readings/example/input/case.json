@@ -1,0 +1,51 @@
+{
+  "case_id": "training-4a",
+  "sample": "按设备清单画出供水、立管、传感器和采集器。只在可核对的 DAQ 模拟输入上展示校准观测。",
+  "task_file": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "deliverable",
+        "observations",
+        "claim_sources",
+        "scope",
+        "artifacts"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "deliverable": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "pages"
+          ]
+        },
+        "observations": {
+          "type": "object"
+        },
+        "claim_sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "scope": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

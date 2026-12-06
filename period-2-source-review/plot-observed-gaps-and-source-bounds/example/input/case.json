@@ -1,0 +1,51 @@
+{
+  "case_id": "training-2b",
+  "sample": "同时显示两种条件的中心值和记录的最小值、最大值。A 系列在 30 分钟的缺测断开。范围来自 3 次演示测量。",
+  "task_file": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "deliverable",
+        "observations",
+        "claim_sources",
+        "scope",
+        "artifacts"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "deliverable": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "pages"
+          ]
+        },
+        "observations": {
+          "type": "object"
+        },
+        "claim_sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "scope": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

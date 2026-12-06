@@ -1,0 +1,51 @@
+{
+  "case_id": "training-8a",
+  "sample": "用指定的三项角色，从五页原稿制作 180 秒组会版。保留各页原始图表、表格、内容和备注，并补口播与衔接。",
+  "task_file": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "deliverable",
+        "observations",
+        "claim_sources",
+        "scope",
+        "artifacts"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "deliverable": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "pages"
+          ]
+        },
+        "observations": {
+          "type": "object"
+        },
+        "claim_sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "scope": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

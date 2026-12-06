@@ -1,0 +1,7 @@
+{
+  "relation": "inhibits",
+  "from": "light",
+  "to": "elongation",
+  "basis": "direct",
+  "original_observation": "标注为演示测量，6 个幼苗每组，光照组胚轴比暗处理组短。"
+}

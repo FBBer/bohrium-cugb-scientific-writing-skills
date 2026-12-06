@@ -1,0 +1,115 @@
+{
+  "title": "等轴对照显示两种温度响应",
+  "subtitle": "先读两幅原图和相同的量程，再读两条观察",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "claim": {
+    "text": "末次读数的升温幅度在开放水面较大。",
+    "source": {
+      "file": "pages.json",
+      "select": "/conclusion",
+      "expected": "末次读数的升温幅度在开放水面较大。"
+    }
+  },
+  "limit": {
+    "text": "适用范围为这组模拟读数。两图横轴和纵轴尺度相同。",
+    "source": {
+      "file": "pages.json",
+      "select": "/scope",
+      "expected": "适用范围为这组模拟读数。两图横轴和纵轴尺度相同。"
+    }
+  },
+  "axis_comparison": "equal",
+  "panels": [
+    {
+      "region": {
+        "file": "teaching-paper.pdf",
+        "page": 1,
+        "box": [
+          92,
+          129,
+          543,
+          457
+        ]
+      },
+      "figure_caption": {
+        "file": "teaching-paper.pdf",
+        "page": 1,
+        "box": [
+          93,
+          431,
+          548,
+          457
+        ],
+        "contains": "Fig. 1."
+      },
+      "figure_label": "Fig. 1.",
+      "axes": {
+        "file": "pages.json",
+        "select": "/axes/0"
+      },
+      "finding_source": {
+        "file": "pages.json",
+        "select": "/claims/0",
+        "expected": "开放水面读数由 20.0 °C 升到 25.0 °C。"
+      },
+      "observation": "开放水面读数由 20.0 °C 升到 25.0 °C。",
+      "credit": "模拟短文第 1 页 · Fig. 1",
+      "heading": "开放水面"
+    },
+    {
+      "region": {
+        "file": "teaching-paper.pdf",
+        "page": 2,
+        "box": [
+          92,
+          129,
+          543,
+          457
+        ]
+      },
+      "figure_caption": {
+        "file": "teaching-paper.pdf",
+        "page": 2,
+        "box": [
+          93,
+          431,
+          548,
+          457
+        ],
+        "contains": "Fig. 2."
+      },
+      "figure_label": "Fig. 2.",
+      "axes": {
+        "file": "pages.json",
+        "select": "/axes/1"
+      },
+      "finding_source": {
+        "file": "pages.json",
+        "select": "/claims/1",
+        "expected": "遮盖水面读数由 20.0 °C 升到 22.2 °C。"
+      },
+      "observation": "遮盖水面读数由 20.0 °C 升到 22.2 °C。",
+      "credit": "模拟短文第 2 页 · Fig. 2",
+      "heading": "遮盖水面"
+    }
+  ]
+}

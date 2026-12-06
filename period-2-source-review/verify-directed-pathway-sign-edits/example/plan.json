@@ -1,0 +1,42 @@
+{
+  "title": "光对胚轴伸长的关系修订",
+  "subtitle": "源图布局保持原样 · 校正其中一条作用符号",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "art": "canopy.svg",
+  "corrections": [
+    {
+      "id": "sign",
+      "new_source": {
+        "file": "sign.json",
+        "select": ""
+      },
+      "old_relation": "activates"
+    }
+  ],
+  "retain": [
+    "light",
+    "elongation",
+    "paper",
+    "legend",
+    "scope"
+  ]
+}

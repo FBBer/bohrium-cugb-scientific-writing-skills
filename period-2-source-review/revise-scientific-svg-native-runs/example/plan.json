@@ -1,0 +1,55 @@
+{
+  "title": "样品记录的两处标签修订",
+  "subtitle": "仅按原始修订单更新单位和留样标记",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "art": "sample-record.svg",
+  "changes": [
+    {
+      "id": "duration",
+      "old": "15 s",
+      "new": "15 min",
+      "operation": "label",
+      "source": {
+        "file": "revisions.json",
+        "select": "/0"
+      }
+    },
+    {
+      "id": "archive",
+      "old": "Archive A",
+      "new": "Archive B",
+      "operation": "label",
+      "source": {
+        "file": "revisions.json",
+        "select": "/1"
+      }
+    }
+  ],
+  "preserve": [
+    "collector",
+    "main-flow",
+    "arrowheads",
+    "sampling-frame",
+    "storage-frame",
+    "scope"
+  ]
+}

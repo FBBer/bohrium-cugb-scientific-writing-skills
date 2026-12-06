@@ -1,0 +1,63 @@
+{
+  "title": "水位读数经过哪些端口",
+  "subtitle": "区分水路与电压信号 · 把标定散点连回数据接收端",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "definition": {
+    "file": "bench.json",
+    "select": ""
+  },
+  "record": {
+    "file": "bench.json",
+    "select": "/measurement"
+  },
+  "position": {
+    "tank": [
+      84,
+      213,
+      156,
+      74
+    ],
+    "tube": [
+      399,
+      213,
+      174,
+      74
+    ],
+    "sensor": [
+      399,
+      375,
+      174,
+      74
+    ],
+    "logger": [
+      84,
+      375,
+      156,
+      74
+    ]
+  },
+  "setup_heading": "装置和指定的信号终点",
+  "legend": {
+    "fluid": "水路",
+    "voltage": "电压信号"
+  }
+}

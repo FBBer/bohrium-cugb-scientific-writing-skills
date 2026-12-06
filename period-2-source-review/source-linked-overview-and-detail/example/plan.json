@@ -1,0 +1,58 @@
+{
+  "title": "在全景中定位两个可见的孔隙",
+  "subtitle": "同一图像的原始坐标 · 区域边界与物理尺度",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "image": {
+    "file": "synthetic-section.png",
+    "pixels": [
+      165,
+      100,
+      477,
+      329
+    ]
+  },
+  "scale": {
+    "source": {
+      "file": "region.json",
+      "select": "/calibration"
+    },
+    "display": 2
+  },
+  "markers": [
+    {
+      "id": "void-1",
+      "source": {
+        "file": "region.json",
+        "select": "/markers/0"
+      }
+    },
+    {
+      "id": "void-2",
+      "source": {
+        "file": "region.json",
+        "select": "/markers/1"
+      }
+    }
+  ],
+  "overview_label": "全景与裁切范围",
+  "crop_label": "同源局部与标记"
+}

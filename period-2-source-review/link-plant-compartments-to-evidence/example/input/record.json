@@ -1,0 +1,62 @@
+{
+  "diagram": {
+    "zones": [
+      {
+        "id": "lumen",
+        "label": "类囊体腔"
+      },
+      {
+        "id": "stroma",
+        "label": "叶绿体基质"
+      }
+    ],
+    "entities": [
+      {
+        "id": "store",
+        "label": "腔内 H⁺",
+        "kind": "metabolite",
+        "zone": "lumen",
+        "column": 1
+      },
+      {
+        "id": "atpase",
+        "label": "ATP 合酶",
+        "kind": "protein",
+        "zone": "stroma",
+        "column": 1
+      },
+      {
+        "id": "atp",
+        "label": "ATP",
+        "kind": "metabolite",
+        "zone": "stroma",
+        "column": 3
+      }
+    ],
+    "relations": [
+      {
+        "id": "return",
+        "from": "store",
+        "to": "atpase",
+        "effect": "moves",
+        "basis": "direct",
+        "crosses": true
+      },
+      {
+        "id": "make",
+        "from": "atpase",
+        "to": "atp",
+        "effect": "stimulates",
+        "basis": "direct"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "claim": "H⁺ 顺电化学梯度经 ATP 合酶流向基质。"
+    },
+    {
+      "claim": "质子流驱动 ATP 合酶在基质侧生成 ATP。"
+    }
+  ]
+}

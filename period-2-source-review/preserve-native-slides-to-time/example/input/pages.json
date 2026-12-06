@@ -1,0 +1,32 @@
+[
+  {
+    "id": "problem",
+    "role": "question",
+    "title": "Which channel supports usable water-level records?",
+    "note": "Identify the problem and the recording endpoint."
+  },
+  {
+    "id": "mat",
+    "role": "method",
+    "title": "Level calibration uses five reference settings",
+    "note": "Verify height relative to the current zero."
+  },
+  {
+    "id": "res",
+    "role": "result",
+    "title": "AI0 tracks the five reference levels",
+    "note": "Show the measurements at the five settings."
+  },
+  {
+    "id": "alt",
+    "role": "result",
+    "title": "Early readout without a confirmed zero",
+    "note": "The zero was not measured in this preliminary run."
+  },
+  {
+    "id": "end",
+    "role": "action",
+    "title": "Check the zero before the next series",
+    "note": "Publish the recording channel and gate together."
+  }
+]

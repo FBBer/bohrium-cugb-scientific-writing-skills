@@ -1,0 +1,51 @@
+{
+  "case_id": "training-1a",
+  "sample": "保存两个指定特征的原始像素、总图和同源放大图。裁切 165,100 到 477,329。用标定表绘制 2 mm 比例尺。",
+  "task_file": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "deliverable",
+        "observations",
+        "claim_sources",
+        "scope",
+        "artifacts"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "deliverable": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "pages"
+          ]
+        },
+        "observations": {
+          "type": "object"
+        },
+        "claim_sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "scope": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

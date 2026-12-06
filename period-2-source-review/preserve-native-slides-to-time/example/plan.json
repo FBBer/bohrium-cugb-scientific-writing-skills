@@ -1,0 +1,144 @@
+{
+  "title": "水位传感器验证的定时汇报",
+  "subtitle": "从当前原稿保留结果页、方法页及组会决策页",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 132,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "original_deck": "source.pptx",
+  "use": "lab",
+  "cards": [
+    {
+      "id": "problem",
+      "role": "question",
+      "original_page": 1,
+      "origin_title": "Which channel supports usable water-level records?",
+      "claim": "今天只判断哪一路读数可以写入采集记录。",
+      "requires": [],
+      "evidence": {
+        "file": "pages.json",
+        "select": "/0/note"
+      },
+      "audiences": {
+        "lab": {
+          "priority": 9,
+          "min_seconds": 20,
+          "focus": 1,
+          "spoken": "今天只判断哪一路读数可以写入采集记录。"
+        }
+      }
+    },
+    {
+      "id": "mat",
+      "role": "method",
+      "original_page": 2,
+      "origin_title": "Level calibration uses five reference settings",
+      "claim": "先报参照高度和 AI0，再讲重复性门限。",
+      "requires": [],
+      "evidence": {
+        "file": "pages.json",
+        "select": "/1/note"
+      },
+      "audiences": {
+        "lab": {
+          "priority": 8,
+          "min_seconds": 42,
+          "focus": 2,
+          "spoken": "先报参照高度和 AI0，再讲重复性门限。"
+        }
+      }
+    },
+    {
+      "id": "res",
+      "role": "result",
+      "original_page": 3,
+      "origin_title": "AI0 tracks the five reference levels",
+      "claim": "依次指读五个参照设置，用通道和单位说明结果。",
+      "requires": [
+        "mat"
+      ],
+      "evidence": {
+        "file": "pages.json",
+        "select": "/2/note"
+      },
+      "audiences": {
+        "lab": {
+          "priority": 10,
+          "min_seconds": 55,
+          "focus": 4,
+          "spoken": "依次指读五个参照设置，用通道和单位说明结果。"
+        }
+      }
+    },
+    {
+      "id": "alt",
+      "role": "result",
+      "original_page": 4,
+      "origin_title": "Early readout without a confirmed zero",
+      "claim": "该试跑没有确认零点，保留在源稿供核对。",
+      "requires": [],
+      "evidence": {
+        "file": "pages.json",
+        "select": "/3/note"
+      },
+      "audiences": {
+        "lab": {
+          "priority": 1,
+          "min_seconds": 30,
+          "focus": 1,
+          "spoken": "该试跑没有确认零点，保留在源稿供核对。"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "role": "action",
+      "original_page": 5,
+      "origin_title": "Check the zero before the next series",
+      "claim": "请记录下次检查的零点、通道及门限。",
+      "requires": [
+        "res"
+      ],
+      "evidence": {
+        "file": "pages.json",
+        "select": "/4/note"
+      },
+      "audiences": {
+        "lab": {
+          "priority": 8,
+          "min_seconds": 26,
+          "focus": 1,
+          "spoken": "请记录下次检查的零点、通道及门限。"
+        }
+      }
+    }
+  ],
+  "audiences": {
+    "lab": {
+      "goal": "确认五级校准后下一轮如何记录零点",
+      "audience": "三分钟组会",
+      "seconds": 180,
+      "sequence_roles": [
+        "method",
+        "result",
+        "action"
+      ]
+    }
+  }
+}

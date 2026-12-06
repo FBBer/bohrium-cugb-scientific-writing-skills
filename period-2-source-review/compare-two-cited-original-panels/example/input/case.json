@@ -1,0 +1,51 @@
+{
+  "case_id": "training-5a",
+  "sample": "在同一个图形摘要中提取模拟短文第 1、2 页的两幅定位区域，比较两种条件的温度变化。裁切必须保留原图的轴、量程和图号。",
+  "task_file": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "deliverable",
+        "observations",
+        "claim_sources",
+        "scope",
+        "artifacts"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "deliverable": {
+          "type": "object",
+          "required": [
+            "editable",
+            "pdf",
+            "pages"
+          ]
+        },
+        "observations": {
+          "type": "object"
+        },
+        "claim_sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "scope": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

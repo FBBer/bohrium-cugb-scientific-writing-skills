@@ -1,0 +1,64 @@
+{
+  "axes": [
+    {
+      "x": {
+        "name": "时间",
+        "unit": "min",
+        "limits": [
+          0,
+          30
+        ]
+      },
+      "y": {
+        "name": "水温",
+        "unit": "°C",
+        "limits": [
+          18,
+          28
+        ]
+      }
+    },
+    {
+      "x": {
+        "name": "时间",
+        "unit": "min",
+        "limits": [
+          0,
+          30
+        ]
+      },
+      "y": {
+        "name": "水温",
+        "unit": "°C",
+        "limits": [
+          18,
+          28
+        ]
+      }
+    }
+  ],
+  "claims": [
+    "开放水面读数由 20.0 °C 升到 25.0 °C。",
+    "遮盖水面读数由 20.0 °C 升到 22.2 °C。"
+  ],
+  "caption": [
+    "Fig. 1. Open water in the synthetic run. Scale 18 to 28 C.",
+    "Fig. 2. Covered water in the synthetic run. Scale 18 to 28 C."
+  ],
+  "conclusion": "末次读数的升温幅度在开放水面较大。",
+  "scope": "适用范围为这组模拟读数。两图横轴和纵轴尺度相同。",
+  "samples": [
+    [
+      20,
+      21.2,
+      23.1,
+      25
+    ],
+    [
+      20,
+      20.5,
+      21.4,
+      22.2
+    ]
+  ]
+}

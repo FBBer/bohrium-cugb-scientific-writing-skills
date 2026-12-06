@@ -1,0 +1,49 @@
+{
+  "title": "校准前后逐探头比较",
+  "subtitle": "同一探头按设备编号配对 · 右图为校准后减校准前",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "data": {
+    "file": "voltage.csv",
+    "fields": {
+      "id": "probe",
+      "level": "condition",
+      "value": "reading_V"
+    }
+  },
+  "levels": [
+    "校准前",
+    "校准后"
+  ],
+  "unit": "V",
+  "definition": [
+    {
+      "file": "definitions.md",
+      "line": 1
+    },
+    {
+      "file": "definitions.md",
+      "line": 2
+    }
+  ],
+  "paired_title": "配对读数与同值线",
+  "change_title": "逐探头有符号变化 / V"
+}

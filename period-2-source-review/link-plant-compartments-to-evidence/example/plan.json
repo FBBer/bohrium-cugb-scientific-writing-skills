@@ -1,0 +1,64 @@
+{
+  "title": "光反应中质子梯度的位置与作用",
+  "subtitle": "类囊体横截面 · 区分质子转移与 ATP 合成",
+  "credit": "来源 OpenStax Biology 2e §8.2 · 教学机制示意",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "来源 OpenStax Biology 2e §8.2 · 教学机制示意"
+    ]
+  },
+  "record": {
+    "file": "record.json",
+    "select": "/diagram"
+  },
+  "side_heading": "原文要点",
+  "source_cards": [
+    {
+      "heading": "跨膜质子流",
+      "claim": "H⁺ 顺电化学梯度经 ATP 合酶流向基质。",
+      "source": [
+        {
+          "file": "record.json",
+          "select": "/claims/0"
+        },
+        {
+          "file": "source.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "heading": "ATP 形成",
+      "claim": "质子流驱动 ATP 合酶在基质侧生成 ATP。",
+      "source": [
+        {
+          "file": "record.json",
+          "select": "/claims/1"
+        },
+        {
+          "file": "source.md",
+          "line": 1
+        }
+      ]
+    }
+  ],
+  "legend": {
+    "moves": "H⁺ 转移",
+    "stimulates": "驱动合成"
+  },
+  "evidence_note": "实线表示来源明确的教学机制。膜分区示意，面积和距离无比例含义。"
+}

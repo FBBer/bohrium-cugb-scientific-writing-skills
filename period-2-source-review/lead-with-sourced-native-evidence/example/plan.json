@@ -1,0 +1,116 @@
+{
+  "title": "不同遮盖条件的失水结果汇报",
+  "subtitle": "一场用原始数据统一解释结果、范围和复测安排的简报",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 132,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "talk": {
+    "budget": 180,
+    "exact": true,
+    "goal": "明确本次读数及复测安排",
+    "audience": "实验组讨论",
+    "pages": [
+      {
+        "id": "result",
+        "claim": "遮盖条件在本次记录中失水较少",
+        "seconds": 72,
+        "source": {
+          "file": "brief.json",
+          "select": "/0"
+        },
+        "figure": {
+          "type": "chart",
+          "chart": "xy",
+          "table": {
+            "file": "series.csv"
+          },
+          "category": "minute",
+          "series": [
+            {
+              "label": "开放",
+              "field": "open_g"
+            },
+            {
+              "label": "遮盖",
+              "field": "lid_g"
+            }
+          ],
+          "units": "横轴 记录时间 / min　纵轴 累计失水 / g"
+        },
+        "explain": "先读 30 min 端点。开放组记为 6.5 g，遮盖组记为 3.4 g。",
+        "limit": "本次结果用于复核差值和计量方式。",
+        "credit": "演示记录 series.csv · 四个时间点",
+        "speaker": "先读纵轴与称量间隔，再对比两条曲线的最后一个原始读数。",
+        "transition": "接下来核对这次测量共享的设置。"
+      },
+      {
+        "id": "scope",
+        "requires": [
+          "result"
+        ],
+        "claim": "比较只覆盖同一时段的台架记录",
+        "seconds": 61,
+        "source": {
+          "file": "brief.json",
+          "select": "/1"
+        },
+        "figure": {
+          "type": "table",
+          "table": {
+            "file": "scope.csv"
+          },
+          "units": "本次测量的协议字段",
+          "fields": [
+            {
+              "field": "setting",
+              "heading": "设置"
+            },
+            {
+              "field": "value",
+              "heading": "原始记录"
+            }
+          ]
+        },
+        "explain": "按表核对来源、单位和控制项。当前资料没有试次间波动估计。",
+        "limit": "适用范围为表中列出的记录条件。",
+        "credit": "演示记录 scope.csv · 原始协议字段",
+        "speaker": "请检查记录是否确实使用相同间隔和称量顺序。"
+      },
+      {
+        "id": "repeat",
+        "requires": [
+          "scope"
+        ],
+        "claim": "复测时补齐重复和环境记录",
+        "seconds": 47,
+        "source": {
+          "file": "brief.json",
+          "select": "/2"
+        },
+        "explain": "保留每次称量的时间和差值，登记环境状态。组会结束前确定一份共同的记录格式。",
+        "limit": "下一轮用原始重复值检验差异能否复现。",
+        "credit": "组会讨论材料 brief.json · 后续工作",
+        "speaker": "以可共享记录表收束，不提前外推。",
+        "question": "哪几项环境信息每次都随称量记录？",
+        "answer": "至少同步记录温度和开始时间。"
+      }
+    ]
+  }
+}

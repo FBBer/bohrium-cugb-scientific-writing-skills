@@ -1,0 +1,14 @@
+[
+  {
+    "id": "duration",
+    "old": "15 s",
+    "new": "15 min",
+    "operation": "label"
+  },
+  {
+    "id": "archive",
+    "old": "Archive A",
+    "new": "Archive B",
+    "operation": "label"
+  }
+]

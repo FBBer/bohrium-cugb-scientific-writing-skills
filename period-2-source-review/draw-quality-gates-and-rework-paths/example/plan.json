@@ -1,0 +1,99 @@
+{
+  "title": "重复性未达要求时回到哪一步",
+  "subtitle": "采集前质控 · 通过、未通过与重新测量",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "source": {
+    "file": "protocol.json",
+    "select": ""
+  },
+  "view": {
+    "reference": [
+      73,
+      195,
+      145,
+      75
+    ],
+    "trial": [
+      289,
+      195,
+      148,
+      75
+    ],
+    "gate": [
+      503,
+      177,
+      178,
+      111
+    ],
+    "write": [
+      754,
+      195,
+      168,
+      75
+    ],
+    "repair": [
+      512,
+      383,
+      160,
+      74
+    ]
+  },
+  "routes": {
+    "pass": {
+      "text_xy": [
+        721,
+        218
+      ]
+    },
+    "failed": {
+      "ports": [
+        "bottom",
+        "top"
+      ],
+      "text_xy": [
+        636,
+        336
+      ]
+    },
+    "again": {
+      "ports": [
+        "left",
+        "bottom"
+      ],
+      "via": [
+        [
+          363,
+          420
+        ]
+      ],
+      "text_xy": [
+        431,
+        407
+      ]
+    }
+  },
+  "rule_source": {
+    "file": "protocol.json",
+    "select": "/rule"
+  },
+  "interpretation": "只有重复读数达到门限，才归档到有效测量记录。"
+}

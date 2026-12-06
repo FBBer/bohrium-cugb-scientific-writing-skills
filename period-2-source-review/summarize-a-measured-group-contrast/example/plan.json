@@ -1,0 +1,79 @@
+{
+  "title": "用实测范围解释两组蒸发损失",
+  "subtitle": "从统一计时到组内读数 · 用原始重复值计算量级",
+  "credit": "演示原件 · 本例模拟数据只用于复测。",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "$id",
+      "status": "$status",
+      "deliverable": {
+        "editable": "$editable",
+        "pdf": "$pdf",
+        "pages": "$png"
+      },
+      "observations": "$values",
+      "claim_sources": "$evidence",
+      "scope": "$limitations",
+      "artifacts": "$artifacts"
+    },
+    "limitations": [
+      "演示原件 · 本例模拟数据只用于复测。"
+    ]
+  },
+  "data": {
+    "file": "loss.csv",
+    "columns": {
+      "condition": "condition",
+      "measurement": "loss_g"
+    }
+  },
+  "conditions": [
+    "开放",
+    "遮盖"
+  ],
+  "unit": "g",
+  "study": {
+    "text": "同一时段比较开放和遮盖容器的失水质量。",
+    "source": {
+      "file": "process.json",
+      "select": "/aim"
+    }
+  },
+  "process": [
+    {
+      "name": "统一称量间隔",
+      "description": "固定称量间隔并分别记录每个容器。",
+      "source": {
+        "file": "process.json",
+        "select": "/steps/0"
+      }
+    },
+    {
+      "name": "计算单瓶差值",
+      "description": "计算每瓶前后质量差，保留组内重复。",
+      "source": {
+        "file": "process.json",
+        "select": "/steps/1"
+      }
+    }
+  ],
+  "feature": {
+    "text": "遮盖组与开放组的中位差为 {change} {unit}",
+    "source": {
+      "file": "process.json",
+      "select": "/result"
+    }
+  },
+  "scope": {
+    "text": "这里比较的是该固定时段内的质量损失。",
+    "source": {
+      "file": "process.json",
+      "select": "/scope"
+    }
+  },
+  "result_heading": "实际读数与各组中位数",
+  "axis_label": "失水质量 / g",
+  "digits": 1,
+  "range_label": "细线连接每组实测最小值和最大值。圆点是单次读数，菱形是中位数。"
+}

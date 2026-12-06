@@ -1,0 +1,67 @@
+{
+  "steps": [
+    {
+      "id": "reference",
+      "label": "设定参照",
+      "kind": "step"
+    },
+    {
+      "id": "trial",
+      "label": "采集两次读数",
+      "kind": "step"
+    },
+    {
+      "id": "gate",
+      "label": "差值 ≤ 0.04 V？",
+      "kind": "gate"
+    },
+    {
+      "id": "write",
+      "label": "归档有效读数",
+      "kind": "result"
+    },
+    {
+      "id": "repair",
+      "label": "检查零点",
+      "kind": "step"
+    }
+  ],
+  "links": [
+    {
+      "id": "prepare",
+      "from": "reference",
+      "to": "trial",
+      "condition": "forward",
+      "label": ""
+    },
+    {
+      "id": "inspect",
+      "from": "trial",
+      "to": "gate",
+      "condition": "forward",
+      "label": ""
+    },
+    {
+      "id": "pass",
+      "from": "gate",
+      "to": "write",
+      "condition": "pass",
+      "label": "通过"
+    },
+    {
+      "id": "failed",
+      "from": "gate",
+      "to": "repair",
+      "condition": "fail",
+      "label": "未通过"
+    },
+    {
+      "id": "again",
+      "from": "repair",
+      "to": "trial",
+      "condition": "rework",
+      "label": "复测"
+    }
+  ],
+  "rule": "仅当两次电压读数的绝对差 ≤ 0.04 V 时归档，否则检查零点再测。"
+}

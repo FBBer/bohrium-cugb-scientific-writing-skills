@@ -1,0 +1,7 @@
+id,channel,height_mm,voltage_V
+R01,level_V,0,0.11
+R02,level_V,25,0.56
+R03,level_V,50,1.05
+R04,level_V,75,1.55
+R05,level_V,100,2.03
+blank,unused,10,1.01
