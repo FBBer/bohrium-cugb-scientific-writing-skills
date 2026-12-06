@@ -1,0 +1,42 @@
+{
+  "title": "不同测量窗口的偏移估计",
+  "subtitle": "同轴比较已有不对称区间，保留未报告条件",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "table": {
+    "file": "offsets.csv"
+  },
+  "definition": {
+    "file": "axis.json",
+    "pointer": ""
+  },
+  "fields": {
+    "id": "id",
+    "label": "name",
+    "estimate": "estimate",
+    "lower": "lower",
+    "upper": "upper",
+    "n": "n",
+    "unit": "units"
+  },
+  "group_label": "原始窗口",
+  "axis_label": "电压偏移 / mV",
+  "missing_label": "源表未报告",
+  "interpretation": "每行保留原始估计、区间和样本量。未报告的窗口没有图上数值。",
+  "reference_note": "竖虚线为 {reference} mV。蓝色区间触及参考，绿色区间与参考分离。"
+}

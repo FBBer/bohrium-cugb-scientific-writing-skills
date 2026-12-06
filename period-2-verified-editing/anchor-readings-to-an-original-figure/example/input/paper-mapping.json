@@ -1,0 +1,98 @@
+{
+  "description": "比较同一台架、同一采集窗内两种地表条件。",
+  "scope": "数值来自同一合成台架与同一采集窗，只用于解释本例的读图和溯源。",
+  "headline": "30 min 时的入渗深度差为 {change} {unit}（遮盖减未遮盖）。",
+  "axes": {
+    "figure": "Figure 2",
+    "file": "infiltration.pdf",
+    "page": 1,
+    "point_domain": [
+      96,
+      122,
+      489,
+      366
+    ],
+    "y_domain": [
+      0,
+      16
+    ],
+    "unit": "mm",
+    "click_tolerance_pt": 1,
+    "x_calibration": {
+      "domain": [
+        0,
+        30
+      ],
+      "page_bounds": [
+        115,
+        455
+      ]
+    },
+    "series_colors": {
+      "未遮盖地表": "#29755E",
+      "遮盖地表": "#456394"
+    }
+  },
+  "readouts": [
+    {
+      "figure": "Figure 2",
+      "page": 1,
+      "name": "未遮盖地表",
+      "context": "原表 30 min 读数",
+      "value": 12.4,
+      "position": [
+        455,
+        176.9
+      ],
+      "badge_offset": [
+        18,
+        18
+      ],
+      "unit": "mm",
+      "record": {
+        "file": "depths.csv",
+        "where": {
+          "minute": "30"
+        },
+        "column": "uncovered_mm"
+      },
+      "x_record": {
+        "file": "depths.csv",
+        "where": {
+          "minute": "30"
+        },
+        "column": "minute"
+      }
+    },
+    {
+      "figure": "Figure 2",
+      "page": 1,
+      "name": "遮盖地表",
+      "context": "原表 30 min 读数",
+      "value": 8.1,
+      "position": [
+        455,
+        242.47500000000002
+      ],
+      "badge_offset": [
+        15,
+        -17
+      ],
+      "unit": "mm",
+      "record": {
+        "file": "depths.csv",
+        "where": {
+          "minute": "30"
+        },
+        "column": "covered_mm"
+      },
+      "x_record": {
+        "file": "depths.csv",
+        "where": {
+          "minute": "30"
+        },
+        "column": "minute"
+      }
+    }
+  ]
+}

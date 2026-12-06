@@ -1,0 +1,28 @@
+{
+  "shared_heading": "所有样品共用的条件",
+  "shared_condition": "同批滤片。秤盘归零后，以同一计时起点记录留存质量。",
+  "measurement_unit": "mg",
+  "lanes": [
+    {
+      "id": "blank",
+      "role": "control",
+      "label": "空白对照",
+      "treatment_signature": "no-coating",
+      "action": "按同样的流程装入空白滤片",
+      "check": "重复两次同一秤盘读数",
+      "channel": "空白称量",
+      "readout_label": "质量 / mg"
+    },
+    {
+      "id": "coated",
+      "role": "treatment",
+      "label": "表面处理",
+      "treatment_signature": "water-film",
+      "action": "换入已处理滤片后记录质量",
+      "check": "保留样品编号和原始称量",
+      "channel": "处理后称量",
+      "readout_label": "质量 / mg"
+    }
+  ],
+  "scope": "样品编号对应原分配表。称量输出用于比较同一时间窗口的质量。"
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "sample-3-evening",
+  "task": "task.md",
+  "output_contract": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "partial"
+          ]
+        },
+        "editable": {
+          "type": "string"
+        },
+        "publication": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1
+        },
+        "verified": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array"
+        },
+        "artifacts": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "status",
+        "editable",
+        "publication",
+        "sources",
+        "verified",
+        "limitations",
+        "artifacts"
+      ]
+    }
+  }
+}

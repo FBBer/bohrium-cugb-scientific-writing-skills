@@ -1,0 +1,17 @@
+{
+  "observations": [
+    {
+      "target": "guard-left",
+      "identity": "left guard cell",
+      "context": "含水观察",
+      "observation": "在指定图视野中可辨认左侧保卫细胞。"
+    },
+    {
+      "target": "pore",
+      "identity": "stomatal pore",
+      "context": "沿叶表面读图",
+      "observation": "开口轮廓位于两侧保卫细胞之间。"
+    }
+  ],
+  "scope": "两条标注说明示意图中的位置和观察条件。图示面积无比例含义。"
+}

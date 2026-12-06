@@ -1,0 +1,158 @@
+{
+  "title": "读数稳定性组会简报",
+  "subtitle": "正文总时长 180 秒，补充证据可从对应正文页打开",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 132,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "talk": {
+    "goal": "决定下一轮如何复核稳定时间",
+    "audience": "实验组三分钟讨论",
+    "seconds": 180,
+    "main": [
+      {
+        "id": "stable",
+        "claim": "两条读数在记录末段一致",
+        "source": {
+          "file": "talk-source.json",
+          "pointer": "/0"
+        },
+        "seconds": 70,
+        "visual": {
+          "type": "xy",
+          "source": {
+            "file": "traces.csv"
+          },
+          "x": "time_s",
+          "series": [
+            {
+              "label": "原信号",
+              "column": "raw_v"
+            },
+            {
+              "label": "平滑信号",
+              "column": "smooth_v"
+            }
+          ],
+          "caption_summary": "实际时间 / s　读数 / V"
+        },
+        "visible": "先看 18 s 和 32 s。原信号和平滑信号的记录都为 1.51 V。",
+        "boundary": "只能据实解释这一组记录的两处读数。",
+        "credit": "演示记录 traces.csv · 五个实际时间点",
+        "spoken": "说明两条线的记录方式。指向 18 秒和 32 秒，先报单位，再报这两个时点的原始读数。",
+        "transition": "接着解释该比较依赖哪些共同的台架设置。",
+        "support": "repeat",
+        "support_text": "查看末端三次读数"
+      },
+      {
+        "id": "boundary",
+        "claim": "结论限于当前台架的记录窗口",
+        "source": {
+          "file": "talk-source.json",
+          "pointer": "/1"
+        },
+        "seconds": 58,
+        "visible": "两路共用传感器和时间基准。需要用独立运行估计波动，才能判断稳定时间是否重复出现。",
+        "credit": "台架 setup.csv · 共用条件",
+        "spoken": "把同一时钟和同一传感器说清楚。介绍试次间波动需要独立运行，当前五个时点不能代替重复试次。",
+        "support": "setup",
+        "support_text": "查看共用设置"
+      },
+      {
+        "id": "decision",
+        "claim": "复测时统一登记时点和起始状态",
+        "source": {
+          "file": "talk-source.json",
+          "pointer": "/2"
+        },
+        "seconds": 52,
+        "visible": "每次保留原始时间和读数。同步标注起始状态，并预先说明怎样判断复现。",
+        "credit": "组会备忘 talk-source.json · 下一轮任务",
+        "spoken": "给出可共同填写的复测字段。请大家确认采样时点和怎样判定两路读数接近。",
+        "question": "下一轮哪些字段要固定？",
+        "answer": "保留每次起始状态、原始时点与对应读数。"
+      }
+    ],
+    "appendix": [
+      {
+        "id": "repeat",
+        "claim": "末端三次记录在 1.50–1.52 V",
+        "source": {
+          "file": "talk-source.json",
+          "pointer": "/3"
+        },
+        "return": "stable",
+        "visual": {
+          "type": "table",
+          "source": {
+            "file": "repeat.csv"
+          },
+          "fields": [
+            {
+              "heading": "记录",
+              "column": "series"
+            },
+            {
+              "heading": "电压 / V",
+              "column": "reading"
+            },
+            {
+              "heading": "说明",
+              "column": "detail"
+            }
+          ],
+          "caption_summary": "末端校验的原始记录"
+        },
+        "visible": "按记录逐行查看末端范围。表中三个读数来自该台架的检查记录。",
+        "credit": "演示记录 repeat.csv · 三条校验记录",
+        "spoken": "回答末端单值是否代表三次检查。逐条读原始记录，并提醒这些记录的适用台架。"
+      },
+      {
+        "id": "setup",
+        "claim": "两路共用传感器和记录时钟",
+        "source": {
+          "file": "talk-source.json",
+          "pointer": "/4"
+        },
+        "return": "boundary",
+        "visual": {
+          "type": "table",
+          "source": {
+            "file": "setup.csv"
+          },
+          "fields": [
+            {
+              "heading": "项目",
+              "column": "item"
+            },
+            {
+              "heading": "原始设置",
+              "column": "value"
+            },
+            {
+              "heading": "位置",
+              "column": "basis"
+            }
+          ],
+          "caption_summary": "公开给听众的台架设置摘录"
+        },
+        "visible": "从第一、二行核对传感器和计时基础。最后一行界定适用范围。",
+        "credit": "演示记录 setup.csv · 共用条件及记录范围",
+        "spoken": "如果追问为什么把两条记录放同一坐标，打开这张表指读所用传感器与计时基准。"
+      }
+    ]
+  }
+}

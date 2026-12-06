@@ -1,0 +1,31 @@
+{
+  "title": "三个采样点在剖面中的层位",
+  "subtitle": "用原始里程与深度定位点位，分区表示三层介质",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "profile": {
+    "file": "profile.json",
+    "pointer": "/profile"
+  },
+  "datum": {
+    "file": "profile.json",
+    "pointer": "/axis/depth_datum"
+  },
+  "sample_heading": "点位和层位",
+  "axis_note": "纵向夸张 {exaggeration} 倍。深度自统一基准面向下量取。"
+}

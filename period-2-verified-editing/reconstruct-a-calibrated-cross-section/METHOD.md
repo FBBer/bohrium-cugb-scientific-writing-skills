@@ -1,0 +1,9 @@
+# Source and export contract
+
+A locator identifies a file plus a JSON pointer, a physical PDF page and exact box, a source text line, an SVG object ID, or a table column with the original row number or a key that identifies one row. Table coordinates refer to logical CSV records including the declared header, or original XLSX rows. Use expect or contains to confirm a known value or quoted passage.
+
+The example illustrates input bindings for this particular strategy. The render record is checked against the case's own output_contract. Map output.result to the actual keys if required. The placeholders are @case, @status, @editable, @pdf, @previews, @facts, @evidence, @originals, @artifacts, @limits, @title and @pages. For a prose contract, supply output.schema with its actual keys and required types.
+
+If an explicitly requested output cannot use the built-in drawing, author the case's native material first. For the supported native extension, put it under the chosen work folder and set artwork to its work-relative name. Set evidence to records with object and source fields for actual original locators. Independently verify the reported claims into verified_facts. Reuse the same case output configuration with python run.py finish. This exports the authored object and audits its sources and outputs. For other native formats use the original application and fill the case result with the real editable artifact and real preview references.
+
+Python 3.10 and the dependencies listed in requirements.txt support the example. Use installed fonts with the required characters. SVG can use Inkscape for native text shaping when installed, with a CairoSVG fallback. LibreOffice is used for PDF export from PowerPoint. Editable source stays native. The examples state which materials are synthesized for teaching. Use the current study materials for new factual work.

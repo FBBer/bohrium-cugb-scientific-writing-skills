@@ -1,0 +1,7 @@
+{
+  "reference": 0,
+  "scale": "linear",
+  "unit": "mV",
+  "interval_name": "原表报告的 90% 区间",
+  "meaning": "原表按窗口给出偏移估计及 90% 区间。空位表示未报告。"
+}

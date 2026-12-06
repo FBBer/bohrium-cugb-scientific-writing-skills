@@ -1,0 +1,154 @@
+{
+  "axis": {
+    "depth_datum": "沿统一测绘基准以下量取，图中深度向下增加。"
+  },
+  "profile": {
+    "distance_domain": [
+      0,
+      350
+    ],
+    "depth_domain": [
+      0,
+      28
+    ],
+    "distance_unit": "m",
+    "depth_unit": "m",
+    "distance_ticks": [
+      0,
+      70,
+      140,
+      210,
+      280,
+      350
+    ],
+    "depth_ticks": [
+      0,
+      7,
+      14,
+      21,
+      28
+    ],
+    "distance_label": "沿剖面距离 / m",
+    "depth_label": "基准面以下深度 / m",
+    "boundaries": [
+      {
+        "vertices": [
+          [
+            0,
+            1
+          ],
+          [
+            90,
+            1.4
+          ],
+          [
+            155,
+            1.1
+          ],
+          [
+            270,
+            0.9
+          ],
+          [
+            350,
+            1.5
+          ]
+        ]
+      },
+      {
+        "vertices": [
+          [
+            0,
+            5.9
+          ],
+          [
+            88,
+            5.4
+          ],
+          [
+            178,
+            7.3
+          ],
+          [
+            265,
+            6.6
+          ],
+          [
+            350,
+            7.8
+          ]
+        ]
+      },
+      {
+        "vertices": [
+          [
+            0,
+            15.3
+          ],
+          [
+            80,
+            14.6
+          ],
+          [
+            170,
+            16.4
+          ],
+          [
+            246,
+            18.1
+          ],
+          [
+            350,
+            20
+          ]
+        ]
+      },
+      {
+        "vertices": [
+          [
+            0,
+            28
+          ],
+          [
+            350,
+            28
+          ]
+        ]
+      }
+    ],
+    "strata": [
+      {
+        "id": "cover",
+        "label": "覆盖层"
+      },
+      {
+        "id": "gravel",
+        "label": "砂砾层"
+      },
+      {
+        "id": "base",
+        "label": "基岩层"
+      }
+    ],
+    "samples": [
+      {
+        "id": "U-01",
+        "station": 58,
+        "depth": 3.5,
+        "stratum": "cover"
+      },
+      {
+        "id": "U-02",
+        "station": 160,
+        "depth": 11,
+        "stratum": "gravel"
+      },
+      {
+        "id": "U-03",
+        "station": 267,
+        "depth": 24,
+        "stratum": "base"
+      }
+    ]
+  }
+}

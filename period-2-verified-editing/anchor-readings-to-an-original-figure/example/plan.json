@@ -1,0 +1,74 @@
+{
+  "title": "30 分钟时两种地表的入渗深度",
+  "subtitle": "保留完整原图，在同一时刻直接定位两条读数",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "panel": {
+    "original": {
+      "file": "infiltration.pdf",
+      "page": 1,
+      "box": [
+        65,
+        94,
+        539,
+        447
+      ]
+    },
+    "caption": {
+      "file": "infiltration.pdf",
+      "page": 1,
+      "box": [
+        73,
+        420,
+        537,
+        448
+      ],
+      "contains": "Figure 2."
+    },
+    "label": "Figure 2",
+    "panel_heading": "演示报告第 1 页 · Figure 2",
+    "calibration": {
+      "file": "paper-mapping.json",
+      "pointer": "/axes"
+    }
+  },
+  "method": "定位原图同一时刻的两处端点，并以原始表格读数计算差值。",
+  "method_source": {
+    "file": "paper-mapping.json",
+    "pointer": "/description"
+  },
+  "readings_heading": "与图中编号对应的读数",
+  "scope": {
+    "file": "paper-mapping.json",
+    "pointer": "/scope"
+  },
+  "claim": {
+    "file": "paper-mapping.json",
+    "pointer": "/headline"
+  },
+  "points": [
+    {
+      "file": "paper-mapping.json",
+      "pointer": "/readouts/0"
+    },
+    {
+      "file": "paper-mapping.json",
+      "pointer": "/readouts/1"
+    }
+  ]
+}

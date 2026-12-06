@@ -1,0 +1,6 @@
+sample,route,input,unit,repeat
+C-01,blank,空白称量,mg,2
+C-02,blank,空白称量,mg,2
+T-01,coated,处理后称量,mg,2
+T-02,coated,处理后称量,mg,2
+T-03,coated,处理后称量,mg,2

@@ -1,0 +1,43 @@
+{
+  "title": "叶片示意图与指定条件下的观察",
+  "subtitle": "保留原图的实体与作用方向，在原位添加可回查的观察",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "diagram": "guard-cells.svg",
+  "cards_title": "可定位的观察",
+  "scope": {
+    "file": "observations.json",
+    "pointer": "/scope"
+  },
+  "annotations": [
+    {
+      "target": "guard-left",
+      "source": {
+        "file": "observations.json",
+        "pointer": "/observations/0"
+      }
+    },
+    {
+      "target": "pore",
+      "source": {
+        "file": "observations.json",
+        "pointer": "/observations/1"
+      }
+    }
+  ]
+}

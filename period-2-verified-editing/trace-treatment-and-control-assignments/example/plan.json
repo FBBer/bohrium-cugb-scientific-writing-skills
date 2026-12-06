@@ -1,0 +1,44 @@
+{
+  "title": "滤片留存试验的对照与处理",
+  "subtitle": "按分配记录连接每个样品、处理步骤和称量通道",
+  "credit": "演示材料 · 点位及原始数据仅用于独立复现",
+  "output": {
+    "dpi": 180,
+    "result": {
+      "case_id": "@case",
+      "status": "@status",
+      "editable": "@editable",
+      "publication": "@pdf",
+      "sources": "@evidence",
+      "verified": "@facts",
+      "limitations": "@limits",
+      "artifacts": "@artifacts"
+    },
+    "limits": [
+      "合成材料用于解释制作和核验过程。"
+    ]
+  },
+  "protocol": {
+    "file": "protocol.json",
+    "pointer": ""
+  },
+  "allocation": {
+    "file": "allocation.csv"
+  },
+  "fields": {
+    "sample": "sample",
+    "lane": "route",
+    "readout": "input",
+    "unit": "unit",
+    "repetitions": "repeat"
+  },
+  "column_headings": [
+    "原试验分组和样品",
+    "处理及核对动作",
+    "实际记录"
+  ],
+  "scope": {
+    "file": "protocol.json",
+    "pointer": "/scope"
+  }
+}
