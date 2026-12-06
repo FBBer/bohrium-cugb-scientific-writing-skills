@@ -1,0 +1,20 @@
+{
+  "unit": "mm",
+  "quantiles": "linear_n_minus_1",
+  "endpoints": "observed_min_max",
+  "order": [
+    {
+      "id": "A",
+      "label": "初次装夹"
+    },
+    {
+      "id": "B",
+      "label": "二次定位"
+    },
+    {
+      "id": "C",
+      "label": "补偿后装夹"
+    }
+  ],
+  "reading": "空心点为实际读数。箱体为第一至第三四分位数，横线两端为实测极值。"
+}

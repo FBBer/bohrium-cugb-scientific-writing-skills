@@ -1,0 +1,35 @@
+{
+  "title": "三种夹具状态的原始重复读数",
+  "subtitle": "同轴展示中位数、四分位距和观测极值",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 180,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "definitions": {
+    "file": "definitions.json",
+    "path": []
+  },
+  "table": {
+    "file": "deflection.csv"
+  },
+  "fields": {
+    "group": "state",
+    "sample": "id",
+    "value": "reading",
+    "unit": "unit"
+  },
+  "legend_source": {
+    "file": "definitions.json",
+    "path": [
+      "reading"
+    ]
+  },
+  "groups": "原始处理条件",
+  "scale": "平移量 / mm",
+  "summary": "中位数及极值",
+  "median_label": "中位数",
+  "count_label": "实测 {observed} 条 · 缺测 {missing} 条"
+}

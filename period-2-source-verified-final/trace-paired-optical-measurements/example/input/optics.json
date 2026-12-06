@@ -1,0 +1,207 @@
+{
+  "origin": "lamp",
+  "devices": [
+    {
+      "id": "lamp",
+      "name": "照明源",
+      "box": [
+        75,
+        246,
+        135,
+        64
+      ],
+      "ports": {
+        "send": [
+          "right",
+          "out"
+        ]
+      }
+    },
+    {
+      "id": "split",
+      "name": "分光部件",
+      "box": [
+        270,
+        242,
+        144,
+        72
+      ],
+      "ports": {
+        "receive": [
+          "left",
+          "in"
+        ],
+        "upper": [
+          "top",
+          "out"
+        ],
+        "lower": [
+          "bottom",
+          "out"
+        ]
+      }
+    },
+    {
+      "id": "sample",
+      "name": "样品支路",
+      "box": [
+        500,
+        160,
+        158,
+        64
+      ],
+      "ports": {
+        "recv": [
+          "left",
+          "in"
+        ],
+        "send": [
+          "right",
+          "out"
+        ]
+      }
+    },
+    {
+      "id": "blank",
+      "name": "参考支路",
+      "box": [
+        500,
+        359,
+        158,
+        64
+      ],
+      "ports": {
+        "recv": [
+          "left",
+          "in"
+        ],
+        "send": [
+          "right",
+          "out"
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "name": "探头 D1",
+      "box": [
+        748,
+        160,
+        161,
+        64
+      ],
+      "ports": {
+        "recv": [
+          "left",
+          "in"
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "name": "探头 D2",
+      "box": [
+        748,
+        359,
+        161,
+        64
+      ],
+      "ports": {
+        "recv": [
+          "left",
+          "in"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "sample",
+      "label": "样品光路",
+      "receiver": "D1",
+      "segments": [
+        {
+          "from": [
+            "lamp",
+            "send"
+          ],
+          "to": [
+            "split",
+            "receive"
+          ]
+        },
+        {
+          "from": [
+            "split",
+            "upper"
+          ],
+          "to": [
+            "sample",
+            "recv"
+          ],
+          "bend": [
+            [
+              342,
+              192
+            ]
+          ]
+        },
+        {
+          "from": [
+            "sample",
+            "send"
+          ],
+          "to": [
+            "D1",
+            "recv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "label": "参考光路",
+      "receiver": "D2",
+      "segments": [
+        {
+          "from": [
+            "lamp",
+            "send"
+          ],
+          "to": [
+            "split",
+            "receive"
+          ]
+        },
+        {
+          "from": [
+            "split",
+            "lower"
+          ],
+          "to": [
+            "blank",
+            "recv"
+          ],
+          "bend": [
+            [
+              342,
+              391
+            ]
+          ]
+        },
+        {
+          "from": [
+            "blank",
+            "send"
+          ],
+          "to": [
+            "D2",
+            "recv"
+          ]
+        }
+      ]
+    }
+  ],
+  "unit": "lx",
+  "scope": "共用入射段后分光，端口及均值可逐条查原表。仅比较这个台架的探头读数。"
+}

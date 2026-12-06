@@ -1,0 +1,95 @@
+{
+  "title": "同一载荷下两种垫片的位移",
+  "subtitle": "从原方法到原图 · 直接核对关键读数和量级",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 180,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "methods": [
+    {
+      "file": "study.json",
+      "path": [
+        "steps",
+        0
+      ]
+    },
+    {
+      "file": "study.json",
+      "path": [
+        "steps",
+        1
+      ]
+    },
+    {
+      "file": "study.json",
+      "path": [
+        "steps",
+        2
+      ]
+    }
+  ],
+  "method_heading": "原研究的三步证据",
+  "comparison": [
+    {
+      "file": "study.json",
+      "path": [
+        "outcomes",
+        0
+      ]
+    },
+    {
+      "file": "study.json",
+      "path": [
+        "outcomes",
+        1
+      ]
+    }
+  ],
+  "conclusion": {
+    "file": "study.json",
+    "path": [
+      "conclusion"
+    ]
+  },
+  "scope": {
+    "file": "study.json",
+    "path": [
+      "scope"
+    ]
+  },
+  "readout_heading": "载荷相同的终点记录",
+  "panel": {
+    "original": {
+      "file": "report.pdf",
+      "page": 1,
+      "clip": [
+        60,
+        115,
+        539,
+        446
+      ]
+    },
+    "caption": {
+      "file": "report.pdf",
+      "page": 1,
+      "clip": [
+        60,
+        414,
+        539,
+        443
+      ],
+      "has": "Figure 4."
+    },
+    "label": "Figure 4",
+    "heading": "报告第 1 页 · 原图 Figure 4",
+    "keep": [
+      "Displacement / mm",
+      "Pad A",
+      "Pad B",
+      "Figure 4."
+    ]
+  }
+}

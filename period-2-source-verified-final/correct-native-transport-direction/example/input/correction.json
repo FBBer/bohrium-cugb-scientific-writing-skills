@@ -1,0 +1,29 @@
+{
+  "amendment": {
+    "edge": "phloem",
+    "previous": [
+      "sink",
+      "source"
+    ],
+    "correct": [
+      "source",
+      "sink"
+    ],
+    "identities": {
+      "source": "mature leaf source",
+      "sink": "growing root sink"
+    },
+    "old_points": [
+      [
+        707,
+        300
+      ],
+      [
+        295,
+        300
+      ]
+    ],
+    "context": "本教学例指定成熟叶为源、发育根为汇，线端表示在该例条件下的运输方向。"
+  },
+  "scope": "源–汇方向只用于该教学材料中指定的成熟叶与生长根。"
+}

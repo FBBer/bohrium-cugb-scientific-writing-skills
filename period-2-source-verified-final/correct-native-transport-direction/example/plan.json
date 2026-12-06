@@ -1,0 +1,26 @@
+{
+  "title": "叶片与根部间的运输方向勘误",
+  "subtitle": "用原修改说明确认科学端点并保留原生绘图对象",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 180,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "original": "source.svg",
+  "changes": [
+    {
+      "file": "correction.json",
+      "path": [
+        "amendment"
+      ]
+    }
+  ],
+  "scope": {
+    "file": "correction.json",
+    "path": [
+      "scope"
+    ]
+  }
+}

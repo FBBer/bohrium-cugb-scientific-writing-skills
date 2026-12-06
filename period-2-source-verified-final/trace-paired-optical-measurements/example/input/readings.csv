@@ -1,0 +1,9 @@
+record,branch,detector,unit,light
+1,sample,D1,lx,31
+2,sample,D1,lx,33
+3,sample,D1,lx,35
+4,sample,D1,lx,33
+1,blank,D2,lx,57
+2,blank,D2,lx,60
+3,blank,D2,lx,59
+4,blank,D2,lx,60

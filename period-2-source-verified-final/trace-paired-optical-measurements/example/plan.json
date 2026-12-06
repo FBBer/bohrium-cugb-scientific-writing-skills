@@ -1,0 +1,32 @@
+{
+  "title": "双支路光学台架的读数来源",
+  "subtitle": "从共用光源追到样品端和参考端，分别核对源表读数",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 180,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "apparatus": {
+    "file": "optics.json",
+    "path": []
+  },
+  "readouts": {
+    "file": "readings.csv"
+  },
+  "fields": {
+    "set": "record",
+    "branch": "branch",
+    "detector": "detector",
+    "unit": "unit",
+    "value": "light"
+  },
+  "scope": {
+    "file": "optics.json",
+    "path": [
+      "scope"
+    ]
+  },
+  "mean_text": "{detector} · {count} 条记录 · 平均 {value:.1f} {unit}"
+}

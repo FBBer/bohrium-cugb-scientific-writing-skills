@@ -1,0 +1,219 @@
+{
+  "title": "光学台架读数的学术汇报",
+  "subtitle": "把结果、共用设置和复测条件连到具体原件",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 132,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "goal": {
+    "file": "brief.json",
+    "path": [
+      "goal"
+    ]
+  },
+  "talk": {
+    "audience": "台架组会",
+    "seconds": 180,
+    "pages": [
+      {
+        "id": "result",
+        "visual": {
+          "type": "column",
+          "table": {
+            "file": "readings.csv"
+          },
+          "fields": [
+            {
+              "heading": "测量",
+              "column": "name"
+            },
+            {
+              "heading": "样品",
+              "column": "value"
+            },
+            {
+              "heading": "参考",
+              "column": "reference"
+            }
+          ],
+          "caption_text": "三次台架记录 · 照度 / lx"
+        },
+        "visible": "从样品路读三次原值。再对照参考路，读清单位和条件。",
+        "speaker": "先指出三组数值，再展示样品和参考两列的原始差值。",
+        "credit": "原始记录 readings.csv · 三次分组",
+        "transition": "接着核对共同的采集条件。",
+        "seconds": 56,
+        "requires": [],
+        "claim": {
+          "file": "brief.json",
+          "path": [
+            "claims",
+            0
+          ]
+        },
+        "scope": {
+          "file": "brief.json",
+          "path": [
+            "scope",
+            0
+          ]
+        },
+        "evidence": {
+          "file": "brief.json",
+          "path": [
+            "quotes",
+            0
+          ]
+        }
+      },
+      {
+        "id": "compare",
+        "visual": {
+          "type": "pdf",
+          "number": "Figure 1",
+          "region": {
+            "file": "article.pdf",
+            "page": 1,
+            "clip": [
+              61,
+              115,
+              535,
+              447
+            ]
+          },
+          "caption": {
+            "file": "article.pdf",
+            "page": 1,
+            "clip": [
+              61,
+              411,
+              537,
+              445
+            ],
+            "has": "Figure 1."
+          },
+          "caption_text": "合成报告第 1 页 · Figure 1"
+        },
+        "visible": "原报告展示同一时窗内的样品读数。保留原始柱图与单位。",
+        "speaker": "核对柱的位置和图注。解释这三次读数的台架和采集条件。",
+        "credit": "原报告 article.pdf · 第 1 页",
+        "transition": "现在看零位和时窗怎样登记。",
+        "seconds": 47,
+        "requires": [
+          "result"
+        ],
+        "claim": {
+          "file": "brief.json",
+          "path": [
+            "claims",
+            1
+          ]
+        },
+        "scope": {
+          "file": "brief.json",
+          "path": [
+            "scope",
+            1
+          ]
+        },
+        "evidence": {
+          "file": "brief.json",
+          "path": [
+            "quotes",
+            1
+          ]
+        }
+      },
+      {
+        "id": "definition",
+        "visual": {
+          "type": "table",
+          "table": {
+            "file": "protocol.csv"
+          },
+          "fields": [
+            {
+              "heading": "记录",
+              "column": "item"
+            },
+            {
+              "heading": "原设置",
+              "column": "value"
+            },
+            {
+              "heading": "来源",
+              "column": "origin"
+            }
+          ],
+          "caption_text": "原协议记录的三个可核对字段"
+        },
+        "visible": "依次核对探头、零位和读数时窗。保留当前的测量范围。",
+        "speaker": "把需要保持的条件逐条读给听众。介绍各字段来自哪一份原始材料。",
+        "credit": "原协议 protocol.csv · 三项共享条件",
+        "question": "为什么首先核对零位？",
+        "answer": "它影响两路读数的可比性。",
+        "seconds": 41,
+        "requires": [
+          "compare"
+        ],
+        "claim": {
+          "file": "brief.json",
+          "path": [
+            "claims",
+            2
+          ]
+        },
+        "scope": {
+          "file": "brief.json",
+          "path": [
+            "scope",
+            2
+          ]
+        },
+        "evidence": {
+          "file": "brief.json",
+          "path": [
+            "quotes",
+            2
+          ]
+        }
+      },
+      {
+        "id": "action",
+        "visible": "统一保存样品编号、读数时窗和探头编号。复测后同时回查两路。",
+        "speaker": "说明下一轮如何登记差值和样本，并请讨论操作者变化是否需要记录。",
+        "credit": "组会记录 brief.json · 复测行动",
+        "question": "独立重复应保留哪些信息？",
+        "answer": "请保留当前样品、时窗、探头和两路原始数。",
+        "seconds": 36,
+        "requires": [
+          "definition"
+        ],
+        "claim": {
+          "file": "brief.json",
+          "path": [
+            "claims",
+            3
+          ]
+        },
+        "scope": {
+          "file": "brief.json",
+          "path": [
+            "scope",
+            3
+          ]
+        },
+        "evidence": {
+          "file": "brief.json",
+          "path": [
+            "quotes",
+            3
+          ]
+        }
+      }
+    ]
+  }
+}

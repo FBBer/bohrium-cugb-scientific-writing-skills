@@ -1,0 +1,36 @@
+{
+  "title": "岩芯夹具的测点投影",
+  "subtitle": "共用原始坐标和尺度 · 从上视和前视辨认同一测点",
+  "credit": "合成教学素材 · 原始坐标、记录与数值可供复跑",
+  "output": {
+    "dpi": 180,
+    "notes": [
+      "示例数据和图稿用于说明复核方法。"
+    ]
+  },
+  "geometry": {
+    "file": "fixture.json",
+    "path": []
+  },
+  "table": {
+    "file": "sites.csv"
+  },
+  "fields": {
+    "id": "key",
+    "label": "site",
+    "x": "u",
+    "y": "v",
+    "z": "w"
+  },
+  "views": [
+    "上视 · x–y 平面",
+    "前视 · x–z 平面"
+  ],
+  "legend": "原始测点坐标 (x, y, z)",
+  "scope": {
+    "file": "fixture.json",
+    "path": [
+      "scope"
+    ]
+  }
+}
